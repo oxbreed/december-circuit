@@ -1,7 +1,10 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FEATURED_COUNT, type HomeFeature } from "../home-featured";
-import { homeCard } from "./home-section";
+import { homeCard, homeSeeAll } from "./home-section";
 import { SaveTripButton } from "./save-trip-button";
 
 /** First FEATURED_COUNT (8) cards: a swipe rail on phones, two across on tablets, 4x2 from `lg`. */
@@ -50,14 +53,34 @@ function FeaturedCard({ feature, index }: { feature: HomeFeature; index: number 
 }
 
 export function FeaturedSeasonGrid({ featured }: { featured: HomeFeature[] }) {
+  const [expanded, setExpanded] = useState(false);
+  const extras = featured.slice(FEATURED_COUNT);
+  const visible = expanded ? featured : featured.slice(0, FEATURED_COUNT);
+
   return (
-    <ul
-      aria-label="Featured events"
-      className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:thin] sm:mx-0 sm:scroll-px-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4"
-    >
-      {featured.slice(0, FEATURED_COUNT).map((feature, index) => (
-        <FeaturedCard key={feature.id} feature={feature} index={index} />
-      ))}
-    </ul>
+    <div>
+      <ul
+        id="featured-events-grid"
+        aria-label="Featured events"
+        className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:thin] sm:mx-0 sm:scroll-px-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4"
+      >
+        {visible.map((feature, index) => (
+          <FeaturedCard key={feature.id} feature={feature} index={index} />
+        ))}
+      </ul>
+      {extras.length > 0 ? (
+        <div className="mt-6">
+          <button
+            type="button"
+            className={homeSeeAll}
+            aria-expanded={expanded}
+            aria-controls="featured-events-grid"
+            onClick={() => setExpanded((open) => !open)}
+          >
+            {expanded ? "Show less" : "See more"}
+          </button>
+        </div>
+      ) : null}
+    </div>
   );
 }
