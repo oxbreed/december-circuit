@@ -49,6 +49,14 @@ export const homeFeatureKeys: ReadonlyArray<HomeFeatureKey> = [
     poster: "/landmarks/abe-lagos-christmas-night-2026.jpg",
   },
   {
+    id: "eko-open-2026",
+    artist: "Eko Open",
+    title: "Eko Open 2026, Lagos Lawn Tennis Club",
+    date: "4-6 December",
+    sourceId: "eko-open-official",
+    poster: "/landmarks/eko-open-2026.webp",
+  },
+  {
     id: "wizkid-live-out-loud",
     artist: "Wizkid",
     title: "Live Out Loud Music Festival, Eagle Square",
