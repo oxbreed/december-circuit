@@ -23,6 +23,18 @@ export type CircuitEvent = {
 export const seedEvents: CircuitEvent[] = [
   {
     region: "Lagos",
+    when: "4-6 December",
+    summary:
+      "Eko Open 2026. First-edition three-day men's singles tennis tournament, Friday 4 to Sunday 6 December 2026, West Africa Time. Eight players, seven matches, all on Centre Court.",
+    venue: "Lagos Lawn Tennis Club, Onikan",
+    url: "https://ekoopen.com/",
+    urlLabel: "Organiser's page",
+    ticketsUrl: "https://ekoopen.com/tickets",
+    sourceId: "eko-open-official",
+    slug: "eko-open-2026",
+  },
+  {
+    region: "Lagos",
     when: "11-20 December",
     summary:
       "Future Fest '26. YBNL: The Reunion with Olamide on 18 December, Asake's M$NEY in Lagos on 20 December, Oasis Ground, Victoria Island.",
