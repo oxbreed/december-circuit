@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { citiesOnFile, cityIsThin } from "./cities";
 import { countriesOnFile } from "./countries";
 import { eventSlug } from "./event-view";
-import { events } from "./events";
+import { liveEvents } from "./live-directory";
 import { landmarks } from "./landmarks";
 import { categoryIndex } from "./explore-categories";
 import { placesOnFile } from "./place-catalog";
@@ -47,7 +47,8 @@ type Entry = {
   images?: string[];
 };
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const events = await liveEvents();
   const landmarkImages = landmarks.map((item) => absoluteUrl(item.src));
   const heroImage = absoluteUrl("/hero-lagos-night.jpg");
 
@@ -68,7 +69,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.87,
     })),
-    ...seasonGuideIndex.map((guide) => ({
+    ...seasonGuideIndex.filter((guide) => !guide.path.startsWith("/events/") || events.some((event) => `/events/${eventSlug(event)}` === guide.path || (guide.path === "/events/flytime-fest-2026" && event.sourceId === "flytime-fest-home" && /^Flytime Fest\b/.test(event.summary)))).map((guide) => ({
       path: guide.path,
       changeFrequency: "daily" as const,
       priority: 0.93,
