@@ -1,3 +1,4 @@
+import { liveEvents } from "../../live-directory";
 import Link from "next/link";
 import { disclaimer } from "../../brand";
 import { JsonLd } from "../../components/json-ld";
@@ -29,9 +30,10 @@ export const metadata = pageMetadata({
   type: "article",
 });
 
-export default function CarnivalCalabar2026Page() {
-  const peak = carnivalPeakRollup();
-  const nights = carnivalScheduleNights();
+export default async function CarnivalCalabar2026Page() {
+  const events = await liveEvents();
+  const peak = carnivalPeakRollup(events);
+  const nights = carnivalScheduleNights(events);
   const checkedAt = carnivalPublishedCheckedAt();
   const officialUrl =
     peak?.url ?? "https://www.carnival.crossriverstate.gov.ng/";

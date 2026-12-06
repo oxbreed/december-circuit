@@ -1,3 +1,4 @@
+import { liveEvents } from "../../live-directory";
 import Link from "next/link";
 import { disclaimer } from "../../brand";
 import { JsonLd } from "../../components/json-ld";
@@ -22,11 +23,12 @@ export const metadata = pageMetadata({
   type: "article",
 });
 
-export default function WhereToStayLagosDecemberPage() {
+export default async function WhereToStayLagosDecemberPage() {
+  const events = await liveEvents();
   const stays = lagosStayPlaces();
   const hotels = stays.filter((place) => place.category === "Hotels").length;
   const shortStays = stays.filter((place) => place.category === "Short-stay").length;
-  const lagosEvents = lagosEventsOnFile();
+  const lagosEvents = lagosEventsOnFile(events);
   const airbnbLagos = airbnbCitySearches.find((item) => item.city === "Lagos");
 
   return (

@@ -1,3 +1,4 @@
+import { liveEvents } from "../../live-directory";
 import Link from "next/link";
 import { disclaimer } from "../../brand";
 import { EventLoadMoreCards } from "../../components/event-load-more";
@@ -30,8 +31,9 @@ export const metadata = pageMetadata({
   type: "article",
 });
 
-export default function LagosDecember2026Page() {
-  const lagosEvents = lagosEventsOnFile();
+export default async function LagosDecember2026Page() {
+  const events = await liveEvents();
+  const lagosEvents = lagosEventsOnFile(events);
   const flights = lagosArrivalFlights();
   const rides = nigeriaRideMarket();
   const stays = lagosStayPlaces();

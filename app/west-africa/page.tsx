@@ -1,3 +1,4 @@
+import { liveEvents } from "../live-directory";
 import Link from "next/link";
 import { disclaimer } from "../brand";
 import { Breadcrumbs } from "../components/breadcrumbs";
@@ -26,10 +27,11 @@ export const metadata = pageMetadata({
   image: shareImageForCity("Lagos"),
 });
 
-export default function WestAfricaPage() {
-  const countries = countriesOnFile();
+export default async function WestAfricaPage() {
+  const events = await liveEvents();
+  const countries = countriesOnFile(events);
   const categories = categoryIndex();
-  const cities = citiesOnFile();
+  const cities = citiesOnFile(events);
 
   return (
     <main id="top" className="mx-auto w-full max-w-6xl px-5 pb-28 pt-28 md:px-8 md:pt-36 lg:pb-16">

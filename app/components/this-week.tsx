@@ -1,7 +1,8 @@
+import { liveEvents } from "../live-directory";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { datesOnFile } from "../jsonld";
-import { events, type CircuitEvent } from "../events";
+import { type CircuitEvent } from "../events";
 import { eventsInRegionOrder, presentEvent } from "../event-view";
 import { rangesOverlap, weekWindows, type WeekWindow } from "../week";
 import { LoadingLines } from "./states";
@@ -16,7 +17,7 @@ function spanFor(event: CircuitEvent) {
   return { start: dates.startDate, end };
 }
 
-function eventsIn(window: WeekWindow) {
+function eventsIn(window: WeekWindow, events: CircuitEvent[]) {
   const matched = events.filter((event) => {
     const span = spanFor(event);
     if (!span) return false;
@@ -25,8 +26,8 @@ function eventsIn(window: WeekWindow) {
   return eventsInRegionOrder(matched);
 }
 
-function WeekList({ window }: { window: WeekWindow }) {
-  const rows = eventsIn(window);
+function WeekList({ window, events }: { window: WeekWindow; events: CircuitEvent[] }) {
+  const rows = eventsIn(window, events);
   return (
     <div>
       <h3 className="font-display text-2xl leading-tight tracking-tight">{window.title}</h3>
@@ -63,8 +64,9 @@ function WeekList({ window }: { window: WeekWindow }) {
 
 async function WeekBody() {
   await connection();
+  const events = await liveEvents();
   const { thisWeek, nextWeek } = weekWindows(new Date());
-  const any = eventsIn(thisWeek).length + eventsIn(nextWeek).length > 0;
+  const any = eventsIn(thisWeek, events).length + eventsIn(nextWeek, events).length > 0;
 
   if (!any) {
     return (
@@ -83,8 +85,8 @@ async function WeekBody() {
 
   return (
     <div className="mt-6 grid gap-8 md:grid-cols-2">
-      <WeekList window={thisWeek} />
-      <WeekList window={nextWeek} />
+      <WeekList events={events} window={thisWeek} />
+      <WeekList events={events} window={nextWeek} />
     </div>
   );
 }

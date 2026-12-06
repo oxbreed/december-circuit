@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { events } from "../events";
+import { liveEvents } from "../live-directory";
 import { homeCard, HomeSection } from "./home-section";
 
 const cardLink =
@@ -143,7 +143,8 @@ const pillars = [
   },
 ] as const;
 
-export function HomeDirectory() {
+export async function HomeDirectory() {
+  const events = await liveEvents();
   const eventTotal = events.length;
 
   return (

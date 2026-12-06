@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { disclaimer } from "../../brand";
 import { eventSlug, presentEvent } from "../../event-view";
-import { events } from "../../events";
 import { fullEventDateLabel } from "../../event-dates";
 import { cityRecordFor } from "../../cities";
 import { countriesOnFile } from "../../countries";
@@ -24,7 +23,7 @@ import {
   placeDescription,
   placesOnFile,
 } from "../../place-catalog";
-import { livePlaceBySlug, livePlacesOnFile } from "../../live-directory";
+import { liveEvents, livePlaceBySlug, livePlacesOnFile } from "../../live-directory";
 import { pageMetadata } from "../../site";
 import { categorySingular, fitTitleFrom } from "../../seo";
 import { placeIsThin } from "../../place-seo";
@@ -85,7 +84,7 @@ export default async function PlacePage({
         item.city === place.city &&
         item.country === place.country,
     );
-  const cityEvents = events.filter((event) => event.region === place.city).slice(0, 4);
+  const cityEvents = (await liveEvents()).filter((event) => event.region === place.city).slice(0, 4);
   const sameCategory = related.filter((item) => item.category === place.category);
   const otherKinds = related.filter((item) => item.category !== place.category);
   const nearby = [...sameCategory, ...otherKinds].slice(0, 8);

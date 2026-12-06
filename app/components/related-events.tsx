@@ -1,15 +1,17 @@
+import { liveEvents } from "../live-directory";
 import Link from "next/link";
 import { citiesOnFile } from "../cities";
 import { eventDateSpan, fullEventDateLabel } from "../event-dates";
 import { eventSlug, presentEvent } from "../event-view";
-import { events, type CircuitEvent } from "../events";
+import { type CircuitEvent } from "../events";
 import { sortByStart } from "./event-date-list";
 
 const linkClass =
   "underline decoration-ink/30 underline-offset-4 hover:text-oxide";
 
 /** Other events in the same city, nearest start dates first, plus city and calendar links. */
-export function RelatedEvents({ event }: { event: CircuitEvent }) {
+export async function RelatedEvents({ event }: { event: CircuitEvent }) {
+  const events = await liveEvents();
   const self = eventSlug(event);
   const view = presentEvent(event);
   const start = eventDateSpan(event.when)?.start ?? "";
@@ -28,7 +30,7 @@ export function RelatedEvents({ event }: { event: CircuitEvent }) {
     .sort((a, b) => a.gap - b.gap)
     .slice(0, 5)
     .map((row) => row.item);
-  const city = citiesOnFile().find((item) => item.city === view.region) ?? null;
+  const city = citiesOnFile(events).find((item) => item.city === view.region) ?? null;
   const cityHref = city ? `/cities/${city.slug}` : null;
 
   return (

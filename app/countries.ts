@@ -10,8 +10,8 @@ export type CountryRecord = {
   events: CircuitEvent[];
 };
 
-export function countriesOnFile(): CountryRecord[] {
-  const cities = citiesOnFile();
+export function countriesOnFile(listed: readonly CircuitEvent[] = events): CountryRecord[] {
+  const cities = citiesOnFile(listed);
   const byCountry = new Map<string, CityRecord[]>();
   for (const city of cities) {
     const list = byCountry.get(city.country) ?? [];
@@ -27,7 +27,7 @@ export function countriesOnFile(): CountryRecord[] {
         country,
         cities: rows,
         placeCount: rows.reduce((sum, city) => sum + city.places.length, 0),
-        events: events.filter(
+        events: listed.filter(
           (event) =>
             cityNames.has(event.region) ||
             event.region === country ||
@@ -39,8 +39,8 @@ export function countriesOnFile(): CountryRecord[] {
     .sort((a, b) => a.country.localeCompare(b.country));
 }
 
-export function countryBySlug(slug: string) {
-  return countriesOnFile().find((item) => item.slug === slug) ?? null;
+export function countryBySlug(slug: string, listed: readonly CircuitEvent[] = events) {
+  return countriesOnFile(listed).find((item) => item.slug === slug) ?? null;
 }
 
 export function countryDescription(country: CountryRecord) {

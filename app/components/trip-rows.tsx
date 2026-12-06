@@ -3,6 +3,7 @@
 import { isNewsSource, presentEvent } from "../event-view";
 import { ReportedByCredit } from "./reported-by-credit";
 import { events, type CircuitEvent } from "../events";
+import { isEventExpired } from "../event-expiry";
 import { places } from "../places";
 import { eventTripId, placeTripId } from "../trip";
 import { LoadMoreList } from "./load-more";
@@ -36,7 +37,7 @@ function eventLinks(event: CircuitEvent): TripLink[] {
 export function resolveTripItem(item: TripItem): TripRow {
   if (item.kind === "event") {
     const event = events.find((row) => eventTripId(row) === item.id);
-    if (!event) {
+    if (!event || isEventExpired(event)) {
       return {
         item,
         kind: "Event",

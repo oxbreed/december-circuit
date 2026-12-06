@@ -224,23 +224,23 @@ export function carnivalCalabarEvents(): CircuitEvent[] {
   return events.filter((event) => event.sourceId === "carnival-calabar");
 }
 
-export function carnivalPeakRollup(): CircuitEvent | null {
+export function carnivalPeakRollup(visible = carnivalCalabarEvents()): CircuitEvent | null {
   return (
-    carnivalCalabarEvents().find((event) => event.when === "26-30 December") ??
+    visible.find((event) => event.sourceId === "carnival-calabar" && event.when === "26-30 December") ??
     null
   );
 }
 
-export function carnivalScheduleNights(): CircuitEvent[] {
-  return carnivalCalabarEvents().filter((event) => event.when !== "26-30 December");
+export function carnivalScheduleNights(visible = carnivalCalabarEvents()): CircuitEvent[] {
+  return visible.filter((event) => event.sourceId === "carnival-calabar" && event.when !== "26-30 December");
 }
 
-export function lagosEventsOnFile(): CircuitEvent[] {
-  return events.filter((event) => event.region === "Lagos");
+export function lagosEventsOnFile(visible = events): CircuitEvent[] {
+  return visible.filter((event) => event.region === "Lagos");
 }
 
-export function ghanaSeasonEventsOnFile(): CircuitEvent[] {
-  return events.filter(
+export function ghanaSeasonEventsOnFile(visible = events): CircuitEvent[] {
+  return visible.filter(
     (event) =>
       event.region === "Ghana" ||
       event.region === "Accra" ||

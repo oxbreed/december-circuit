@@ -91,7 +91,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/get-featured", changeFrequency: "monthly", priority: 0.4 },
     { path: "/disclosure", changeFrequency: "yearly", priority: 0.2 },
     { path: "/cookies", changeFrequency: "yearly", priority: 0.2 },
-    ...countriesOnFile().map((country) => ({
+    ...countriesOnFile(events).map((country) => ({
       path: `/countries/${country.slug}`,
       changeFrequency: "weekly" as const,
       priority: 0.86,
@@ -107,7 +107,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     })),
     // Thin cities (fewer than 3 verified records) stay noindex and out of the sitemap.
-    ...citiesOnFile()
+    ...citiesOnFile(events)
       .filter((city) => !cityIsThin(city))
       .map((city) => ({
         path: `/cities/${city.slug}`,

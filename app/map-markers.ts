@@ -1,5 +1,5 @@
 import { eventDateSpan } from "./event-dates";
-import { events } from "./events";
+import { events, type CircuitEvent } from "./events";
 import { pinForName } from "./geo";
 import { colorForIsoDate, MAP_PLACE_PIN_COLOR } from "./map-date-colors";
 import {
@@ -51,7 +51,7 @@ export function mapMarkerId(parts: {
   return `place|${pinId(parts)}`;
 }
 
-export function mapMarkersOnFile(): MapMarker[] {
+export function mapMarkersOnFile(listed: readonly CircuitEvent[] = events): MapMarker[] {
   const markers: MapMarker[] = [];
   const placePinKeys = new Set<string>();
 
@@ -85,7 +85,7 @@ export function mapMarkersOnFile(): MapMarker[] {
     });
   }
 
-  for (const event of events) {
+  for (const event of listed) {
     if (!(MAP_FOCUS_CITIES as readonly string[]).includes(event.region)) continue;
     const { venue, name } = eventNameAndVenue(event.summary);
     const pin = pinForName(event.region, venue);

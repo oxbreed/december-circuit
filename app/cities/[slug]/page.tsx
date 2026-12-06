@@ -1,3 +1,4 @@
+import { liveEvents } from "../../live-directory";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -33,7 +34,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const city = cityBySlug(slug);
+  const events = await liveEvents();
+  const city = cityBySlug(slug, events);
   if (!city) return { title: "City" };
   const thin = cityIsThin(city);
   return pageMetadata({
@@ -59,11 +61,12 @@ export default async function CityPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const city = cityBySlug(slug);
+  const events = await liveEvents();
+  const city = cityBySlug(slug, events);
   if (!city) notFound();
   const description = cityDescription(city);
   const path = `/cities/${city.slug}`;
-  const country = countriesOnFile().find((item) => item.country === city.country);
+  const country = countriesOnFile(events).find((item) => item.country === city.country);
   const placesWithPins = cityPlacesItemListJsonLd(city);
   const thin = cityIsThin(city);
   const verified = cityVerifiedCount(city);

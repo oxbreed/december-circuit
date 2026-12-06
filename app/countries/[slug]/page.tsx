@@ -1,3 +1,4 @@
+import { liveEvents } from "../../live-directory";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,7 +31,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const country = countryBySlug(slug);
+  const country = countryBySlug(slug, await liveEvents());
   if (!country) return { title: "Country" };
   return pageMetadata({
     title: fitTitleFrom([
@@ -49,7 +50,7 @@ export default async function CountryPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const country = countryBySlug(slug);
+  const country = countryBySlug(slug, await liveEvents());
   if (!country) notFound();
   const description = countryDescription(country);
   const path = `/countries/${country.slug}`;
