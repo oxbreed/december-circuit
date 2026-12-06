@@ -1,4 +1,4 @@
-import { eventDateSpan } from "./event-dates";
+import { datesOnFile } from "./event-dates";
 
 type EventDate = { when: string; region: string };
 
@@ -32,9 +32,9 @@ function validIsoDay(day: string) {
 
 function validSpan(when: string) {
   const normalized = when.trim().replace(/[–—]/g, "-").replace(/\s*-\s*/g, "-").replace(/\s+/g, " ");
-  const span = eventDateSpan(normalized);
-  if (!span || !validIsoDay(span.start) || !validIsoDay(span.end) || span.end < span.start) return null;
-  return span;
+  const { startDate: start, endDate = start } = datesOnFile(normalized);
+  if (!validIsoDay(start) || !validIsoDay(endDate) || endDate < start) return null;
+  return { start, end: endDate };
 }
 
 function localDay(now: Date, zone: string) {
