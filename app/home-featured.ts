@@ -254,6 +254,8 @@ export function posterFrom(shot: FramePhoto): HomePoster {
 export function homeFeaturesFrom(rows: CircuitEvent[]): HomeFeature[] {
   const out: HomeFeature[] = [];
   for (const key of homeFeatureKeys) {
+    // Keep the completed event and its poster available on the archive page.
+    if (key.id === "eko-open-2026") continue;
     const event = rows.find(
       (row) => row.sourceId === key.sourceId && (key.when === undefined || row.when === key.when),
     );
