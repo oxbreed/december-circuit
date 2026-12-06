@@ -23,6 +23,17 @@ export type CircuitEvent = {
 export const seedEvents: CircuitEvent[] = [
   {
     region: "Lagos",
+    when: "11 December",
+    summary: "Lagos feat. Paris. Adekunle Gold and Tayc headline a night of Nigerian and French music in Onikan. Starts at 7pm WAT.",
+    venue: "J. Randle Centre for Yoruba Culture and History, Onikan",
+    url: "https://lagosfeatparis.com/",
+    urlLabel: "Organiser's page",
+    ticketsUrl: "https://lagosfeatparis.com/tickets",
+    sourceId: "lagos-feat-paris-organiser",
+    slug: "lagos-feat-paris-2026",
+  },
+  {
+    region: "Lagos",
     when: "11-20 December",
     summary:
       "Future Fest '26. YBNL: The Reunion with Olamide on 18 December, Asake's M$NEY in Lagos on 20 December, Oasis Ground, Victoria Island.",

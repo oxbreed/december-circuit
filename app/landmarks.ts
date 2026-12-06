@@ -312,4 +312,12 @@ export const landmarks: FramePhoto[] = [
     alt: "All Black Everything save-the-date poster, ABE Lagos, Christmas Night, Friday 25 December 2026, table bookings at abetour.com",
     credit: "Poster supplied by the organiser, All Black Everything.",
   },
+  {
+    name: "Lagos feat. Paris",
+    city: "Lagos",
+    src: "/landmarks/lagos-feat-paris-2026.webp",
+    alt: "Official Lagos feat. Paris poster for 11 December 2026 at J. Randle Centre, Onikan, Lagos",
+    credit: "Official festival poster from Lagos feat. Paris.",
+    creditUrl: "https://lagosfeatparis.com/",
+  },
 ];
