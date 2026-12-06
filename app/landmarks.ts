@@ -312,13 +312,4 @@ export const landmarks: FramePhoto[] = [
     alt: "All Black Everything save-the-date poster, ABE Lagos, Christmas Night, Friday 25 December 2026, table bookings at abetour.com",
     credit: "Poster supplied by the organiser, All Black Everything.",
   },
-  {
-    // Official Eko Open 2026 poster supplied for the Dirty December featured listing.
-    name: "Eko Open 2026",
-    city: "Lagos",
-    src: "/landmarks/eko-open-2026.webp",
-    alt: "Eko Open 2026 official poster, 4 to 6 December 2026, Lagos Lawn Tennis Club, Boz Official Cup Sponsor",
-    credit: "Official Eko Open 2026 poster, supplied for this listing. https://ekoopen.com/",
-    creditUrl: "https://ekoopen.com/",
-  },
 ];
