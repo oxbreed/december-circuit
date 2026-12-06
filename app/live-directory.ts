@@ -1,4 +1,6 @@
 import { cache } from "react";
+import { cacheLife } from "next/cache";
+import { isFeaturedNightExpired, unexpiredEvents } from "./event-expiry";
 import { events } from "./events";
 import { homeFeatureKeys, homeFeaturesFrom, type HomeFeature, type HomeFeatureKey } from "./home-featured";
 import { landmarks, type FramePhoto } from "./landmarks";
@@ -16,11 +18,14 @@ import {
 import { eventBySlug, eventSlug } from "./event-view";
 import type { CircuitEvent } from "./events";
 
-export const liveEvents = cache(async (): Promise<CircuitEvent[]> => {
+async function loadLiveEvents(): Promise<CircuitEvent[]> {
+  "use cache";
+  cacheLife({ stale: 0, revalidate: 60, expire: 300 });
   const entries = await listPublicDirectoryEntries();
-  if (entries.length === 0) return events;
-  return mergeEventsWithEntries(events, entries);
-});
+  return unexpiredEvents(entries.length ? mergeEventsWithEntries(events, entries) : events);
+}
+
+export const liveEvents = cache(loadLiveEvents);
 
 export const livePlaces = cache(async (): Promise<Place[]> => {
   const entries = await listPublicDirectoryEntries();
@@ -53,17 +58,20 @@ export const liveFeaturedKeys = cache(async (): Promise<HomeFeatureKey[]> => {
   return mergeFeaturedWithEntries(homeFeatureKeys, entries);
 });
 
-export const liveHomeFeatures = cache(async (): Promise<HomeFeature[]> => {
+async function loadLiveHomeFeatures(): Promise<HomeFeature[]> {
+  "use cache";
+  cacheLife({ stale: 0, revalidate: 60, expire: 300 });
   const [keys, listed, shots] = await Promise.all([liveFeaturedKeys(), liveEvents(), liveLandmarks()]);
   // homeFeaturesFrom is bound to module landmarks/events; rebuild from keys here.
   const { posterFrom } = await import("./home-featured");
   const { presentEvent } = await import("./event-view");
   const { eventTripId } = await import("./trip");
   const features: HomeFeature[] = [];
+  const now = new Date();
   for (const key of keys) {
     const event = listed.find((row) => row.sourceId === key.sourceId && (!key.when || row.when === key.when));
     const poster = shots.find((row) => row.src === key.poster);
-    if (!event || !poster) continue;
+    if (!event || !poster || isFeaturedNightExpired(event, key.date, now)) continue;
     const view = presentEvent(event);
     features.push({
       id: key.id,
@@ -77,7 +85,9 @@ export const liveHomeFeatures = cache(async (): Promise<HomeFeature[]> => {
     });
   }
   return features;
-});
+}
+
+export const liveHomeFeatures = cache(loadLiveHomeFeatures);
 
 export async function liveEventBySlug(slug: string) {
   const listed = await liveEvents();
