@@ -27,6 +27,9 @@ import { isFeaturedEvent } from "../../sponsors";
 import { pageMetadata } from "../../site";
 import { eventSeoDescription, eventSeoTitle } from "../../event-seo";
 
+// The source-backed date index may refresh between requests.
+export const instant = false;
+
 export function generateStaticParams() {
   return events.map((event) => ({ slug: eventSlug(event) }));
 }

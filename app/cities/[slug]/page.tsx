@@ -24,6 +24,9 @@ import { shareImageForCity } from "../../share-images";
 import { pageMetadata } from "../../site";
 import { fitTitleFrom } from "../../seo";
 
+// The source-backed date index may refresh between requests.
+export const instant = false;
+
 export function generateStaticParams() {
   return citiesOnFile().map((city) => ({ slug: city.slug }));
 }

@@ -37,6 +37,9 @@ function sourceLabel(url: string) {
   }
 }
 
+// The source-backed date index may refresh between requests.
+export const instant = false;
+
 export function generateStaticParams() {
   return placesOnFile().map((place) => ({ slug: place.slug }));
 }
