@@ -1,6 +1,6 @@
 import { events } from "./events";
 import { isFeaturedNightExpired } from "./event-expiry";
-import { presentEvent } from "./event-view";
+import { eventSlug, presentEvent } from "./event-view";
 import { heroNightSlides, type HeroSlide } from "./hero-nightlife";
 import { homeFeaturesFrom } from "./home-featured";
 import { landmarks } from "./landmarks";
@@ -34,8 +34,10 @@ export function homeHeroSlides(rows = events, now = new Date()): HeroSlide[] {
   const slides: HeroSlide[] = [];
   const seen = new Set<string>();
 
+  const eventsByHref = new Map(rows.map((event) => [`/events/${eventSlug(event)}`, event]));
   for (const feature of homeFeaturesFrom(rows)) {
-    if (seen.has(feature.poster.src)) continue;
+    const event = eventsByHref.get(feature.href);
+    if (!event || seen.has(feature.poster.src) || isFeaturedNightExpired(event, feature.date, now)) continue;
     seen.add(feature.poster.src);
     slides.push({
       kind: "poster",
@@ -56,7 +58,7 @@ export function homeHeroSlides(rows = events, now = new Date()): HeroSlide[] {
       (row) => row.sourceId === key.sourceId && (key.when === undefined || row.when === key.when),
     );
     const shot = landmarks.find((item) => item.src === key.poster);
-    if (!event || !shot || isFeaturedNightExpired(event, key.date, now)) continue;
+    if (!event || !shot || isFeaturedNightExpired(event, key.date ?? event.when, now)) continue;
     seen.add(key.poster);
     const view = presentEvent(event);
     slides.push({
