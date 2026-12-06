@@ -49,14 +49,6 @@ export const homeFeatureKeys: ReadonlyArray<HomeFeatureKey> = [
     poster: "/landmarks/abe-lagos-christmas-night-2026.jpg",
   },
   {
-    id: "eko-open-2026",
-    artist: "Eko Open",
-    title: "Eko Open 2026, Lagos Lawn Tennis Club",
-    date: "4-6 December",
-    sourceId: "eko-open-official",
-    poster: "/landmarks/eko-open-2026.webp",
-  },
-  {
     id: "wizkid-live-out-loud",
     artist: "Wizkid",
     title: "Live Out Loud Music Festival, Eagle Square",
@@ -254,8 +246,6 @@ export function posterFrom(shot: FramePhoto): HomePoster {
 export function homeFeaturesFrom(rows: CircuitEvent[]): HomeFeature[] {
   const out: HomeFeature[] = [];
   for (const key of homeFeatureKeys) {
-    // Keep the completed event and its poster available on the archive page.
-    if (key.id === "eko-open-2026") continue;
     const event = rows.find(
       (row) => row.sourceId === key.sourceId && (key.when === undefined || row.when === key.when),
     );
