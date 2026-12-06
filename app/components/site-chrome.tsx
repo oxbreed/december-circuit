@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navPrimary } from "../brand";
@@ -16,8 +16,25 @@ function current(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function SiteChrome({ children, support }: { children: ReactNode; support: ReactNode }) {
+function NavLinks({ pathname, dock = false }: { pathname: string; dock?: boolean }) {
+  return navPrimary.filter(([, href]) => !dock || href !== "/visa").map(([label, href]) => {
+    const active = current(pathname, href);
+    return (
+      <Link key={href} href={href} aria-current={active ? "page" : undefined}
+        className={dock ? "mobile-dock-action" :
+          `whitespace-nowrap text-[12px] tracking-wide hover:text-oxide ${active ? "font-semibold text-oxide" : "text-ink/85"}`}>
+        {label}
+      </Link>
+    );
+  });
+}
+
+function ActiveNavLinks({ dock = false }: { dock?: boolean }) {
   const pathname = usePathname();
+  return <NavLinks pathname={pathname} dock={dock} />;
+}
+
+export function SiteChrome({ children, support }: { children: ReactNode; support: ReactNode }) {
 
   return (
     <>
@@ -39,23 +56,10 @@ export function SiteChrome({ children, support }: { children: ReactNode; support
           <div className="flex min-w-0 flex-1 items-center justify-end gap-3 lg:justify-between lg:gap-4">
             <HeaderSearch />
             <div className="flex shrink-0 items-center gap-3">
-              <HeaderMenu />
+              <Suspense fallback={null}><HeaderMenu /></Suspense>
               <nav aria-label="Pages" className="hidden min-w-0 items-center gap-5 lg:flex">
                 <span className="sr-only">Directory</span>
-                {navPrimary.map(([label, href]) => (
-                  <Link
-                    key={href}
-                    href={href}
-                    aria-current={current(pathname, href) ? "page" : undefined}
-                    className={`whitespace-nowrap text-[12px] tracking-wide hover:text-oxide ${
-                      current(pathname, href)
-                        ? "font-semibold text-oxide"
-                        : "text-ink/85"
-                    }`}
-                  >
-                    {label}
-                  </Link>
-                ))}
+                <Suspense fallback={<NavLinks pathname="" />}><ActiveNavLinks /></Suspense>
                 <HeaderTripLink />
               </nav>
             </div>
@@ -70,16 +74,7 @@ export function SiteChrome({ children, support }: { children: ReactNode; support
       </div>
       <div className="mobile-dock">
         <nav aria-label="Mobile pages" className="contents lg:hidden">
-          {navPrimary.filter(([, href]) => href !== "/visa").map(([label, href]) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={current(pathname, href) ? "page" : undefined}
-              className="mobile-dock-action"
-            >
-              {label}
-            </Link>
-          ))}
+          <Suspense fallback={<NavLinks pathname="" dock />}><ActiveNavLinks dock /></Suspense>
           <HeaderTripLink dock />
         </nav>
         {support}

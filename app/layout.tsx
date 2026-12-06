@@ -117,9 +117,9 @@ export default function RootLayout({
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={siteJsonLd()} />
         <SiteChrome support={<Suspense fallback={null}><SupportChatSlot /></Suspense>}>
-          {children}
+          <Suspense fallback={<main id="top" aria-busy="true" className="min-h-[50vh]" />}>{children}</Suspense>
         </SiteChrome>
-        <ConsentBanner />
+        <Suspense fallback={null}><ConsentBanner /></Suspense>
         <DeferredSiteAnalytics gaMeasurementId={resolveGaMeasurementId()} />
       </body>
     </html>
