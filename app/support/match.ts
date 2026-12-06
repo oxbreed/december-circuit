@@ -1,6 +1,7 @@
 import "server-only";
 
 import { events } from "../events";
+import { unexpiredEvents } from "../event-expiry";
 import { eventNameAndVenue } from "../event-view";
 import { faqAnswerPlain, faqItems } from "../faq-items";
 
@@ -76,7 +77,7 @@ function keyHits(folded: string, query: Set<string>, keys: string[]) {
 type Candidate = { score: number; reply: string };
 
 function confirmedEventsReply() {
-  const lines = events.map((event) => {
+  const lines = unexpiredEvents(events).map((event) => {
     const { name } = eventNameAndVenue(event.summary);
     const source = event.urlLabel?.trim() || "named source";
     return `• ${name} — ${event.region}, ${event.when}. ${event.summary} (${source})`;
@@ -108,7 +109,7 @@ export function matchGroundedReply(question: string) {
     }
   }
 
-  for (const event of events) {
+  for (const event of unexpiredEvents(events)) {
     const { name } = eventNameAndVenue(event.summary);
     const blob = `${name} ${event.region} ${event.when} ${event.summary} ${event.urlLabel ?? ""}`;
     let score = scoreOverlap(queryTokens, blob);

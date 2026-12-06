@@ -141,7 +141,7 @@ function guideCatalog() {
 const DEFAULT_LIMIT = 12;
 const MAX_LIMIT = 40;
 
-export function searchDirectory(query: string, limit = DEFAULT_LIMIT): SearchHit[] {
+export function searchDirectory(query: string, limit = DEFAULT_LIMIT, listed = events): SearchHit[] {
   const trimmed = query.trim();
   if (!trimmed) return [];
 
@@ -151,7 +151,7 @@ export function searchDirectory(query: string, limit = DEFAULT_LIMIT): SearchHit
   const capped = Math.min(Math.max(1, limit), MAX_LIMIT);
   const hits: SearchHit[] = [];
 
-  for (const event of events) {
+  for (const event of listed) {
     const { name, venue } = eventNameAndVenue(event.summary);
     const haystack = [
       name,

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { disclaimer } from "../../brand";
 import { JsonLd } from "../../components/json-ld";
 import {
@@ -6,18 +7,13 @@ import {
   SeasonGuideShell,
 } from "../../components/season-guide-chrome";
 import { breadcrumbJsonLd, eventJsonLd } from "../../jsonld";
-import { events } from "../../events";
+import { liveEvents } from "../../live-directory";
 import { presentEvent } from "../../event-view";
 import { absoluteUrl } from "../../site";
 import { flytimeTracker } from "../../season-guides";
 import { pageMetadata } from "../../site";
 
 const tracker = flytimeTracker();
-const flytimeEvent = events.find(
-  (event) =>
-    event.sourceId === "flytime-fest-home" &&
-    presentEvent(event).name.startsWith("Flytime Fest"),
-);
 
 export const metadata = pageMetadata({
   title: tracker.title,
@@ -26,7 +22,12 @@ export const metadata = pageMetadata({
   type: "article",
 });
 
-export default function FlytimeFest2026Page() {
+export default async function FlytimeFest2026Page() {
+  const flytimeEvent = (await liveEvents()).find(
+    (event) => event.sourceId === "flytime-fest-home" &&
+      presentEvent(event).name.startsWith("Flytime Fest"),
+  );
+  if (!flytimeEvent) notFound();
   const incomplete = tracker.lineupStatus === "incomplete";
 
   return (

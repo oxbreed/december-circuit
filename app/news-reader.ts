@@ -1,5 +1,6 @@
 import "server-only";
 import { cacheLife } from "next/cache";
+import { liveEvents } from "./live-directory";
 import { newsFeedUrls } from "./news-feeds";
 import { eventTickerItems, type TickerItem } from "./ticker-events";
 
@@ -148,7 +149,7 @@ async function readFeed(url: string) {
   return parseFeed(xml);
 }
 
-export async function loadNews(): Promise<NewsPayload> {
+async function loadNewsArticles(): Promise<TickerItem[]> {
   "use cache";
   cacheLife({ stale: 1200, revalidate: 1200, expire: 1200 });
   const settled = await Promise.allSettled(newsFeedUrls.map((url) => readFeed(url)));
@@ -162,10 +163,14 @@ export async function loadNews(): Promise<NewsPayload> {
       news.push(item);
     }
   }
+  return news;
+}
+
+export async function loadNews(): Promise<NewsPayload> {
+  const [news, events] = await Promise.all([loadNewsArticles(), liveEvents()]);
   return {
     news,
-    // Season-floor next 8 — no wall-clock Date() inside the cache boundary.
-    events: eventTickerItems(),
+    events: eventTickerItems(events),
     newsAvailable: news.length > 0,
   };
 }

@@ -4,8 +4,8 @@ import { citiesOnFile } from "../cities";
 import { Breadcrumbs } from "../components/breadcrumbs";
 import { MajorsLoadMore } from "../components/majors-load-more";
 import { JsonLd } from "../components/json-ld";
-import { majorEvents } from "../event-major";
-import { events } from "../events";
+import { majorEventsFrom } from "../event-major";
+import { liveEvents } from "../live-directory";
 import { eventsInRegionOrder } from "../event-view";
 import {
   breadcrumbJsonLd,
@@ -26,10 +26,11 @@ const hubCities = ["lagos", "accra", "calabar"] as const;
 const allEventsHref =
   "/events?city=Lagos&city=Calabar&city=Ghana";
 
-export default function DettyDecemberPage() {
+export default async function DettyDecemberPage() {
+  const events = await liveEvents();
   const confirmed = eventsInRegionOrder(events);
-  const featured = majorEvents();
-  const cities = citiesOnFile();
+  const featured = majorEventsFrom(events);
+  const cities = citiesOnFile(events);
   const spotlight = hubCities
     .map((slug) => cities.find((city) => city.slug === slug))
     .filter((city): city is NonNullable<typeof city> => Boolean(city));

@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { eventTickerItems, type TickerItem } from "../ticker-events";
+import { type TickerItem } from "../ticker-events";
 
-const REFRESH_MS = 20 * 60 * 1000;
+const REFRESH_MS = 60 * 1000;
 const STORAGE_KEY = "dirtydecember-ticker-expanded";
 
 type Payload = {
@@ -126,7 +126,7 @@ export function NewsTicker() {
     });
   }
 
-  const events = payload?.events ?? eventTickerItems();
+  const events = payload?.events ?? [];
   const newsCount = !failed && payload?.newsAvailable ? payload.news.length : 0;
   // Home keeps the long feed list out of this bar. One real copy of the next 8 events only.
   const items = events;

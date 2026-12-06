@@ -2,6 +2,7 @@ import "server-only";
 
 import { disclaimer } from "../brand";
 import { events } from "../events";
+import { unexpiredEvents } from "../event-expiry";
 import { eventNameAndVenue } from "../event-view";
 import { faqAnswerPlain, faqItems } from "../faq-items";
 
@@ -50,7 +51,7 @@ Oxbreed Management operates dirtydecember.info. Visitor enquiries: hello@dirtyde
 `.trim();
 
 function eventsBlock() {
-  const lines = events.map((event) => {
+  const lines = unexpiredEvents(events).map((event) => {
     const { name } = eventNameAndVenue(event.summary);
     const source = event.urlLabel?.trim() || "Source on file";
     return [

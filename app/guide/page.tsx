@@ -20,7 +20,7 @@ import {
 import { VisitorNextActions } from "../components/visitor-next-actions";
 import { VisaSections } from "../components/visa-sections";
 import { citiesOnFile } from "../cities";
-import { events } from "../events";
+import { liveEvents } from "../live-directory";
 import { flightSearches, seasonSearchNote } from "../flights";
 import { breadcrumbJsonLd } from "../jsonld";
 import { pins } from "../pins";
@@ -55,11 +55,12 @@ function flightsByAirport() {
   return groups;
 }
 
-export default function GuidePage() {
+export default async function GuidePage() {
+  const events = await liveEvents();
   const airports = flightsByAirport();
   const stayPlaces = places.filter((place) => !isTransport(place));
   const transportPlaces = places.filter(isTransport);
-  const cities = citiesOnFile();
+  const cities = citiesOnFile(events);
 
   return (
     <main id="top" className="mx-auto w-full min-w-0 max-w-6xl px-4 pb-16 pt-20 sm:px-6 lg:px-8 lg:pt-36">

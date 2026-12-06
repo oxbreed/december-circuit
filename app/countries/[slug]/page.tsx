@@ -1,3 +1,4 @@
+import { liveEvents } from "../../live-directory";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -20,6 +21,9 @@ import {
 import { pageMetadata } from "../../site";
 import { fitTitleFrom } from "../../seo";
 
+// The source-backed date index may refresh between requests.
+export const instant = false;
+
 export function generateStaticParams() {
   return countriesOnFile().map((country) => ({ slug: country.slug }));
 }
@@ -30,7 +34,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const country = countryBySlug(slug);
+  const country = countryBySlug(slug, await liveEvents());
   if (!country) return { title: "Country" };
   return pageMetadata({
     title: fitTitleFrom([
@@ -49,7 +53,7 @@ export default async function CountryPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const country = countryBySlug(slug);
+  const country = countryBySlug(slug, await liveEvents());
   if (!country) notFound();
   const description = countryDescription(country);
   const path = `/countries/${country.slug}`;

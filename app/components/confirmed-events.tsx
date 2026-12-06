@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { events } from "../events";
+import { liveEvents } from "../live-directory";
 import { eventsInRegionOrder } from "../event-view";
 import { EventLoadMoreCards } from "./event-load-more";
 import { EmptyList } from "./states";
 
-export function ConfirmedEvents() {
+export async function ConfirmedEvents() {
+  const events = await liveEvents();
   const confirmed = eventsInRegionOrder(events);
 
   return (

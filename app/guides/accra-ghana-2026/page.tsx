@@ -8,7 +8,7 @@ import {
   SeasonGuideShell,
 } from "../../components/season-guide-chrome";
 import { EventDateList } from "../../components/event-date-list";
-import { events } from "../../events";
+import { liveEvents } from "../../live-directory";
 import { breadcrumbJsonLd } from "../../jsonld";
 import {
   accraArrivalFlights,
@@ -33,8 +33,9 @@ export const metadata = pageMetadata({
   type: "article",
 });
 
-export default function AccraGhana2026Page() {
-  const seasonEvents = ghanaSeasonEventsOnFile();
+export default async function AccraGhana2026Page() {
+  const events = await liveEvents();
+  const seasonEvents = ghanaSeasonEventsOnFile(events);
   const flights = accraArrivalFlights();
   const rides = ghanaRideMarket();
   const stays = accraStayPlaces();

@@ -1,3 +1,4 @@
+import { liveEvents } from "../../live-directory";
 import Link from "next/link";
 import { disclaimer } from "../../brand";
 import { EventDateList } from "../../components/event-date-list";
@@ -54,8 +55,9 @@ function PlaceLinks({ list }: { list: PlaceRecord[] }) {
   );
 }
 
-export default function ThingsToDoLagosPage() {
-  const lagosEvents = lagosEventsOnFile();
+export default async function ThingsToDoLagosPage() {
+  const events = await liveEvents();
+  const lagosEvents = lagosEventsOnFile(events);
   const food = lagosPlaces("Restaurants");
   const nightlife = lagosPlaces("Clubs", "Bars", "Boat clubs");
   const outdoors = lagosPlaces("Beaches", "Beach resorts");

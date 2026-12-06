@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { airbnbCitySearches, airbnbSearchNote } from "../outbound-airbnb";
-import { events } from "../events";
+import { liveEvents } from "../live-directory";
 import { rideHailMarkets } from "../ride-hailing";
 import { visitorCategoryCountLine, visitorCategoryEntries } from "../visitor-categories";
 import { VisitorCategoryHubGrid } from "./visitor-category-hub-grid";
@@ -70,7 +70,8 @@ export function CarHireVisitorBlock() {
   );
 }
 
-export function EventsVisitorEntry() {
+export async function EventsVisitorEntry() {
+  const events = await liveEvents();
   const total = events.length;
   return (
     <div className="mt-6 border border-ink/15 bg-chart px-5 py-5">

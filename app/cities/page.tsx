@@ -1,3 +1,4 @@
+import { liveEvents } from "../live-directory";
 import Link from "next/link";
 import { disclaimer } from "../brand";
 import { Breadcrumbs } from "../components/breadcrumbs";
@@ -15,9 +16,10 @@ export const metadata = pageMetadata({
   path: "/cities",
 });
 
-export default function CitiesIndexPage() {
-  const cities = citiesOnFile();
-  const countries = countriesOnFile();
+export default async function CitiesIndexPage() {
+  const events = await liveEvents();
+  const cities = citiesOnFile(events);
+  const countries = countriesOnFile(events);
   const byCountry = new Map<string, typeof cities>();
   for (const city of cities) {
     const list = byCountry.get(city.country) ?? [];

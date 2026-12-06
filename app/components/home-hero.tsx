@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cacheLife } from "next/cache";
 import { heroStagePosters } from "../home-hero-slides";
 import { HeroCarousel } from "./hero-carousel";
 
@@ -10,7 +11,9 @@ const actionClass =
  * own 4:5 card beside them. The slides come from `HERO_POSTER_SLIDES` in home-hero-slides.ts.
  * Text never sits over the artwork.
  */
-export function HomeHero() {
+export async function HomeHero() {
+  "use cache";
+  cacheLife({ stale: 0, revalidate: 60, expire: 300 });
   const posters = heroStagePosters();
   return (
     <section

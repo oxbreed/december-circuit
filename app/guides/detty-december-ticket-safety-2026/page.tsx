@@ -4,7 +4,7 @@ import { JsonLd } from "../../components/json-ld";
 import { SeasonGuideShell } from "../../components/season-guide-chrome";
 import { eventDateSpan, fullEventDateLabel } from "../../event-dates";
 import { presentEvent } from "../../event-view";
-import { events } from "../../events";
+import { liveEvents } from "../../live-directory";
 import { breadcrumbJsonLd, webPageJsonLd } from "../../jsonld";
 import { pageMetadata } from "../../site";
 import { sortByStart } from "../../components/event-date-list";
@@ -30,7 +30,8 @@ function host(url: string) {
   }
 }
 
-export default function TicketSafetyPage() {
+export default async function TicketSafetyPage() {
+  const events = await liveEvents();
   const direct = sortByStart(
     events.filter(
       (event) =>

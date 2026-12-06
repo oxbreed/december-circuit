@@ -5,7 +5,7 @@ import { EventDateList, sortByStart } from "../../components/event-date-list";
 import { JsonLd } from "../../components/json-ld";
 import { SeasonGuideShell } from "../../components/season-guide-chrome";
 import { eventDateSpan } from "../../event-dates";
-import { events } from "../../events";
+import { liveEvents } from "../../live-directory";
 import { breadcrumbJsonLd, eventsItemListJsonLd, webPageJsonLd } from "../../jsonld";
 import { pageMetadata } from "../../site";
 
@@ -27,7 +27,8 @@ const monthNames = [
 const linkClass =
   "underline decoration-ink/30 underline-offset-4 hover:text-oxide";
 
-export default function DettyDecemberCalendarPage() {
+export default async function DettyDecemberCalendarPage() {
+  const events = await liveEvents();
   const sorted = sortByStart(events);
   const groups = new Map<string, typeof sorted>();
   for (const event of sorted) {
@@ -38,7 +39,7 @@ export default function DettyDecemberCalendarPage() {
     groups.set(key, [...(groups.get(key) ?? []), event]);
   }
   const regions = [...new Set(events.map((event) => event.region))];
-  const cities = citiesOnFile().filter((city) => regions.includes(city.city));
+  const cities = citiesOnFile(events).filter((city) => regions.includes(city.city));
   const description = `${events.length} confirmed events in ${regions.length} places, listed by start date.`;
 
   return (
