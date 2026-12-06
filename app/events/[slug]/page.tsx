@@ -15,7 +15,7 @@ import { SaveTripButton } from "../../components/save-trip-button";
 import { FeaturedBadge } from "../../components/sponsor-spot";
 import { calendarLinksFor } from "../../event-calendar";
 import { eventDateSpan, fullEventDateLabel } from "../../event-dates";
-import { checkedOn, eventBySlug, eventSlug, isNewsSource, presentEvent } from "../../event-view";
+import { checkedOn, eventSlug, isNewsSource, presentEvent } from "../../event-view";
 import { events } from "../../events";
 import { posterForEvent } from "../../home-featured";
 import { liveEventBySlug } from "../../live-directory";
@@ -37,7 +37,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const resolved = (await liveEventBySlug(slug)) ?? eventBySlug(slug);
+  const resolved = await liveEventBySlug(slug);
   if (!resolved) return { title: "Event" };
   const { event } = resolved;
   const view = presentEvent(event);
@@ -55,7 +55,7 @@ export default async function EventPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const resolved = (await liveEventBySlug(slug)) ?? eventBySlug(slug);
+  const resolved = await liveEventBySlug(slug);
   if (!resolved) notFound();
   if (!resolved.canonical) {
     permanentRedirect(`/events/${eventSlug(resolved.event)}`);
