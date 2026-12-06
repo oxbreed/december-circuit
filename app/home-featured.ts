@@ -49,12 +49,12 @@ export const homeFeatureKeys: ReadonlyArray<HomeFeatureKey> = [
     poster: "/landmarks/abe-lagos-christmas-night-2026.jpg",
   },
   {
-    id: "eko-open-2026",
-    artist: "Eko Open",
-    title: "Eko Open 2026, Lagos Lawn Tennis Club",
-    date: "4-6 December",
-    sourceId: "eko-open-official",
-    poster: "/landmarks/eko-open-2026.webp",
+    id: "lagos-feat-paris-2026",
+    artist: "Adekunle Gold & Tayc",
+    title: "Lagos feat. Paris, J. Randle Centre",
+    date: "11 December",
+    sourceId: "lagos-feat-paris-organiser",
+    poster: "/landmarks/lagos-feat-paris-2026.webp",
   },
   {
     id: "wizkid-live-out-loud",

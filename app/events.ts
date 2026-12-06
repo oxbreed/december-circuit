@@ -23,15 +23,14 @@ export type CircuitEvent = {
 export const seedEvents: CircuitEvent[] = [
   {
     region: "Lagos",
-    when: "4-6 December",
-    summary:
-      "Eko Open 2026. First-edition three-day men's singles tennis tournament, Friday 4 to Sunday 6 December 2026, West Africa Time. Eight players, seven matches, all on Centre Court.",
-    venue: "Lagos Lawn Tennis Club, Onikan",
-    url: "https://ekoopen.com/",
+    when: "11 December",
+    summary: "Lagos feat. Paris. Adekunle Gold and Tayc headline a night of Nigerian and French music in Onikan. Starts at 7pm WAT.",
+    venue: "J. Randle Centre for Yoruba Culture and History, Onikan",
+    url: "https://lagosfeatparis.com/",
     urlLabel: "Organiser's page",
-    ticketsUrl: "https://ekoopen.com/tickets",
-    sourceId: "eko-open-official",
-    slug: "eko-open-2026",
+    ticketsUrl: "https://lagosfeatparis.com/tickets",
+    sourceId: "lagos-feat-paris-organiser",
+    slug: "lagos-feat-paris-2026",
   },
   {
     region: "Lagos",

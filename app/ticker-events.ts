@@ -26,21 +26,21 @@ function startIso(event: CircuitEvent) {
 export function nextEventsForTicker(
   limit = TICKER_EVENT_COUNT,
   asOf?: string,
+  listed: readonly CircuitEvent[] = events,
 ): CircuitEvent[] {
-  const dated = events
+  const dated = listed
     .map((event) => ({ event, start: startIso(event) }))
     .filter((row): row is { event: CircuitEvent; start: string } => Boolean(row.start))
     .sort((a, b) => a.start.localeCompare(b.start) || a.event.summary.localeCompare(b.event.summary));
 
   const floor = asOf && /^\d{4}-\d{2}-\d{2}$/.test(asOf) ? asOf : `${seasonYear}-11-01`;
   const upcoming = dated.filter((row) => row.start >= floor);
-  const pool = upcoming.length > 0 ? upcoming : dated;
-  return pool.slice(0, limit).map((row) => row.event);
+  return upcoming.slice(0, limit).map((row) => row.event);
 }
 
 /** One copy of the next eight events for the home ticker (SSR + /api/news). */
-export function eventTickerItems(): TickerItem[] {
-  return nextEventsForTicker().map((event) => {
+export function eventTickerItems(listed: readonly CircuitEvent[]): TickerItem[] {
+  return nextEventsForTicker(TICKER_EVENT_COUNT, undefined, listed).map((event) => {
     const view = presentEvent(event);
     return {
       kind: "event" as const,
