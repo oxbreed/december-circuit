@@ -1,4 +1,5 @@
 import { events } from "./events";
+import { isFeaturedNightExpired } from "./event-expiry";
 import { presentEvent } from "./event-view";
 import { heroNightSlides, type HeroSlide } from "./hero-nightlife";
 import { homeFeaturesFrom } from "./home-featured";
@@ -29,7 +30,7 @@ function creditLabel(credit: string | undefined) {
  * Changes only the carousel; card fallbacks in share-images.ts still follow
  * the landmarks.ts order.
  */
-export function homeHeroSlides(rows = events): HeroSlide[] {
+export function homeHeroSlides(rows = events, now = new Date()): HeroSlide[] {
   const slides: HeroSlide[] = [];
   const seen = new Set<string>();
 
@@ -55,7 +56,7 @@ export function homeHeroSlides(rows = events): HeroSlide[] {
       (row) => row.sourceId === key.sourceId && (key.when === undefined || row.when === key.when),
     );
     const shot = landmarks.find((item) => item.src === key.poster);
-    if (!event || !shot) continue;
+    if (!event || !shot || isFeaturedNightExpired(event, key.date, now)) continue;
     seen.add(key.poster);
     const view = presentEvent(event);
     slides.push({
