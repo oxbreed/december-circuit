@@ -62,7 +62,7 @@ export const homeFeatureKeys: ReadonlyArray<HomeFeatureKey> = [
     title: "Christmas Day Owambe, Detty December Village",
     date: "25 December",
     sourceId: "tungba-christmas-livespot",
-    poster: "/landmarks/tungba-christmas-2026.webp",
+    poster: "/landmarks/tungba-christmas-portrait-2026.webp",
   },
   {
     id: "wizkid-live-out-loud",
