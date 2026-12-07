@@ -313,6 +313,14 @@ export const landmarks: FramePhoto[] = [
     credit: "Poster supplied by the organiser, All Black Everything.",
   },
   {
+    name: "Tungba Christmas",
+    city: "Lagos",
+    src: "/landmarks/tungba-christmas-2026.webp",
+    alt: "Livespot's Tungba Christmas poster for 25 December 2026 at Detty December Fest in Lagos",
+    credit: "Event artwork by Livespot for Detty December Fest, via DOT Tix.",
+    creditUrl: "https://tix.dot360.co/event/detty-december-festival-christmas-eve-special-copy",
+  },
+  {
     name: "Lagos feat. Paris",
     city: "Lagos",
     src: "/landmarks/lagos-feat-paris-2026.webp",

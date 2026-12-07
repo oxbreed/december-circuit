@@ -57,6 +57,14 @@ export const homeFeatureKeys: ReadonlyArray<HomeFeatureKey> = [
     poster: "/landmarks/lagos-feat-paris-2026.webp",
   },
   {
+    id: "tungba-christmas-2026",
+    artist: "Tungba Christmas",
+    title: "Christmas Day Owambe, Detty December Village",
+    date: "25 December",
+    sourceId: "tungba-christmas-livespot",
+    poster: "/landmarks/tungba-christmas-2026.webp",
+  },
+  {
     id: "wizkid-live-out-loud",
     artist: "Wizkid",
     title: "Live Out Loud Music Festival, Eagle Square",
