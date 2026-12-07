@@ -9,7 +9,7 @@ import { SaveTripButton } from "./save-trip-button";
 
 /** First FEATURED_COUNT (8) cards: a swipe rail on phones, two across on tablets, 4x2 from `lg`. */
 
-/** Every poster fills the same 4:5 frame; wide artwork is cropped, not boxed in black. */
+/** Keep the existing 4:5 frames; the official Tungba banner needs its whole width to stay readable. */
 function PosterFrame({ feature, index }: { feature: HomeFeature; index: number }) {
   return (
     <div className="relative aspect-[4/5] w-full overflow-hidden bg-ink">
@@ -19,7 +19,7 @@ function PosterFrame({ feature, index }: { feature: HomeFeature; index: number }
         fill
         sizes="(max-width: 639px) 68vw, (max-width: 1023px) 48vw, 25vw"
         loading={index < 2 ? "eager" : "lazy"}
-        className="object-cover"
+        className={feature.id === "tungba-christmas-2026" ? "object-contain" : "object-cover"}
       />
     </div>
   );

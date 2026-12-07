@@ -108,6 +108,17 @@ export const seedEvents: CircuitEvent[] = [
   {
     region: "Lagos",
     when: "25 December",
+    summary: "Tungba Christmas. Livespot's Christmas Day owambe at Detty December Fest. Starts at 6pm WAT.",
+    venue: "Detty December Village, Lagos",
+    url: "https://livespot360.com/blog/tungba-christmas-is-bringing-the-owambe-to-detty-december-fest/",
+    urlLabel: "Organiser's page",
+    ticketsUrl: "https://tix.dot360.co/event/detty-december-festival-christmas-eve-special-copy",
+    sourceId: "tungba-christmas-livespot",
+    slug: "tungba-christmas-2026",
+  },
+  {
+    region: "Lagos",
+    when: "25 December",
     summary:
       "Flytime Circle, Eko Convention Centre. The lineup is still unannounced.",
     // Punch (opened 22 Nov 2026) names Flytime Circle on 25 December and says
