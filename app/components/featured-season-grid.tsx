@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FEATURED_COUNT, type HomeFeature } from "../home-featured";
+import { FEATURED_COUNT, FEATURED_OVERFLOW_ONLY, type HomeFeature } from "../home-featured";
 import { homeCard, homeSeeAll } from "./home-section";
 import { SaveTripButton } from "./save-trip-button";
 
@@ -54,8 +54,11 @@ function FeaturedCard({ feature, index }: { feature: HomeFeature; index: number 
 
 export function FeaturedSeasonGrid({ featured }: { featured: HomeFeature[] }) {
   const [expanded, setExpanded] = useState(false);
-  const extras = featured.slice(FEATURED_COUNT);
-  const visible = expanded ? featured : featured.slice(0, FEATURED_COUNT);
+  const primary = featured.filter((feature) => !FEATURED_OVERFLOW_ONLY.has(feature.id));
+  const overflowOnly = featured.filter((feature) => FEATURED_OVERFLOW_ONLY.has(feature.id));
+  const first = primary.slice(0, FEATURED_COUNT);
+  const extras = [...primary.slice(FEATURED_COUNT), ...overflowOnly];
+  const visible = expanded ? [...first, ...extras] : first;
 
   return (
     <div>
