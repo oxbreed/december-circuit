@@ -56,6 +56,12 @@ function FeaturedCard({ feature, index }: { feature: HomeFeature; index: number 
 export function FeaturedSeasonGrid({ featured }: { featured: HomeFeature[] }) {
   const [expanded, setExpanded] = useState(false);
   const dated = [...featured].sort((a, b) => compareEventStarts(a.date, b.date));
+  // The editorial swap applies only to this homepage display, never the calendar.
+  const whip = dated.findIndex((feature) => feature.id === "whip-charm-december-2026");
+  const alo = dated.findIndex((feature) => feature.id === "alo-once-upon-a-song");
+  if (whip >= 0 && alo >= 0 && whip !== alo) {
+    [dated[alo], dated[whip]] = [dated[whip], dated[alo]];
+  }
   const primary = dated.filter((feature) => !FEATURED_OVERFLOW_ONLY.has(feature.id));
   const overflowOnly = dated.filter((feature) => FEATURED_OVERFLOW_ONLY.has(feature.id));
   const first = primary.slice(0, FEATURED_COUNT);

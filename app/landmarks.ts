@@ -328,4 +328,12 @@ export const landmarks: FramePhoto[] = [
     credit: "Official festival poster from Lagos feat. Paris.",
     creditUrl: "https://lagosfeatparis.com/",
   },
+  {
+    name: "Whip & Charm",
+    city: "Lagos",
+    src: "/landmarks/whip-charm-december-2026.webp",
+    alt: "Whip & Charm workshop flyer for 22 December 2026 at The Engine Room, Lekki",
+    credit: "Flyer supplied by Whip & Charm.",
+    creditUrl: "https://whipcharm.co.uk/tickets",
+  },
 ];
