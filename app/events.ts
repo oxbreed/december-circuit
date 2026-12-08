@@ -12,6 +12,15 @@ export type CircuitEvent = {
   ticketsUrl?: string;
   /** Poster shown on the event page without featuring it on the homepage. */
   poster?: { src: string; alt: string; credit: string; width: number; height: number };
+  /** Explicit editorial approval for the automatic homepage rail only. */
+  autoFeatured?: {
+    artist: string;
+    officialUrl: string;
+    verifiedOn: string;
+    posterRights: "organiser-cleared" | "licensed";
+  };
+  /** IANA zone for events outside the original calendar's default market list. */
+  timeZone?: string;
   /** Tier-1 feed id from event-feeds.ts when the row was confirmed by ingest. */
   sourceId?: string;
   /** Optional stable slug for CMS overlays. Seed rows omit this and use eventSlug(). */
