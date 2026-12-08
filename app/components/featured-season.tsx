@@ -7,10 +7,11 @@ import { HomeSection } from "./home-section";
 const lede = "Discover headline concerts and festivals, then save your favourites to My trip.";
 
 export async function FeaturedSeason() {
-  const [existing, lojay] = await Promise.all([
+  const [existing, match] = await Promise.all([
     liveHomeFeatures(),
     liveEventBySlug("lojay-the-odyssey-lagos-2026"),
   ]);
+  const lojay = match?.event;
   const featured = [...existing];
   if (lojay?.poster && !featured.some((feature) => feature.id === lojay.slug)) {
     const view = presentEvent(lojay);
