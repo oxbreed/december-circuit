@@ -43,10 +43,10 @@ export async function generateMetadata({
   const thin = cityIsThin(city);
   return pageMetadata({
     title: fitTitleFrom([
-      `${city.city} Detty December 2026: Events, Hotels & Places`,
-      `${city.city}, ${city.country}: December 2026 Events & Places`,
-      `${city.city} Guide: Detty December 2026 Events & Places`,
-      `${city.city}, ${city.country} Travel & Events Guide 2026`,
+      `${city.city} Travel Guide: Events, Food & Places to Stay`,
+      `${city.city}, ${city.country}: Things to Do & Where to Stay`,
+      `${city.city} City Guide: What to See, Eat and Do`,
+      `${city.city}, ${city.country}: Travel, Events & Places`,
     ]),
     description: cityDescription(city),
     path: `/cities/${city.slug}`,
@@ -107,7 +107,7 @@ export default async function CityPage({
       <h1 className="mt-3 font-display text-5xl leading-none tracking-tight md:text-7xl">
         {city.city}
         <span className="mt-3 block font-sans text-lg font-normal leading-7 tracking-normal text-muted md:text-xl">
-          Detty December 2026 guide: events, hotels and places
+          Travel guide: upcoming events, where to stay and places to visit
         </span>
       </h1>
       <p className="mt-5 max-w-2xl text-base leading-7 text-muted">{description}</p>

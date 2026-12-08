@@ -2,10 +2,9 @@ import type { MetadataRoute } from "next";
 import { citiesOnFile, cityIsThin } from "./cities";
 import { countriesOnFile } from "./countries";
 import { eventSlug } from "./event-view";
-import { liveEvents } from "./live-directory";
+import { liveEvents, livePlacesOnFile } from "./live-directory";
 import { landmarks } from "./landmarks";
 import { categoryIndex } from "./explore-categories";
-import { placesOnFile } from "./place-catalog";
 import { seasonGuideIndex, visaCheck } from "./season-guides";
 import { placeIsThin } from "./place-seo";
 import { absoluteUrl } from "./site";
@@ -48,7 +47,7 @@ type Entry = {
 };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const events = await liveEvents();
+  const [events, places] = await Promise.all([liveEvents(), livePlacesOnFile()]);
   const landmarkImages = landmarks.map((item) => absoluteUrl(item.src));
   const heroImage = absoluteUrl("/hero-lagos-night.jpg");
 
@@ -83,7 +82,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/about", changeFrequency: "monthly", priority: 0.5 },
     { path: "/news", changeFrequency: "daily", priority: 0.7 },
     { path: "/faq", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/search", changeFrequency: "weekly", priority: 0.55 },
     { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
     { path: "/terms", changeFrequency: "yearly", priority: 0.2 },
     { path: "/eula", changeFrequency: "yearly", priority: 0.2 },
@@ -115,7 +113,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.8,
       })),
     // Thin places (no area, detail or coordinates) are noindex, so they stay out of the sitemap.
-    ...placesOnFile()
+    ...places
       .filter((place) => !placeIsThin(place))
       .map((place) => ({
       path: `/place/${place.slug}`,

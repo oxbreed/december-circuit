@@ -7,6 +7,7 @@ export const metadata = pageMetadata({
   title: "Search",
   description: "Search confirmed events, organiser places, and season guide pages already on file at dirtydecember.info.",
   path: "/search",
+  robots: { index: false, follow: true },
 });
 
 export default function SearchPage() {

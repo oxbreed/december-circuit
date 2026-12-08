@@ -4,7 +4,7 @@ import { citiesOnFile } from "../../cities";
 import { EventDateList, sortByStart } from "../../components/event-date-list";
 import { JsonLd } from "../../components/json-ld";
 import { SeasonGuideShell } from "../../components/season-guide-chrome";
-import { eventDateSpan } from "../../event-dates";
+import { eventDateSpan, inDettyDecember2026 } from "../../event-dates";
 import { liveEvents } from "../../live-directory";
 import { breadcrumbJsonLd, eventsItemListJsonLd, webPageJsonLd } from "../../jsonld";
 import { pageMetadata } from "../../site";
@@ -28,7 +28,7 @@ const linkClass =
   "underline decoration-ink/30 underline-offset-4 hover:text-oxide";
 
 export default async function DettyDecemberCalendarPage() {
-  const events = await liveEvents();
+  const events = (await liveEvents()).filter((event) => inDettyDecember2026(event.when));
   const sorted = sortByStart(events);
   const groups = new Map<string, typeof sorted>();
   for (const event of sorted) {

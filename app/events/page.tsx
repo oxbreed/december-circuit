@@ -11,9 +11,9 @@ import { breadcrumbJsonLd } from "../jsonld";
 import { pageMetadata } from "../site";
 
 export const metadata = pageMetadata({
-  title: "Confirmed Detty December events",
+  title: "West Africa events calendar",
   description:
-    "Confirmed December 2026 events on file for Lagos, Calabar, Ghana, and other regions listed — parties, festivals, and season dates from organiser pages or named reports. Tickets leave this site.",
+    "Find upcoming concerts, festivals and parties across West Africa, with venue details and links to organisers or official ticket sellers where available.",
   path: "/events",
 });
 
@@ -49,7 +49,7 @@ async function EventsPageBody() {
         ])}
       />
       <div className="mx-auto w-full max-w-6xl px-5 pt-28 md:px-8 md:pt-36">
-        <h1 className="sr-only">Detty December 2026 events: concerts, festivals and parties in Lagos, Abuja, Accra, Calabar and Abidjan</h1>
+        <h1 className="sr-only">West Africa events: upcoming concerts, festivals and parties</h1>
         <Breadcrumbs
           items={[
             { name: "Home", href: "/" },

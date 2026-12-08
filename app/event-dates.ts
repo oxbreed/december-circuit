@@ -74,6 +74,18 @@ export function eventDateSpan(when: string) {
   return { start: dates.startDate, end };
 }
 
+/** The December 2026 guide has a fixed season; the main calendar is year-round. */
+export function inDettyDecember2026(when: string) {
+  const span = eventDateSpan(when);
+  if (!span) return false;
+  const valid = (day: string) => {
+    const utc = new Date(day + "T00:00:00Z");
+    return Number.isFinite(utc.getTime()) && utc.toISOString().slice(0, 10) === day;
+  };
+  return valid(span.start) && valid(span.end) && span.end >= span.start &&
+    span.start <= "2027-01-10" && span.end >= "2026-11-20";
+}
+
 /** Sort displayed event dates by start day; unknown dates follow known dates. */
 export function compareEventStarts(a: string, b: string): number {
   const start = (label: string) => eventDateSpan(label)?.start ?? "9999";

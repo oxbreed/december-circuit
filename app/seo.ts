@@ -86,9 +86,9 @@ export const staticSeo: Record<string, { title: string; description: string }> =
       "Plan Detty December 2026 with confirmed concerts and festivals in Lagos, Accra, Abuja and Abidjan, plus a map, visa notes and a city-by-city guide.",
   },
   "/events": {
-    title: "Detty December 2026 Events: Concerts, Festivals & Parties",
+    title: "West Africa Events Calendar: Concerts, Festivals & Parties",
     description:
-      "Every confirmed Detty December 2026 event on file, by date and city: concerts, festivals and parties in Lagos, Abuja, Accra, Calabar and Abidjan.",
+      "Find upcoming concerts, festivals and parties across West Africa by date and city. Check venues and follow official ticket or organiser links where available.",
   },
   "/detty-december": {
     title: "Detty December 2026: Events, Dates, Cities & Travel Guide",
