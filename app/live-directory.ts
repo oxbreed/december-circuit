@@ -27,10 +27,17 @@ async function loadLiveEvents(): Promise<CircuitEvent[]> {
 
 export const liveEvents = cache(loadLiveEvents);
 
-export const livePlaces = cache(async (): Promise<Place[]> => {
+// Publication windows use the current time. Evaluate inside a short-lived
+// cache, as with live events, so populated directories can prerender.
+async function loadLivePlaceOverlays(): Promise<Place[] | null> {
+  "use cache";
+  cacheLife({ stale: 0, revalidate: 60, expire: 300 });
   const entries = await listPublicDirectoryEntries();
-  if (entries.length === 0) return places;
-  return mergePlacesWithEntries(places, entries);
+  return entries.length ? mergePlacesWithEntries(places, entries) : null;
+}
+
+export const livePlaces = cache(async (): Promise<Place[]> => {
+  return (await loadLivePlaceOverlays()) ?? places;
 });
 
 export const livePlacesOnFile = cache(async (): Promise<PlaceRecord[]> => {
@@ -99,13 +106,17 @@ export async function livePlaceBySlug(slug: string) {
   return listed.find((place) => place.slug === slug) ?? null;
 }
 
-export const livePlacements = cache(async () => {
+async function loadLivePlacements() {
+  "use cache";
+  cacheLife({ stale: 0, revalidate: 60, expire: 300 });
   const entries = await listPublicDirectoryEntries();
   return entries
     .filter((row) => row.kind === "placement" && isLiveNow(row))
     .map(placementFromEntry)
     .filter((row): row is NonNullable<typeof row> => Boolean(row));
-});
+}
+
+export const livePlacements = cache(loadLivePlacements);
 
 export function eventPublicHref(event: CircuitEvent) {
   return `/events/${eventSlug(event)}`;
