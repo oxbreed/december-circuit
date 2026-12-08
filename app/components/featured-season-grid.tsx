@@ -3,13 +3,13 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FEATURED_COUNT, type HomeFeature } from "../home-featured";
+import { FEATURED_COUNT, FEATURED_OVERFLOW_ONLY, type HomeFeature } from "../home-featured";
 import { homeCard, homeSeeAll } from "./home-section";
 import { SaveTripButton } from "./save-trip-button";
 
 /** First FEATURED_COUNT (8) cards: a swipe rail on phones, two across on tablets, 4x2 from `lg`. */
 
-/** Keep the existing 4:5 frames; the official Tungba banner needs its whole width to stay readable. */
+/** Every poster fills the same 4:5 frame; wide artwork is cropped, not boxed in black. */
 function PosterFrame({ feature, index }: { feature: HomeFeature; index: number }) {
   return (
     <div className="relative aspect-[4/5] w-full overflow-hidden bg-ink">
@@ -19,7 +19,7 @@ function PosterFrame({ feature, index }: { feature: HomeFeature; index: number }
         fill
         sizes="(max-width: 639px) 68vw, (max-width: 1023px) 48vw, 25vw"
         loading={index < 2 ? "eager" : "lazy"}
-        className={feature.id === "tungba-christmas-2026" ? "object-contain" : "object-cover"}
+        className="object-cover"
       />
     </div>
   );
@@ -54,8 +54,11 @@ function FeaturedCard({ feature, index }: { feature: HomeFeature; index: number 
 
 export function FeaturedSeasonGrid({ featured }: { featured: HomeFeature[] }) {
   const [expanded, setExpanded] = useState(false);
-  const extras = featured.slice(FEATURED_COUNT);
-  const visible = expanded ? featured : featured.slice(0, FEATURED_COUNT);
+  const primary = featured.filter((feature) => !FEATURED_OVERFLOW_ONLY.has(feature.id));
+  const overflowOnly = featured.filter((feature) => FEATURED_OVERFLOW_ONLY.has(feature.id));
+  const first = primary.slice(0, FEATURED_COUNT);
+  const extras = [...primary.slice(FEATURED_COUNT), ...overflowOnly];
+  const visible = expanded ? [...first, ...extras] : first;
 
   return (
     <div>

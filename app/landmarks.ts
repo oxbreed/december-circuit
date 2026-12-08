@@ -315,9 +315,9 @@ export const landmarks: FramePhoto[] = [
   {
     name: "Tungba Christmas",
     city: "Lagos",
-    src: "/landmarks/tungba-christmas-2026.webp",
-    alt: "Livespot's Tungba Christmas poster for 25 December 2026 at Detty December Fest in Lagos",
-    credit: "Event artwork by Livespot for Detty December Fest, via DOT Tix.",
+    src: "/landmarks/tungba-christmas-portrait-2026.webp",
+    alt: "Detty December Fest's Tungba Christmas portrait flyer for 25 December 2026 at Detty December Fest in Lagos",
+    credit: "Portrait flyer by Detty December Fest / Livespot.",
     creditUrl: "https://tix.dot360.co/event/detty-december-festival-christmas-eve-special-copy",
   },
   {

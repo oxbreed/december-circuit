@@ -20,11 +20,11 @@ import { eventTripId } from "./trip";
  * /events keeps its own major list in event-major.ts.
  *
  * Order matters. The first FEATURED_COUNT keys are the homepage "Featured this
- * season" cards: ABE Lagos first (unpaid promo listing, shown with no sponsor
- * label), then the biggest upcoming headliners with flyers by date. Keys after
- * that still supply posters for event pages and the hero carousel.
+ * season" cards. Overflow-only entries stay available under See more and keep
+ * their event pages, posters, and calendar listings.
  */
 export const FEATURED_COUNT = 8;
+export const FEATURED_OVERFLOW_ONLY: ReadonlySet<string> = new Set(["abe-lagos-christmas-night"]);
 
 export type HomeFeatureKey = {
   id: string;
@@ -41,14 +41,6 @@ export type HomeFeatureKey = {
 
 export const homeFeatureKeys: ReadonlyArray<HomeFeatureKey> = [
   {
-    id: "abe-lagos-christmas-night",
-    artist: "All Black Everything",
-    title: "ABE Lagos, Christmas Night, Landmark Event Centre",
-    date: "25 December",
-    sourceId: "abe-lagos-christmas-night",
-    poster: "/landmarks/abe-lagos-christmas-night-2026.jpg",
-  },
-  {
     id: "lagos-feat-paris-2026",
     artist: "Adekunle Gold & Tayc",
     title: "Lagos feat. Paris, J. Randle Centre",
@@ -62,7 +54,7 @@ export const homeFeatureKeys: ReadonlyArray<HomeFeatureKey> = [
     title: "Christmas Day Owambe, Detty December Village",
     date: "25 December",
     sourceId: "tungba-christmas-livespot",
-    poster: "/landmarks/tungba-christmas-2026.webp",
+    poster: "/landmarks/tungba-christmas-portrait-2026.webp",
   },
   {
     id: "wizkid-live-out-loud",
@@ -225,6 +217,14 @@ export const homeFeatureKeys: ReadonlyArray<HomeFeatureKey> = [
     date: "28 December",
     sourceId: "detty-december-fest",
     poster: "/landmarks/detty-december-fest-young-thug-2026.jpg",
+  },
+  {
+    id: "abe-lagos-christmas-night",
+    artist: "All Black Everything",
+    title: "ABE Lagos, Christmas Night, Landmark Event Centre",
+    date: "25 December",
+    sourceId: "abe-lagos-christmas-night",
+    poster: "/landmarks/abe-lagos-christmas-night-2026.jpg",
   },
 ];
 
