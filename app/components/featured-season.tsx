@@ -1,11 +1,30 @@
-import { liveHomeFeatures } from "../live-directory";
+import { liveEventBySlug, liveHomeFeatures } from "../live-directory";
+import { presentEvent } from "../event-view";
+import { eventTripId } from "../trip";
 import { FeaturedSeasonGrid } from "./featured-season-grid";
 import { HomeSection } from "./home-section";
 
 const lede = "Discover headline concerts and festivals, then save your favourites to My trip.";
 
 export async function FeaturedSeason() {
-  const featured = await liveHomeFeatures();
+  const [existing, lojay] = await Promise.all([
+    liveHomeFeatures(),
+    liveEventBySlug("lojay-the-odyssey-lagos-2026"),
+  ]);
+  const featured = [...existing];
+  if (lojay?.poster && !featured.some((feature) => feature.id === lojay.slug)) {
+    const view = presentEvent(lojay);
+    featured.push({
+      id: "lojay-the-odyssey-lagos-2026",
+      artist: "Lojay",
+      title: "The Odyssey, Terra Kulture",
+      date: lojay.when,
+      region: view.region,
+      href: view.href,
+      tripId: eventTripId(lojay),
+      poster: { ...lojay.poster, name: "Lojay: The Odyssey", city: view.region },
+    });
+  }
 
   return (
     <HomeSection
