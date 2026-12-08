@@ -162,6 +162,14 @@ export const homeFeatureKeys: ReadonlyArray<HomeFeatureKey> = [
     poster: "/landmarks/detty-december-fest-2026.jpg",
   },
   {
+    id: "whip-charm-december-2026",
+    artist: "Whip & Charm",
+    title: "A Creative Detty December Experience, The Engine Room",
+    date: "22 December",
+    sourceId: "cms:event-lagos-nigeria-whip-charm-a-creative-detty-december-experience",
+    poster: "/landmarks/whip-charm-december-2026.webp",
+  },
+  {
     id: "alo-once-upon-a-song",
     artist: "ÀLÓ",
     title: "Once Upon a Song, MUSON Centre",
