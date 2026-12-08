@@ -301,6 +301,7 @@ export function homeFeatures(): HomeFeature[] {
  * festival page never borrows one night's poster.
  */
 export function posterForEvent(event: CircuitEvent): HomePoster | null {
+  if (event.poster) return { ...event.poster, name: presentEvent(event).name, city: event.region };
   if (!event.sourceId) return null;
   const key = homeFeatureKeys.find(
     (item) =>

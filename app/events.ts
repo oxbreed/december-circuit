@@ -10,6 +10,8 @@ export type CircuitEvent = {
   url?: string;
   urlLabel?: string;
   ticketsUrl?: string;
+  /** Poster shown on the event page without featuring it on the homepage. */
+  poster?: { src: string; alt: string; credit: string; width: number; height: number };
   /** Tier-1 feed id from event-feeds.ts when the row was confirmed by ingest. */
   sourceId?: string;
   /** Optional stable slug for CMS overlays. Seed rows omit this and use eventSlug(). */
@@ -21,6 +23,24 @@ export type CircuitEvent = {
  * a Tier-1 source still states the fields. Failed fetches never delete a seed row.
  */
 export const seedEvents: CircuitEvent[] = [
+  {
+    region: "Lagos",
+    when: "11 December",
+    summary: "Lojay: The Odyssey. Lojay brings The Odyssey, his live concert, to Victoria Island. Check the official concert site for ticket availability.",
+    venue: "Terra Kulture, Victoria Island, Lagos",
+    url: "https://lojaylive.com/",
+    urlLabel: "Official concert site",
+    ticketsUrl: "https://lojaylive.com/",
+    sourceId: "lojay-odyssey-lagos-2026",
+    slug: "lojay-the-odyssey-lagos-2026",
+    poster: {
+      src: "/landmarks/lojay-the-odyssey-2026.webp",
+      alt: "Lojay: The Odyssey live in concert poster for Friday 11 December in Lagos",
+      credit: "Concert poster: Lojay Music, via Highlywelcome.",
+      width: 753,
+      height: 1000,
+    },
+  },
   {
     region: "Lagos, Nigeria",
     when: "22 December",
