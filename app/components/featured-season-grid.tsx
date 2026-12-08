@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FEATURED_COUNT, FEATURED_OVERFLOW_ONLY, type HomeFeature } from "../home-featured";
+import { compareEventStarts } from "../event-dates";
 import { homeCard, homeSeeAll } from "./home-section";
 import { SaveTripButton } from "./save-trip-button";
 
@@ -54,11 +55,12 @@ function FeaturedCard({ feature, index }: { feature: HomeFeature; index: number 
 
 export function FeaturedSeasonGrid({ featured }: { featured: HomeFeature[] }) {
   const [expanded, setExpanded] = useState(false);
-  const primary = featured.filter((feature) => !FEATURED_OVERFLOW_ONLY.has(feature.id));
-  const overflowOnly = featured.filter((feature) => FEATURED_OVERFLOW_ONLY.has(feature.id));
+  const dated = [...featured].sort((a, b) => compareEventStarts(a.date, b.date));
+  const primary = dated.filter((feature) => !FEATURED_OVERFLOW_ONLY.has(feature.id));
+  const overflowOnly = dated.filter((feature) => FEATURED_OVERFLOW_ONLY.has(feature.id));
   const first = primary.slice(0, FEATURED_COUNT);
   const extras = [...primary.slice(FEATURED_COUNT), ...overflowOnly];
-  const visible = expanded ? [...first, ...extras] : first;
+  const visible = expanded ? dated : first;
 
   return (
     <div>
