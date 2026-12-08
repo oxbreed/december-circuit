@@ -93,6 +93,7 @@ export const HERO_POSTER_SLIDES: ReadonlyArray<{
   /** Optional CSS object-position for the 4:5 crop, e.g. "50% 30%". Default is centred. */
   objectPosition?: string;
 }> = [
+  { src: "/landmarks/tungba-christmas-portrait-2026.webp" },
   { src: "/landmarks/olamide-ybnl-reunion-2026.jpg" },
   { src: "/landmarks/live-out-loud-wizkid-abuja-2026.jpg" },
   { src: "/landmarks/asake-money-in-lagos-2026.jpg" },
