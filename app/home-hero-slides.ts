@@ -1,7 +1,8 @@
 import { events } from "./events";
+import { compareEventStarts } from "./event-dates";
 import { isFeaturedNightExpired } from "./event-expiry";
 import { eventSlug, presentEvent } from "./event-view";
-import { heroNightSlides, type HeroSlide } from "./hero-nightlife";
+import { heroNightSlides, type HeroSlide, type HeroPosterSlide } from "./hero-nightlife";
 import { homeFeaturesFrom } from "./home-featured";
 import { landmarks } from "./landmarks";
 
@@ -25,13 +26,13 @@ function creditLabel(credit: string | undefined) {
 }
 
 /**
- * Homepage hero carousel: featured posters first (homeFeatureKeys order, one
- * slide per poster), then the other event posters, then the city night photos.
+ * Homepage hero carousel: dated event posters in chronological order,
+ * one slide per poster, then the undated city night photos.
  * Changes only the carousel; card fallbacks in share-images.ts still follow
  * the landmarks.ts order.
  */
 export function homeHeroSlides(rows = events, now = new Date()): HeroSlide[] {
-  const slides: HeroSlide[] = [];
+  const slides: HeroPosterSlide[] = [];
   const seen = new Set<string>();
 
   const eventsByHref = new Map(rows.map((event) => [`/events/${eventSlug(event)}`, event]));
@@ -74,12 +75,12 @@ export function homeHeroSlides(rows = events, now = new Date()): HeroSlide[] {
     });
   }
 
-  return [...slides, ...heroNightSlides];
+  return [...slides.sort((a, b) => compareEventStarts(a.date, b.date)), ...heroNightSlides];
 }
 
 /**
  * The homepage hero slideshow: the ONE place to change which posters it shows.
- * Add, remove or reorder rows here (about eight is the design); nothing else needs editing.
+ * Add or remove rows here; the visible slides are sorted by event date.
  *
  * Each row names a poster already in `homeHeroSlides()` (the featured posters in
  * home-featured.ts and the extra ones above), so the caption, date and link always come from a
@@ -123,7 +124,7 @@ export type HeroStagePoster = {
   objectPosition?: string;
 };
 
-/** The slideshow posters, in `HERO_POSTER_SLIDES` order. Rows that cannot be resolved are skipped. */
+/** Dated slideshow posters, earliest first. Missing or expired rows are skipped. */
 export function heroStagePosters(rows = events): HeroStagePoster[] {
   const all = homeHeroSlides(rows);
   const posters: HeroStagePoster[] = [];
@@ -142,5 +143,5 @@ export function heroStagePosters(rows = events): HeroStagePoster[] {
       objectPosition: pick.objectPosition,
     });
   }
-  return posters;
+  return posters.sort((a, b) => compareEventStarts(a.date, b.date));
 }

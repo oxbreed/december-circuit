@@ -74,6 +74,12 @@ export function eventDateSpan(when: string) {
   return { start: dates.startDate, end };
 }
 
+/** Sort displayed event dates by start day; unknown dates follow known dates. */
+export function compareEventStarts(a: string, b: string): number {
+  const start = (label: string) => eventDateSpan(label)?.start ?? "9999";
+  return start(a).localeCompare(start(b));
+}
+
 /** Full weekday + date + year from sourced `when` only (no invented clock times). */
 export function fullEventDateLabel(when: string): string {
   const span = eventDateSpan(when);
