@@ -20,6 +20,7 @@ export function shareImageForCity(city: string): ShareImage {
 }
 
 export function shareImageForEvent(event: CircuitEvent): ShareImage {
+  if (event.poster) return { url: event.poster.src, alt: event.poster.alt, width: event.poster.width, height: event.poster.height };
   const view = presentEvent(event);
   const byName = landmarks.find((item) => item.name.toLowerCase().includes(view.name.toLowerCase().slice(0, 18)) || view.name.toLowerCase().includes(item.name.toLowerCase().slice(0, 18)));
   if (byName) return fromLandmark(byName);
