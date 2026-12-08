@@ -41,20 +41,20 @@ export type HomeFeatureKey = {
 
 export const homeFeatureKeys: ReadonlyArray<HomeFeatureKey> = [
   {
-    id: "lagos-feat-paris-2026",
-    artist: "Adekunle Gold & Tayc",
-    title: "Lagos feat. Paris, J. Randle Centre",
-    date: "11 December",
-    sourceId: "lagos-feat-paris-organiser",
-    poster: "/landmarks/lagos-feat-paris-2026.webp",
-  },
-  {
     id: "tungba-christmas-2026",
     artist: "Tungba Christmas",
     title: "Christmas Day Owambe, Detty December Village",
     date: "25 December",
     sourceId: "tungba-christmas-livespot",
     poster: "/landmarks/tungba-christmas-portrait-2026.webp",
+  },
+  {
+    id: "lagos-feat-paris-2026",
+    artist: "Adekunle Gold & Tayc",
+    title: "Lagos feat. Paris, J. Randle Centre",
+    date: "11 December",
+    sourceId: "lagos-feat-paris-organiser",
+    poster: "/landmarks/lagos-feat-paris-2026.webp",
   },
   {
     id: "wizkid-live-out-loud",
