@@ -55,12 +55,18 @@ function FeaturedCard({ feature, index }: { feature: HomeFeature; index: number 
 
 export function FeaturedSeasonGrid({ featured }: { featured: HomeFeature[] }) {
   const [expanded, setExpanded] = useState(false);
-  const dated = [...featured].sort((a, b) => compareEventStarts(a.date, b.date));
+  const lojay = featured.find((feature) => feature.id === "lojay-the-odyssey-lagos-2026");
+  const dated = featured.filter((feature) => feature.id !== lojay?.id).sort((a, b) => compareEventStarts(a.date, b.date));
   // The editorial swap applies only to this homepage display, never the calendar.
   const whip = dated.findIndex((feature) => feature.id === "whip-charm-december-2026");
   const alo = dated.findIndex((feature) => feature.id === "alo-once-upon-a-song");
   if (whip >= 0 && alo >= 0 && whip !== alo) {
     [dated[alo], dated[whip]] = [dated[whip], dated[alo]];
+  }
+  if (lojay) {
+    // Insert after the fourth visible card; preserve the pre-existing featured order.
+    const fourth = dated.filter((feature) => !FEATURED_OVERFLOW_ONLY.has(feature.id))[3];
+    dated.splice(fourth ? dated.indexOf(fourth) + 1 : dated.length, 0, lojay);
   }
   const primary = dated.filter((feature) => !FEATURED_OVERFLOW_ONLY.has(feature.id));
   const overflowOnly = dated.filter((feature) => FEATURED_OVERFLOW_ONLY.has(feature.id));
