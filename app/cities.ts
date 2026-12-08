@@ -94,10 +94,10 @@ export function cityDescription(city: CityRecord) {
     ? `${places} ${places === 1 ? "place" : "places"} listed${kinds ? `, from ${kinds}` : ""}`
     : "";
   if (city.events.length === 0) {
-    return `${where} guide for Detty December 2026: ${placeBit || "places on file"}. No confirmed December event is listed for this city yet.`;
+    return `Plan a trip to ${where}: ${placeBit || "places on file"}, with official links where available. No upcoming events are confirmed in our directory yet.`;
   }
-  const eventBit = `${city.events.length} confirmed December 2026 ${
+  const eventBit = `${city.events.length} upcoming ${
     city.events.length === 1 ? "event" : "events"
   }`;
-  return `${where} guide for Detty December 2026: ${eventBit}${placeBit ? ` and ${placeBit}` : ""}. See dates, venues and official links.`;
+  return `Plan a trip to ${where}: ${eventBit}${placeBit ? ` and ${placeBit}` : ""}. Find dates, venues and official links.`;
 }

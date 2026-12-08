@@ -32,7 +32,8 @@ export async function HomeHero() {
               Your guide to Detty <span className="italic text-oxide">December</span>
             </h1>
             <p className="mt-3 max-w-md text-base leading-7 text-muted sm:mt-4">
-              Find concerts and festivals, discover where to stay and eat, and plan your trip across West Africa.
+              Find concerts and festivals, discover where to stay and eat, and plan your trip across{" "}
+              <Link href="/west-africa" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">West Africa</Link>.
             </p>
             <div className="mt-5 flex flex-wrap gap-3 sm:mt-6">
               <Link href="/events" className={`${actionClass} bg-oxide text-chart`}>
