@@ -53,7 +53,7 @@ function FeaturedCard({ feature, index }: { feature: HomeFeature; index: number 
   );
 }
 
-export function FeaturedSeasonGrid({ featured }: { featured: HomeFeature[] }) {
+export function FeaturedSeasonGrid({ featured, gridId = "featured-events-grid" }: { featured: HomeFeature[]; gridId?: string }) {
   const [expanded, setExpanded] = useState(false);
   const lojay = featured.find((feature) => feature.id === "lojay-the-odyssey-lagos-2026");
   const dated = featured.filter((feature) => feature.id !== lojay?.id).sort((a, b) => compareEventStarts(a.date, b.date));
@@ -77,7 +77,7 @@ export function FeaturedSeasonGrid({ featured }: { featured: HomeFeature[] }) {
   return (
     <div>
       <ul
-        id="featured-events-grid"
+        id={gridId}
         aria-label="Featured events"
         className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:thin] sm:mx-0 sm:scroll-px-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4"
       >
@@ -91,7 +91,7 @@ export function FeaturedSeasonGrid({ featured }: { featured: HomeFeature[] }) {
             type="button"
             className={homeSeeAll}
             aria-expanded={expanded}
-            aria-controls="featured-events-grid"
+            aria-controls={gridId}
             onClick={() => setExpanded((open) => !open)}
           >
             {expanded ? "Show less" : "See more"}

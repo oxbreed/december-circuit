@@ -1,6 +1,6 @@
 import { datesOnFile } from "./event-dates";
 
-type EventDate = { when: string; region: string };
+type EventDate = { when: string; region: string; timeZone?: string };
 
 const countryTimeZones: Record<string, string> = {
   // Nigeria: WAT. Ghana and Côte d'Ivoire: GMT, no DST.
@@ -49,7 +49,12 @@ function localDay(now: Date, zone: string) {
 /** Treat source dates as inclusive local calendar days, not invented show times. */
 export function isEventExpired(event: EventDate, now = new Date()) {
   const span = validSpan(event.when);
-  const today = localDay(now, eventZone(event.region));
+  let today: string | null;
+  try {
+    today = localDay(now, event.timeZone ?? eventZone(event.region));
+  } catch {
+    today = localDay(now, eventZone(event.region));
+  }
   return span !== null && today !== null && span.end < today;
 }
 
@@ -59,7 +64,12 @@ export function isFeaturedNightExpired(event: EventDate, night: string, now = ne
   const eventSpan = validSpan(event.when);
   const nightSpan = validSpan(night);
   if (!eventSpan || !nightSpan || nightSpan.start < eventSpan.start || nightSpan.end > eventSpan.end) return false;
-  const today = localDay(now, eventZone(event.region));
+  let today: string | null;
+  try {
+    today = localDay(now, event.timeZone ?? eventZone(event.region));
+  } catch {
+    today = localDay(now, eventZone(event.region));
+  }
   return today !== null && nightSpan.end < today;
 }
 
