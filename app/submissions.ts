@@ -1,5 +1,7 @@
 "use server";
 
+import { after } from "next/server";
+
 import { directorySignIn } from "./directory-auth";
 import { isIntakeCategory, isIntakeCity, isIntakeKind } from "./place-intake";
 import {
@@ -8,6 +10,7 @@ import {
   PICTURE_STORE_MESSAGE,
   PICTURE_TYPE_MESSAGE,
 } from "./submission-picture";
+import { alertPendingSubmission } from "./submission-alert";
 import { createAnonClient } from "./supabase/server";
 
 export type SaveState = { status: "idle" | "saved" | "error"; message?: string };
@@ -203,6 +206,7 @@ export async function saveSubmission(_prev: SaveState, formData: FormData): Prom
   if (error) {
     return { status: "error", message: "The submission could not be saved." };
   }
+  after(() => alertPendingSubmission(row));
   if (kind === "event") {
     return {
       status: "saved",

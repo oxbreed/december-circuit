@@ -82,3 +82,25 @@ The page now states one of two cases plainly:
 - **Signed in as {email}:** you have a session, but that mailbox is not on the allowlist. `dirtydecember411@gmail.com` is always allowed.
 
 If a control-panel section fails, the rest of `/admin` should still open, with a short error on that section only.
+
+## Pending submission emails
+
+The directory can send one best-effort operator email to `hello@dirtydecember.info`
+after a form submission is saved as unpublished. Confirm the existing production Brevo key is
+authorised for transactional sends and set the sender on the Dirty December
+Vercel project before redeploying:
+
+- `BREVO_API_KEY`: the existing server-only project key. Never copy it into
+  public or preview configuration for this feature.
+- `SUBMISSION_ALERT_FROM_EMAIL`: a bare email address already verified in Brevo,
+  for example `alerts@dirtydecember.info` only if that sender is verified.
+
+Leave the sender unset to disable mail. The notice includes only the kind, submitted
+name and the link to the sign-in-protected Pending Approvals list. It never
+includes a submitter email, submitted URL, note, or private upload. Saving still
+succeeds if Brevo is unavailable; the dashboard remains the source of truth.
+Failures are logged without submission details; there are no automated retries.
+
+After enabling, submit one clearly labelled internal test through the public
+listing form. Check the pending queue and actual receipt at the hello inbox,
+then remove or reject the test submission rather than approving it.
