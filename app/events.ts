@@ -23,7 +23,7 @@ export type CircuitEvent = {
 export const seedEvents: CircuitEvent[] = [
   {
     region: "Lagos, Nigeria",
-    when: "22nd December, 2026",
+    when: "22 December",
     summary: "Whip & Charm – A Creative Detty December Experience. A hands-on craft workshop from noon to 6 pm Lagos time, with last entry at 5 pm. Tickets start at ₦20,000.",
     venue: "The Engine Room (Room G), Block 52A, Plot 28 Omorinre Johnson Street, Lekki, Lagos",
     url: "https://whipcharm.co.uk/",
