@@ -39,14 +39,11 @@ function normalizePath(value: unknown) {
 
 function countryFromHeaders(request: Request) {
   const headers = request.headers;
-  const raw =
-    headers.get("x-vercel-ip-country") ??
-    headers.get("cf-ipcountry") ??
-    headers.get("x-country-code") ??
-    null;
+  // Vercel sets this at its edge. Do not trust a client-provided country fallback.
+  const raw = process.env.VERCEL === "1" ? headers.get("x-vercel-ip-country") : null;
   if (!raw) return null;
   const code = raw.trim().toUpperCase();
-  if (!/^[A-Z]{2}$/.test(code) || code === "XX" || code === "T1") return null;
+  if (!/^[A-Z]{2}$/.test(code) || code === "XX" || code === "ZZ") return null;
   return code;
 }
 
