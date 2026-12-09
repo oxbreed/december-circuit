@@ -1,6 +1,7 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { directorySignIn } from "../../directory-auth";
+import { reviewReturnCookie, safeReviewReturn } from "../../listing-review-rules";
 import { siteUrl } from "../../site";
 import { createDirectoryClientForResponse } from "../../supabase/server";
 
@@ -20,7 +21,7 @@ function signInDestination(requestUrl: URL, reason?: string) {
   return destination;
 }
 
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
   const url = new URL(request.url);
   try {
     if (!directorySignIn().connected) {
@@ -37,6 +38,7 @@ export async function GET(request: Request) {
     }
 
     const destination = signInDestination(url);
+    const next = safeReviewReturn(request.cookies.get(reviewReturnCookie)?.value);
     const response = NextResponse.redirect(destination);
     const supabase = await createDirectoryClientForResponse(response);
     if (!supabase) {
@@ -59,6 +61,10 @@ export async function GET(request: Request) {
 
     if (error) {
       return NextResponse.redirect(signInDestination(url, "link-failed"));
+    }
+    if (next) {
+      response.headers.set("Location", new URL(next, destination).href);
+      response.cookies.delete(reviewReturnCookie);
     }
     return response;
   } catch {

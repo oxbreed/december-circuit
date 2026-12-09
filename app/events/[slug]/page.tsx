@@ -7,6 +7,8 @@ import { disclaimer } from "../../brand";
 import { AddToCalendar } from "../../components/add-to-calendar";
 import { Breadcrumbs } from "../../components/breadcrumbs";
 import { ListingRatings } from "../../components/listing-ratings";
+import { VisitorReviews } from "../../components/listing-visitor-reviews";
+import { isEventExpired } from "../../event-expiry";
 import { JsonLd } from "../../components/json-ld";
 import { RelatedEvents } from "../../components/related-events";
 import { DateBlock, PrimaryAction } from "../../components/event-card";
@@ -18,7 +20,7 @@ import { eventDateSpan, fullEventDateLabel } from "../../event-dates";
 import { checkedOn, eventSlug, isNewsSource, presentEvent } from "../../event-view";
 import { events } from "../../events";
 import { posterForEvent } from "../../home-featured";
-import { liveEventBySlug } from "../../live-directory";
+import { reviewEventBySlug } from "../../live-directory";
 import { nearbyStaysFor } from "../../nearby-stays";
 import { eventTripId } from "../../trip";
 import { breadcrumbJsonLd, eventJsonLd } from "../../jsonld";
@@ -40,7 +42,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const resolved = await liveEventBySlug(slug);
+  const resolved = await reviewEventBySlug(slug);
   if (!resolved) return { title: "Event" };
   const { event } = resolved;
   const view = presentEvent(event);
@@ -49,6 +51,7 @@ export async function generateMetadata({
     description: eventSeoDescription(event),
     path: view.href,
     image: shareImageForEvent(event),
+    ...(isEventExpired(event) ? { robots: { index: false, follow: true } } : {}),
   });
 }
 
@@ -58,7 +61,7 @@ export default async function EventPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const resolved = await liveEventBySlug(slug);
+  const resolved = await reviewEventBySlug(slug);
   if (!resolved) notFound();
   if (!resolved.canonical) {
     permanentRedirect(`/events/${eventSlug(resolved.event)}`);
@@ -66,6 +69,16 @@ export default async function EventPage({
 
   const event = resolved.event;
   const view = presentEvent(event);
+  if (isEventExpired(event)) return (
+    <main id="top" className="mx-auto w-full max-w-3xl px-5 pb-24 pt-28 md:px-8 md:pt-36">
+      <p className="text-sm font-semibold text-muted">Past event · This event has ended</p>
+      <h1 className="mt-3 font-display text-4xl leading-tight sm:text-6xl">{view.name}</h1>
+      <p className="mt-3 text-sm text-muted">{fullEventDateLabel(event.when)} · {view.venue ?? view.region}</p>
+      <a href="#visitor-reviews" className="mt-4 inline-flex bg-ink px-4 py-3 text-sm text-chart">Been here? Leave a review</a>
+      <Suspense fallback={<p className="mt-6 text-sm">Loading reviews…</p>}><VisitorReviews kind="event" slug={slug} /><ListingRatings kind="event" slug={slug} readOnly /></Suspense>
+      <Link href="/events" className="mt-6 inline-block underline underline-offset-4">Browse upcoming events</Link>
+    </main>
+  );
   const checked = checkedOn(event);
   const whenLabel = fullEventDateLabel(event.when);
   const span = eventDateSpan(event.when);
@@ -246,7 +259,8 @@ export default async function EventPage({
       </p>
       <p className="mt-6 max-w-xl text-sm leading-7 text-muted">{disclaimer}</p>
       <Suspense fallback={null}>
-        <ListingRatings kind="event" slug={slug} />
+        <VisitorReviews kind="event" slug={slug} open={false} />
+        <ListingRatings kind="event" slug={slug} readOnly />
       </Suspense>
     </main>
   );

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { signOut } from "../auth/actions";
 import { EmailSignIn } from "../components/email-sign-in";
 import { directorySignIn, isAdminEmail } from "../directory-auth";
+import { safeReviewReturn } from "../listing-review-rules";
 import { pageMetadata } from "../site";
 import { getDirectoryUser } from "../supabase/session";
 
@@ -47,7 +48,7 @@ function SignInFrame({ children }: { children: ReactNode }) {
   );
 }
 
-function UnsignedIn({ notice }: { notice?: string | null }) {
+function UnsignedIn({ notice, next }: { notice?: string | null; next?: string | null }) {
   return (
     <>
       {notice ? (
@@ -58,7 +59,7 @@ function UnsignedIn({ notice }: { notice?: string | null }) {
         a session on this site, including the admin console if your address is
         allowlisted.
       </p>
-      <EmailSignIn />
+      <EmailSignIn next={next} />
     </>
   );
 }
@@ -71,6 +72,7 @@ async function SignInSession({
   const user = await getDirectoryUser();
   const isAdmin = isAdminEmail(user?.email);
   const params = await searchParams;
+  const next = safeReviewReturn(params.next);
   const raw = params.signin;
   const reason = Array.isArray(raw) ? raw[0] : raw;
   const notice = signinMessage(reason);
@@ -80,6 +82,7 @@ async function SignInSession({
       {user ? (
         <>
           <p className="mt-6 max-w-xl text-base leading-7 text-ink">Signed in as {user.email}.</p>
+          {next && <Link className="mt-4 inline-block underline" href={next}>Back to visitor reviews</Link>}
           <form action={signOut} className="mt-6">
             <button
               type="submit"
@@ -98,7 +101,7 @@ async function SignInSession({
           ) : null}
         </>
       ) : (
-        <UnsignedIn notice={notice} />
+        <UnsignedIn notice={notice} next={next} />
       )}
     </SignInFrame>
   );

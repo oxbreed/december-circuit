@@ -10,6 +10,7 @@ import { cityRecordFor } from "../../cities";
 import { countriesOnFile } from "../../countries";
 import { Breadcrumbs } from "../../components/breadcrumbs";
 import { ListingRatings } from "../../components/listing-ratings";
+import { VisitorReviews } from "../../components/listing-visitor-reviews";
 import { JsonLd } from "../../components/json-ld";
 import { ListedStayPartners } from "../../components/partner-modules";
 import { pinForName } from "../../geo";
@@ -124,6 +125,7 @@ export default async function PlacePage({
       <h1 className="mt-3 font-display text-4xl leading-[0.95] tracking-tight sm:text-6xl">
         {place.name}
       </h1>
+      <a href="#visitor-reviews" className="mt-3 inline-flex text-sm underline underline-offset-4">Been here? Leave a review</a>
       <p className="mt-4 text-sm text-ink">
         {place.area ? `${place.area}, ` : null}
         {place.city}, {place.country}
@@ -272,7 +274,8 @@ export default async function PlacePage({
       </p>
       <p className="mt-6 max-w-xl text-sm leading-7 text-muted">{disclaimer}</p>
       <Suspense fallback={null}>
-        <ListingRatings kind="place" slug={slug} />
+        <VisitorReviews kind="place" slug={slug} />
+        <ListingRatings kind="place" slug={slug} readOnly />
       </Suspense>
     </main>
   );

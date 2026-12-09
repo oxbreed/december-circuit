@@ -19,7 +19,8 @@ import {
 } from "../components/admin-dashboard-section";
 import { WpProbeSection, WpProbeSectionFallback } from "../components/wp-probe-section";
 import { directorySignIn, isAdminEmail } from "../directory-auth";
-import { listPublicReviews, listUnpublishedSubmissions, signSubmissionPictures } from "../reviews";
+import { listUnpublishedSubmissions, signSubmissionPictures } from "../reviews";
+import { ListingReviewModeration } from "../components/listing-visitor-reviews";
 import { PICTURE_SHOW_MESSAGE } from "../submission-picture";
 import { pageMetadata } from "../site";
 import { getDirectoryUser } from "../supabase/session";
@@ -183,34 +184,6 @@ async function SubmissionsPanel() {
   );
 }
 
-async function ReviewsPanel() {
-  const reviews = await listPublicReviews();
-
-  return (
-    <section className="min-w-0">
-      <h2 className="font-display text-3xl leading-none tracking-tight">Reviews</h2>
-      <p className="mt-3 max-w-xl text-sm leading-7 text-muted">
-        Public text reviews already on file. Full UGC moderation UI stays on the pending Supabase
-        UGC branch. This panel only lists what main already exposes.
-      </p>
-      {reviews.failed ? (
-        <p className="mt-3 text-sm leading-7 text-muted">Reviews could not be read.</p>
-      ) : reviews.rows.length === 0 ? (
-        <p className="mt-3 text-sm leading-7 text-ink">No reviews are on file.</p>
-      ) : (
-        <ul className="mt-3 grid gap-3">
-          {reviews.rows.map((review) => (
-            <li key={review.id} className="border border-ink/15 bg-chart px-4 py-3 text-sm leading-6 text-ink">
-              {review.body}
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
-  );
-}
-
-
 async function AdminPendingBadge() {
   let count = 0;
   try {
@@ -363,7 +336,7 @@ async function AdminSession({
             </section>
           }
         >
-          {safeSection("Reviews", () => ReviewsPanel())}
+          {safeSection("Reviews", () => ListingReviewModeration())}
         </Suspense>
       ) : null}
 
