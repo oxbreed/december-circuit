@@ -4,6 +4,7 @@ import { cache } from "react";
 import { isMissingRelationError, requireAdminService } from "./admin-guard";
 import { recordAdminAudit } from "./admin-audit";
 import type { CircuitEvent } from "./events";
+import { datesOnFile } from "./event-dates";
 import { eventSlug } from "./event-view";
 import type { FramePhoto } from "./landmarks";
 import type { Place } from "./places";
@@ -272,7 +273,20 @@ export function mergeEventsWithEntries(seed: CircuitEvent[], entries: DirectoryE
       if (overlay.status === "unpublished" || overlay.status === "draft") continue;
       if (!isLiveNow(overlay, now)) continue;
       const next = eventFromEntry(overlay);
-      if (next) merged.push(next);
+      // Only this curated edition has confirmedDetails. Carry it across a CMS
+      // update only while the date, ticket destination and venue still agree.
+      if (
+        next && event.confirmedDetails &&
+        datesOnFile(next.when).startDate === event.confirmedDetails.startDate.slice(0, 10) &&
+        next.ticketsUrl === event.ticketsUrl &&
+        (!optional(overlay.payload, "venue") || optional(overlay.payload, "venue") === event.venue)
+      ) {
+        merged.push({
+          ...next,
+          venue: event.venue,
+          confirmedDetails: event.confirmedDetails,
+        });
+      } else if (next) merged.push(next);
       else merged.push(event);
     } else {
       merged.push(event);
