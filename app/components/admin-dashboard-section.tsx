@@ -14,6 +14,7 @@ import {
   type VitalTile,
 } from "../admin-dashboard";
 import { AdminDashboardChart, AdminDashboardChartLegend } from "./admin-dashboard-chart";
+import { countryLabel, trafficLimit, trafficMethod, trafficTotals } from "../traffic-report";
 import { AdminDashboardRange } from "./admin-dashboard-range";
 
 function formatDelta(value: number | null) {
@@ -93,18 +94,20 @@ function KpiCard({
   value,
   delta,
   note,
+  hideDelta = false,
 }: {
   label: string;
   value: string;
   delta: number | null;
   note?: string;
+  hideDelta?: boolean;
 }) {
   const change = formatDelta(delta);
   return (
     <li className="border border-ink/15 bg-chart px-4 py-4">
       <p className="text-[10px] uppercase tracking-[0.16em] text-muted">{label}</p>
       <p className="mt-2 font-display text-2xl leading-none tracking-tight whitespace-nowrap tabular-nums sm:text-3xl">{value}</p>
-      <p className={`mt-2 text-sm leading-6 ${change.tone}`}>{change.text}</p>
+      {hideDelta ? null : <p className={`mt-2 text-sm leading-6 ${change.tone}`}>{change.text}</p>}
       {note ? <p className="mt-1 text-sm leading-6 text-muted">{note}</p> : null}
     </li>
   );
@@ -168,7 +171,7 @@ function RankedList({ rows }: { rows: CountRow[] }) {
   );
 }
 
-function KpiGrid({ widget }: { widget: DashboardWidget<DashboardKpis> }) {
+function KpiGrid({ widget, report }: { widget: DashboardWidget<DashboardKpis>; report: DashboardReport }) {
   if (!widget.ok || !widget.data) {
     return (
       <p className="mt-6 text-sm leading-7 text-muted">
@@ -177,31 +180,33 @@ function KpiGrid({ widget }: { widget: DashboardWidget<DashboardKpis> }) {
     );
   }
   const k = widget.data;
+  const totals = report.trafficCountries ? trafficTotals(report.trafficCountries) : null;
   return (
     <ul className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
       <KpiCard
-        label="Page views"
+        label="Filtered pageviews"
         value={formatCount(k.pageViews)}
         delta={k.pageViewsDelta}
       />
       <KpiCard
-        label="Approximate sessions"
-        value={formatCount(k.sessions)}
-        delta={k.sessionsDelta}
-        note="Views that share a country and browser string are grouped. This site does not store a visitor id."
+        label="Likely automated pageviews"
+        value={totals ? formatCount(totals.automated) : "Unavailable"}
+        delta={null}
+        hideDelta
+        note={totals ? `${formatCount(totals.raw)} raw pageviews before filtering. Not a visitor count.` : undefined}
       />
       <KpiCard label="Outbound clicks" value={formatCount(k.clicks)} delta={k.clicksDelta} />
       <KpiCard
-        label="Click-through"
+        label="Clicks per filtered pageview"
         value={formatPercent(k.ctr)}
         delta={k.ctrDelta}
-        note="Outbound clicks divided by page views."
+        note="All recorded outbound clicks divided by filtered pageviews. Not a conversion rate."
       />
       <KpiCard
-        label="Partner earning clicks"
+        label="Tagged affiliate clicks"
         value={formatCount(k.earningClicks)}
         delta={k.earningClicksDelta}
-        note="Clicks marked as earning, when a partner ID is set."
+        note="A tracking tag was present. This does not confirm bookings or revenue."
       />
       <KpiCard label="Submissions" value={formatCount(k.submissions)} delta={k.submissionsDelta} />
     </ul>
@@ -237,15 +242,14 @@ export function AdminDashboardView({
         <div className="min-w-0">
           <h2 className="font-display text-3xl leading-none tracking-tight">Dashboard / Insights</h2>
           <p className="mt-3 max-w-xl text-sm leading-7 text-muted">
-            First-party traffic for dirtydecember.info. {rangeLabel(report.range)}. {bounds}. Bot user
-            agents are left out of page view totals. The migration test click is left out of click
-            totals.
+            First-party traffic for dirtydecember.info. {rangeLabel(report.range)}. {bounds}.
+            Pageviews exclude recognisable automation. They do not measure unique visitors.
           </p>
         </div>
         <AdminDashboardRange range={report.range} />
       </div>
 
-      <KpiGrid widget={report.kpis} />
+      <KpiGrid widget={report.kpis} report={report} />
 
       <div className="mt-6">
         <Widget
@@ -353,9 +357,8 @@ function DashboardHeader({ range }: { range: DashboardRange }) {
       <div className="min-w-0">
         <h2 className="font-display text-3xl leading-none tracking-tight">Dashboard / Insights</h2>
         <p className="mt-3 max-w-xl text-sm leading-7 text-muted">
-          First-party traffic for dirtydecember.info. {rangeLabel(range)}. {bounds}. Bot user
-          agents are left out of page view totals. The migration test click is left out of click
-          totals.
+          First-party traffic for dirtydecember.info. {rangeLabel(range)}. {bounds}.
+          Pageviews exclude recognisable automation. They do not measure unique visitors.
         </p>
       </div>
       <AdminDashboardRange range={range} />
@@ -374,7 +377,7 @@ function WidgetFallback({ title, tall = false }: { title: string; tall?: boolean
 
 async function KpisBlock({ range }: { range: DashboardRange }) {
   const { report } = await loadAdminDashboard(range);
-  return <KpiGrid widget={report.kpis} />;
+  return <KpiGrid widget={report.kpis} report={report} />;
 }
 
 async function SeriesBlock({ range }: { range: DashboardRange }) {
@@ -399,6 +402,36 @@ async function SeriesBlock({ range }: { range: DashboardRange }) {
   );
 }
 
+async function CountryTrafficBlock({ range }: { range: DashboardRange }) {
+  const { report } = await loadAdminDashboard(range);
+  const rows = report.trafficCountries;
+  if (!rows) return <p className="mt-6 text-sm text-muted">The full country report is unavailable. No partial export is offered.</p>;
+  const totals = trafficTotals(rows);
+  const params = new URLSearchParams({ range, end: report.periodEnd });
+  return <section className="mt-6 border border-ink/15 bg-chart p-4" aria-labelledby="country-traffic-heading">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <h3 id="country-traffic-heading" className="text-sm font-semibold">Traffic by country</h3>
+      <a className="text-sm underline underline-offset-4" href={`/api/admin/traffic-report?${params}`}>Download country report (CSV)</a>
+    </div>
+    <p className="mt-2 text-xs leading-5 text-muted">{trafficMethod}. {trafficLimit}</p>
+    <p className="mt-1 text-xs leading-5 text-muted">UTC: {report.periodStart} to {report.periodEnd} (end exclusive).</p>
+    <div className="mt-3 overflow-x-auto">
+      <table className="w-full min-w-96 text-left text-sm tabular-nums">
+        <thead><tr>
+          <th scope="col">Country</th><th scope="col">Filtered</th><th scope="col">Likely automated</th><th scope="col">Raw</th>
+        </tr></thead>
+        <tbody>{rows.map((row) => <tr key={row.code} className="border-t border-ink/10">
+          <th className="py-1 font-normal" scope="row">{countryLabel(row.code)}</th>
+          <td>{formatCount(row.raw - row.automated)}</td><td>{formatCount(row.automated)}</td><td>{formatCount(row.raw)}</td>
+        </tr>)}</tbody>
+        <tfoot><tr className="border-t border-ink/20 font-semibold">
+          <th scope="row">Total</th><td>{formatCount(totals.filtered)}</td><td>{formatCount(totals.automated)}</td><td>{formatCount(totals.raw)}</td>
+        </tr></tfoot>
+      </table>
+    </div>
+  </section>;
+}
+
 async function TopsBlock({ range }: { range: DashboardRange }) {
   const { report } = await loadAdminDashboard(range);
   return (
@@ -413,9 +446,7 @@ async function TopsBlock({ range }: { range: DashboardRange }) {
       >
         {report.topReferrers.data ? <RankedList rows={report.topReferrers.data} /> : null}
       </Widget>
-      <Widget title="Countries" widget={report.topCountries} empty="No country data in this period.">
-        {report.topCountries.data ? <RankedList rows={report.topCountries.data} /> : null}
-      </Widget>
+
       <Widget title="Devices" widget={report.topDevices} empty="No device data in this period.">
         {report.topDevices.data ? <RankedList rows={report.topDevices.data} /> : null}
       </Widget>
@@ -497,6 +528,9 @@ export async function AdminDashboardSection({
         }
       >
         <KpisBlock range={range} />
+      </Suspense>
+      <Suspense fallback={<p className="mt-6 text-sm text-muted">Loading country traffic…</p>}>
+        <CountryTrafficBlock range={range} />
       </Suspense>
       <div className="mt-6">
         <Suspense fallback={<WidgetFallback title="Page views and clicks" tall />}>

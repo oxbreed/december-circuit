@@ -6,6 +6,8 @@ import { createServiceClient } from "./supabase/server";
 import { getDirectoryUser } from "./supabase/session";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import { parseTrafficCountries, type TrafficCountry } from "./traffic-report";
+
 export const dashboardRanges = ["24h", "7d", "30d", "90d"] as const;
 export type DashboardRange = (typeof dashboardRanges)[number];
 
@@ -62,6 +64,7 @@ export type DashboardReport = {
   topPages: DashboardWidget<CountRow[]>;
   topReferrers: DashboardWidget<CountRow[]>;
   topCountries: DashboardWidget<CountRow[]>;
+  trafficCountries?: TrafficCountry[];
   topDevices: DashboardWidget<CountRow[]>;
   topBrowsers: DashboardWidget<CountRow[]>;
   topPartners: DashboardWidget<CountRow[]>;
@@ -72,7 +75,7 @@ export type DashboardReport = {
 };
 
 const TEST_PLACEMENT = "admin-migration-verify";
-const BOT_UA = /bot|crawler|spider|slurp|bingpreview|facebookexternalhit|bytespider/i;
+const BOT_UA = /bot|crawler|spider|slurp|bingpreview|facebookexternalhit|headless|curl\/|lighthouse/i;
 const VITAL_THRESHOLDS: Record<VitalTile["metric"], { good: number; poor: number; unit: VitalTile["unit"] }> = {
   LCP: { good: 2500, poor: 4000, unit: "ms" },
   INP: { good: 200, poor: 500, unit: "ms" },
@@ -489,6 +492,7 @@ function reportFromRpc(range: DashboardRange, period: Period, payload: Record<st
     topPages: ok(withPageHrefs(asCountRows(payload.topPages))),
     topReferrers: ok(asCountRows(payload.topReferrers)),
     topCountries: ok(topMap(new Map(countries.map((row) => [row.label, row.count])))),
+    trafficCountries: parseTrafficCountries(payload.trafficCountries, pageViews),
     topDevices: ok(asCountRows(payload.topDevices, 6)),
     topBrowsers: ok(asCountRows(payload.topBrowsers, 6)),
     topPartners: ok(asCountRows(payload.topPartners)),
@@ -525,14 +529,15 @@ async function loadDashboardFromRows(
   const [viewsResult, clicksResult, submissionsResult, vitalsResult] = await Promise.all([
     (async () => {
       try {
-        const { data, error } = await supabase
+        const { data, error, count } = await supabase
           .from("page_views")
-          .select("path, country, referrer, ua, ts")
+          .select("path, country, referrer, ua, ts", { count: "exact" })
           .gte("ts", since)
           .lt("ts", until)
           .order("ts", { ascending: false })
           .limit(20000);
         if (error) throw error;
+        if (count === null || count !== (data?.length ?? 0)) throw new Error("Incomplete pageview fallback.");
         return { ok: true as const, rows: (data ?? []) as ViewRow[] };
       } catch (error) {
         return { ok: false as const, error };
@@ -849,7 +854,7 @@ async function loadCachedDashboardReport(range: DashboardRange, endIso: string):
   if (!supabase) return emptyReport(range, period, "Database not connected. The server key is not set.");
 
   try {
-    const { data, error } = await supabase.rpc("admin_insights_report", {
+    const { data, error } = await supabase.rpc("admin_insights_report_v2", {
       p_range: range,
       p_end: endIso,
     });
@@ -869,8 +874,9 @@ async function loadCachedDashboardReport(range: DashboardRange, endIso: string):
 
 export const loadAdminDashboard = cache(async (
   range: DashboardRange,
+  snapshot?: string,
 ): Promise<{ report: DashboardReport; reason: "ok" | "no-key" | "forbidden" }> => {
-  const endTick = new Date(Math.floor(Date.now() / 60_000) * 60_000);
+  const endTick = snapshot ? new Date(snapshot) : new Date(Math.floor(Date.now() / 60_000) * 60_000);
   const period = periodFor(range, endTick);
   const gate = await requireAdminService();
   if (!gate.ok) {
