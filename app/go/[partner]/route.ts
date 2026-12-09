@@ -1,5 +1,6 @@
 import { after, NextResponse, type NextRequest } from "next/server";
 import { partnerDestination } from "../../affiliate-config";
+import { hasAnalyticsConsentCookie } from "../../analytics-consent";
 import { isPartnerSlug } from "../../affiliate-partners";
 import {
   clip,
@@ -36,25 +37,28 @@ export async function GET(
   };
   const { url, earning } = partnerDestination(partner, query);
 
-  const referrer = request.headers.get("referer");
-  const fromPath = sameSitePath(referrer, request.url);
-  const extRef = referrerHost(referrer, request.url);
-  const country = countryFromHeaders(request.headers);
-  const target = [query.name, query.city, query.country].filter(Boolean).join(", ") || null;
+  const consentCookie = request.headers.get("cookie");
+  if (hasAnalyticsConsentCookie(consentCookie)) {
+    const referrer = request.headers.get("referer");
+    const fromPath = sameSitePath(referrer, request.url);
+    const extRef = referrerHost(referrer, request.url);
+    const country = countryFromHeaders(request.headers);
+    const target = [query.name, query.city, query.country].filter(Boolean).join(", ") || null;
 
-  after(() =>
-    logOutboundClick({
-      kind: "partner",
-      partner,
-      target,
-      destinationHost: url.host,
-      placement,
-      fromPath,
-      referrerHost: extRef,
-      country,
-      earning,
-    }),
-  );
+    after(() =>
+      logOutboundClick({
+        kind: "partner",
+        partner,
+        target,
+        destinationHost: url.host,
+        placement,
+        fromPath,
+        referrerHost: extRef,
+        country,
+        earning,
+      }, consentCookie),
+    );
+  }
 
   const response = NextResponse.redirect(url, 302);
   response.headers.set("Cache-Control", "no-store");

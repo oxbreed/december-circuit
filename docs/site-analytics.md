@@ -92,3 +92,7 @@ See `.env.example`.
 ## Build note
 
 Same `cacheComponents` rules as WP probes: keep `/admin` `searchParams` await inside the session `Suspense` child. Do not add `export const runtime = "nodejs"` or `dynamic = "force-dynamic"` on analytics routes.
+
+### Consent for outbound click measurement
+
+First-party affiliate, sponsor and ticket click records require an explicit accepted analytics cookie on the request. Rejecting or not choosing analytics does not interrupt partner redirects or remove existing affiliate tags. Booking and commission figures are reported by the partner, not inferred from first-party click counts. Historical click totals may include records from before consent was enforced at the server, so do not interpret a change across the release date as a change in demand.

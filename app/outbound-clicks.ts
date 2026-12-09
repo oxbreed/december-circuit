@@ -1,4 +1,5 @@
 import "server-only";
+import { hasAnalyticsConsentCookie } from "./analytics-consent";
 import { createClient } from "@supabase/supabase-js";
 
 /**
@@ -84,8 +85,8 @@ export type OutboundClick = {
   earning: boolean;
 };
 
-export async function logOutboundClick(click: OutboundClick) {
-  if (clicksDisabled()) return;
+export async function logOutboundClick(click: OutboundClick, consentCookie: string | null) {
+  if (!hasAnalyticsConsentCookie(consentCookie) || clicksDisabled()) return;
   const supabase = serviceClient();
   if (!supabase) return;
   try {
