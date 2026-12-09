@@ -1,4 +1,5 @@
 import { after, NextResponse } from "next/server";
+import { hasAnalyticsConsentCookie } from "../../../analytics-consent";
 import { eventBySlug } from "../../../event-view";
 import { currentSponsors } from "../../../sponsors";
 import { clip, countryFromHeaders, logOutboundClick } from "../../../outbound-clicks";
@@ -29,6 +30,9 @@ function normalizePath(value: unknown) {
 }
 
 export async function POST(request: Request) {
+  const consentCookie = request.headers.get("cookie");
+  if (!hasAnalyticsConsentCookie(consentCookie)) return noStore(204);
+
   let body: unknown;
   try {
     body = await request.json();
@@ -70,7 +74,7 @@ export async function POST(request: Request) {
       fromPath,
       country,
       earning: false,
-    }),
+    }, consentCookie),
   );
 
   return noStore(204);

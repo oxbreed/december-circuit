@@ -6,6 +6,18 @@ export const ANALYTICS_CONSENT_OPEN_EVENT = "dd-analytics-consent-open";
 
 export type AnalyticsConsent = "accepted" | "rejected";
 
+/** Use the explicit preference on this request; missing or conflicting cookies fail closed. */
+export function hasAnalyticsConsentCookie(cookieHeader: string | null): boolean {
+  const values: string[] = [];
+  for (const token of (cookieHeader ?? "").split(";")) {
+    const equals = token.indexOf("=");
+    if (equals < 0 || token.slice(0, equals).trim() !== ANALYTICS_CONSENT_COOKIE) continue;
+    values.push(token.slice(equals + 1).trim());
+  }
+  return values.length === 1 && values[0] === "accepted";
+}
+
+
 type Stored = {
   value: AnalyticsConsent;
   savedAt: number;
