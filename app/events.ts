@@ -7,6 +7,18 @@ export type CircuitEvent = {
   summary: string;
   /** Optional short venue line for the event page and calendar links. Overrides the venue parsed from the summary. */
   venue?: string;
+  /** Exact details independently confirmed for this event edition. */
+  confirmedDetails?: {
+    venueName: string;
+    streetAddress: string;
+    addressLocality: string;
+    addressRegion: string;
+    addressCountry: string;
+    startDate: string;
+    endDate: string;
+    startingPrice: number;
+    currency: string;
+  };
   url?: string;
   urlLabel?: string;
   ticketsUrl?: string;
@@ -55,6 +67,17 @@ export const seedEvents: CircuitEvent[] = [
     when: "22 December",
     summary: "Whip & Charm – A Creative Detty December Experience. A hands-on craft workshop from noon to 6 pm Lagos time, with last entry at 5 pm. Tickets start at ₦20,000.",
     venue: "The Engine Room (Room G), Block 52A, Plot 28 Omorinre Johnson Street, Lekki, Lagos",
+    confirmedDetails: {
+      venueName: "The Engine Room",
+      streetAddress: "Block 52A, Plot 28 Omorinre Johnson Street",
+      addressLocality: "Lekki",
+      addressRegion: "Lagos",
+      addressCountry: "NG",
+      startDate: "2026-12-22T12:00:00+01:00",
+      endDate: "2026-12-22T18:00:00+01:00",
+      startingPrice: 20000,
+      currency: "NGN",
+    },
     url: "https://whipcharm.co.uk/",
     urlLabel: "Organiser's page",
     ticketsUrl: "https://whipcharm.co.uk/tickets",
