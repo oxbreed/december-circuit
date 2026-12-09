@@ -24,7 +24,7 @@ import { eventTripId } from "./trip";
  * their event pages, posters, and calendar listings.
  */
 export const FEATURED_COUNT = 8;
-export const FEATURED_OVERFLOW_ONLY: ReadonlySet<string> = new Set(["abe-lagos-christmas-night"]);
+export const FEATURED_OVERFLOW_ONLY: ReadonlySet<string> = new Set();
 
 export type HomeFeatureKey = {
   id: string;
@@ -225,14 +225,6 @@ export const homeFeatureKeys: ReadonlyArray<HomeFeatureKey> = [
     date: "28 December",
     sourceId: "detty-december-fest",
     poster: "/landmarks/detty-december-fest-young-thug-2026.jpg",
-  },
-  {
-    id: "abe-lagos-christmas-night",
-    artist: "All Black Everything",
-    title: "ABE Lagos, Christmas Night, Landmark Event Centre",
-    date: "25 December",
-    sourceId: "abe-lagos-christmas-night",
-    poster: "/landmarks/abe-lagos-christmas-night-2026.jpg",
   },
 ];
 

@@ -60,7 +60,6 @@ const organiserByHost: Record<string, string> = {
   "afrojazzfest.org": "AfroJazz Fest",
   "bhimfestival.com": "BHIM Festival",
   "lolmusicfest.com": "Live Out Loud Music Festival",
-  "abetour.com": "All Black Everything",
   "carnival.crossriverstate.gov.ng": "Carnival Calabar",
   "mainlandblockparty.com": "Mainland Block Party",
 };
