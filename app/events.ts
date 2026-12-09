@@ -45,6 +45,31 @@ export type CircuitEvent = {
  */
 export const seedEvents: CircuitEvent[] = [
   {
+    region: "Conakry, Guinea",
+    when: "11-13 December",
+    summary: "Festival du Garba Guinée. A three-day food and live music festival with Habib Fatako as guest of honour, AB Sylla on the lineup and live Zouglou. The organiser sells tickets at the entrance only, from GNF 35,000; there is no online booking.",
+    venue: "Esplanade du Palais du Peuple, Conakry",
+    url: "https://festivalgarbaguinee.com/programmation",
+    urlLabel: "Official programme",
+    ticketsUrl: "https://festivalgarbaguinee.com/billetterie",
+    timeZone: "Africa/Conakry",
+    sourceId: "festival-du-garba-guinee-organiser",
+    slug: "festival-du-garba-guinee-conakry-2026",
+    poster: {
+      src: "/landmarks/festival-du-garba-guinee-2026.webp",
+      alt: "Festival du Garba Guinée poster for 11–13 December at the Esplanade du Palais du Peuple in Conakry",
+      credit: "Festival du Garba Guinée / Borimaïnce Events, official editorial press kit.",
+      width: 1284,
+      height: 1662,
+    },
+    autoFeatured: {
+      artist: "Habib Fatako",
+      officialUrl: "https://festivalgarbaguinee.com/accreditation#kit-presse",
+      verifiedOn: "2026-12-09",
+      posterRights: "organiser-cleared",
+    },
+  },
+  {
     region: "Lagos",
     when: "11 December",
     summary: "Lojay: The Odyssey. Lojay brings The Odyssey, his live concert, to Victoria Island. Check the official concert site for ticket availability.",
