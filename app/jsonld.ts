@@ -349,10 +349,16 @@ export function webPageJsonLd({
 
 export function eventJsonLd(event: CircuitEvent) {
   const view = presentEvent(event);
-  const timed = startDateWithTime(event);
+  const details = event.confirmedDetails;
+  const timed = details ?? startDateWithTime(event);
   const cityRow = places.find((item) => item.city === event.region);
   const address: Record<string, string> = { "@type": "PostalAddress" };
-  if (cityRow) {
+  if (details) {
+    address.streetAddress = details.streetAddress;
+    address.addressLocality = details.addressLocality;
+    address.addressRegion = details.addressRegion;
+    address.addressCountry = details.addressCountry;
+  } else if (cityRow) {
     address.addressLocality = cityRow.city;
     address.addressCountry = cityRow.country;
   } else if (event.region === "Ghana") {
@@ -366,7 +372,8 @@ export function eventJsonLd(event: CircuitEvent) {
     "@type": "Place",
     address,
   };
-  if (view.venue) location.name = view.venue;
+  if (details) location.name = details.venueName;
+  else if (view.venue) location.name = view.venue;
   else location.name = event.region;
 
   const pin = pinForName(event.region, view.venue);
@@ -398,9 +405,12 @@ export function eventJsonLd(event: CircuitEvent) {
   if (performers.length > 0) {
     data.performer = performers.map((name) => ({ "@type": "PerformingGroup", name }));
   }
-  // Ticket link only; price appears only when the summary states one.
   const offers = offersFor(event);
-  if (offers) data.offers = offers;
+  if (offers) {
+    data.offers = details
+      ? { ...offers, price: details.startingPrice, priceCurrency: details.currency }
+      : offers;
+  }
   if (event.url) data.sameAs = event.ticketsUrl ?? event.url;
   return data;
 }
