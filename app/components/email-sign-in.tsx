@@ -5,11 +5,12 @@ import { sendSignInLink, type SignInState } from "../auth/actions";
 
 const initial: SignInState = { status: "idle" };
 
-export function EmailSignIn() {
+export function EmailSignIn({ next }: { next?: string | null } = {}) {
   const [state, action, pending] = useActionState(sendSignInLink, initial);
 
   return (
     <form action={action} className="mt-6 grid max-w-xl gap-2">
+      {next && <input type="hidden" name="next" value={next} />}
       <label className="block min-w-0">
         <span className="mb-1 block text-[10px] uppercase tracking-[0.16em] text-muted">Email</span>
         <input

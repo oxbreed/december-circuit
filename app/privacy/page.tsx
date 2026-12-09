@@ -92,7 +92,11 @@ export default function PrivacyPage() {
         <p>
           When you rate an event or place, we store your star score, the listing
           and your account ID so you can update your rating. Other visitors can
-          see the average score and the number of ratings.
+          see the average score and the number of ratings. When you write a
+          listing review, we also store your text and score with your account
+          ID and the listing. New reviews and edits are held for moderation.
+          If approved, visitors see the text and score, not your account ID
+          or email. Please leave contact details and booking references out.
         </p>
         <p>
           My trip is saved in this browser only. It stores the kind and id of an
@@ -168,8 +172,7 @@ export default function PrivacyPage() {
           What is not collected
         </h2>
         <p>
-          There is no advertising cookie from this directory’s own code. A
-          review has no rating. A newsletter is not offered, and no fare,
+          There is no advertising cookie from this directory’s own code. A newsletter is not offered, and no fare,
           ticket, or room is sold on this site. If a newsletter is added, this
           notice will be updated before it starts. First-party visit and click
           rows do not store your IP address.
@@ -181,8 +184,8 @@ export default function PrivacyPage() {
           write a review, and so the admin page can stay closed to everyone
           else. A submission is stored so a person can check it before anything
           from it is considered for the public records. The picture is stored so
-          that check can include the image you chose. A review is stored so the
-          text can be shown on the site. My trip stays on the device so you can
+          that check can include the image you chose. A listing review is stored
+          so the operator can moderate it before it appears on the listing. My trip stays on the device so you can
           keep a list without an account. The map tiles are requested so the map
           can be drawn. The headlines are read so the ticker and the news page
           can show them. Enquiry mail is read so the operator can reply. A message left

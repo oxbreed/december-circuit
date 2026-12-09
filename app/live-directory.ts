@@ -18,14 +18,19 @@ import {
 import { eventBySlug, eventSlug } from "./event-view";
 import type { CircuitEvent } from "./events";
 
-async function loadLiveEvents(): Promise<CircuitEvent[]> {
+async function loadPublishedEvents(): Promise<CircuitEvent[]> {
   "use cache";
   cacheLife({ stale: 0, revalidate: 60, expire: 300 });
   const entries = await listPublicDirectoryEntries();
-  return unexpiredEvents(entries.length ? mergeEventsWithEntries(events, entries) : events);
+  return entries.length ? mergeEventsWithEntries(events, entries) : events;
 }
 
-export const liveEvents = cache(loadLiveEvents);
+export const liveEvents = cache(async () => unexpiredEvents(await loadPublishedEvents()));
+
+/** Public detail access only; never use this as an upcoming feed. */
+export async function reviewEventBySlug(slug: string) {
+  return eventBySlug(slug, await loadPublishedEvents());
+}
 
 // Publication windows use the current time. Evaluate inside a short-lived
 // cache, as with live events, so populated directories can prerender.

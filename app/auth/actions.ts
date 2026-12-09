@@ -1,5 +1,7 @@
 "use server";
 
+import { cookies } from "next/headers";
+import { reviewReturnCookie, safeReviewReturn } from "../listing-review-rules";
 import { redirect } from "next/navigation";
 import { directorySignIn } from "../directory-auth";
 import { siteUrl } from "../site";
@@ -50,6 +52,10 @@ export async function sendSignInLink(_prev: SignInState, formData: FormData): Pr
     if (error) {
       return { status: "error", message: signInOtpMessage(error) };
     }
+    const next = safeReviewReturn(formData.get("next"));
+    const jar = await cookies();
+    if (next) jar.set(reviewReturnCookie, next, { maxAge: 1800, httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/" });
+    else jar.delete(reviewReturnCookie);
     return { status: "sent" };
   } catch {
     return { status: "error", message: "The sign-in link could not be sent." };
