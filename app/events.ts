@@ -5,6 +5,8 @@ export type CircuitEvent = {
   region: string;
   when: string;
   summary: string;
+  /** Source-backed display name when punctuation in the title is not a sentence break. */
+  name?: string;
   /** Optional short venue line for the event page and calendar links. Overrides the venue parsed from the summary. */
   venue?: string;
   /** Exact details independently confirmed for this event edition. */
@@ -112,6 +114,7 @@ export const seedEvents: CircuitEvent[] = [
   {
     region: "Lagos",
     when: "11 December",
+    name: "Lagos feat. Paris",
     summary: "Lagos feat. Paris. Adekunle Gold and Tayc headline a night of Nigerian and French music in Onikan. Starts at 7pm WAT.",
     venue: "J. Randle Centre for Yoruba Culture and History, Onikan",
     url: "https://lagosfeatparis.com/",

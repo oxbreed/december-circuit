@@ -1,3 +1,4 @@
+import { dakarHeritageGuide, heritageItineraries, heritageItineraryHref } from "../city-itineraries";
 import { liveEvents } from "../live-directory";
 import Link from "next/link";
 import { disclaimer } from "../brand";
@@ -29,7 +30,9 @@ export const metadata = pageMetadata({
 
 export default async function WestAfricaPage() {
   const events = await liveEvents();
-  const countries = countriesOnFile(events);
+  const listedCountries = countriesOnFile(events).filter((country) => country.placeCount > 0);
+  const countries = listedCountries.filter((country) => country.slug !== "cameroon");
+  const nearby = listedCountries.filter((country) => country.slug === "cameroon");
   const categories = categoryIndex();
   const cities = citiesOnFile(events);
 
@@ -109,6 +112,39 @@ export default async function WestAfricaPage() {
         </p>
         <WestAfricaCountriesLoadMore countries={countries} />
       </section>
+
+      <section aria-labelledby="heritage-routes" className="mt-12">
+        <h2 id="heritage-routes" className="font-display text-3xl tracking-tight">
+          Heritage routes for your next visit
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
+          Short routes for visitors and returning diaspora, with links to the venues so you can plan before you go. Start in Lagos, Accra or Dakar, outside December as well as during the season.
+        </p>
+        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+          {heritageItineraries.map((itinerary) => (
+            <li key={itinerary.citySlug}>
+              <Link
+                href={heritageItineraryHref(itinerary)}
+                className="underline decoration-ink/30 underline-offset-4 hover:text-oxide"
+              >
+                {itinerary.title}
+              </Link>
+            </li>
+          ))}
+          <li lang="fr">
+            <Link href={dakarHeritageGuide.path} hrefLang="fr" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+              Parcours de mémoire à Dakar
+            </Link>
+          </li>
+        </ul>
+      </section>
+
+      {nearby.length ? (
+        <section className="mt-12" aria-labelledby="nearby-destinations">
+          <h2 id="nearby-destinations" className="font-display text-3xl tracking-tight">Nearby in Central Africa</h2>
+          <WestAfricaCountriesLoadMore countries={nearby} />
+        </section>
+      ) : null}
 
       <section className="mt-14">
         <h2 className="font-display text-3xl tracking-tight">Browse by category</h2>

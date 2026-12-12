@@ -17,8 +17,8 @@ import {
 import { pageMetadata } from "../site";
 
 export const metadata = pageMetadata({
-  title: `Season guides ${SEASON_YEAR}`,
-  description: `Detty December ${SEASON_YEAR} season guides on dirtydecember.info: Flytime Fest lineup tracker, Carnival Calabar programme, Lagos December, Accra and Ghana from the GTA programme, and US / UK / Canada visa pages with check dates. Sourced records only.`,
+  title: `West Africa travel guides and Detty December ${SEASON_YEAR}`,
+  description: `Plan West Africa travel year-round and browse Detty December ${SEASON_YEAR} season guides on dirtydecember.info: Flytime Fest lineup tracker, Carnival Calabar programme, Lagos December, Accra and Ghana from the GTA programme, and US / UK / Canada visa pages with check dates. Sourced records only.`,
   path: guidesHubPath,
 });
 
@@ -46,7 +46,7 @@ export default function GuidesHubPage() {
         December {SEASON_YEAR}
       </p>
       <h1 className="mt-3 font-display text-5xl leading-none tracking-tight md:text-7xl">
-        Season <span className="italic text-oxide">guides</span>
+        Travel <span className="italic text-oxide">guides</span>
       </h1>
       <p className="mt-5 max-w-2xl text-base leading-7 text-muted">
         Permanent year URLs for diaspora planning — Flytime lineup, Carnival Calabar,
@@ -54,6 +54,16 @@ export default function GuidesHubPage() {
         record or official page already on file. {disclaimer}
       </p>
       <SeasonGuideNav currentPath={guidesHubPath} />
+
+      <section aria-labelledby="west-africa-year-round" className="mt-12 border-y border-ink/15 py-6">
+        <h2 id="west-africa-year-round" className="font-display text-3xl tracking-tight">West Africa Year-Round</h2>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
+          Explore covered countries, city itineraries and places to visit outside the December season.
+        </p>
+        <Link href="/west-africa" className="mt-3 inline-block text-sm underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+          Browse West Africa Year-Round
+        </Link>
+      </section>
 
       <section className="mt-12">
         <h2 className="font-display text-3xl tracking-tight">{SEASON_YEAR} guides</h2>
