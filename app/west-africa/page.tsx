@@ -1,4 +1,6 @@
-import { dakarHeritageGuide, heritageItineraries, heritageItineraryHref } from "../city-itineraries";
+import { bilingualGuides } from "../bilingual-travel-guides";
+import { GuideLanguageLinks } from "../components/guide-language-links";
+import { heritageItineraries, heritageItineraryHref } from "../city-itineraries";
 import { liveEvents } from "../live-directory";
 import Link from "next/link";
 import { disclaimer } from "../brand";
@@ -131,11 +133,18 @@ export default async function WestAfricaPage() {
               </Link>
             </li>
           ))}
-          <li lang="fr">
-            <Link href={dakarHeritageGuide.path} hrefLang="fr" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
-              Parcours de mémoire à Dakar
-            </Link>
-          </li>
+        </ul>
+      </section>
+
+      <section className="mt-12" aria-labelledby="guides-in-french">
+        <h2 id="guides-in-french" className="font-display text-3xl tracking-tight">Guides in English and French</h2>
+        <ul className="mt-4 grid gap-4 md:grid-cols-2">
+          {bilingualGuides.filter((guide) => !guide.nearby).map((guide) => (
+            <li key={guide.citySlug} className="border border-ink/15 p-4">
+              <h3 className="font-display text-2xl">{guide.city}</h3>
+              <GuideLanguageLinks pair={guide} />
+            </li>
+          ))}
         </ul>
       </section>
 
@@ -143,6 +152,12 @@ export default async function WestAfricaPage() {
         <section className="mt-12" aria-labelledby="nearby-destinations">
           <h2 id="nearby-destinations" className="font-display text-3xl tracking-tight">Nearby in Central Africa</h2>
           <WestAfricaCountriesLoadMore countries={nearby} />
+          {bilingualGuides.filter((guide) => guide.nearby).map((guide) => (
+            <div key={guide.citySlug} className="mt-4 border border-ink/15 p-4">
+              <h3 className="font-display text-2xl">{guide.city} heritage guide</h3>
+              <GuideLanguageLinks pair={guide} />
+            </div>
+          ))}
         </section>
       ) : null}
 
