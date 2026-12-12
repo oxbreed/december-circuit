@@ -1,3 +1,6 @@
+import { DestinationDirectoryLinks } from "../../components/destination-directory-links";
+import { dakarHeritageGuide, heritageItineraryFor } from "../../city-itineraries";
+import { HeritageItinerary } from "../../components/heritage-itinerary";
 import { liveEvents } from "../../live-directory";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -68,6 +71,7 @@ export default async function CityPage({
   const city = cityBySlug(slug, events);
   if (!city) notFound();
   const description = cityDescription(city);
+  const heritageItinerary = heritageItineraryFor(city.slug);
   const path = `/cities/${city.slug}`;
   const country = countriesOnFile(events).find((item) => item.country === city.country);
   const placesWithPins = cityPlacesItemListJsonLd(city);
@@ -118,6 +122,19 @@ export default async function CityPage({
           organiser pages). Pages with fewer than {CITY_INDEX_MIN_VERIFIED} are
           kept for browsing but are not offered for search indexing.
         </p>
+      ) : null}
+
+      <DestinationDirectoryLinks places={city.places} country={city.country} city={city.city} />
+
+      {heritageItinerary ? <HeritageItinerary itinerary={heritageItinerary} /> : null}
+      {path === dakarHeritageGuide.cityPath ? (
+        <section lang="fr" className="mt-10 border border-ink/15 bg-chart px-5 py-6 md:px-6">
+          <h2 className="font-display text-3xl tracking-tight">Visiter Dakar toute l’année</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">{dakarHeritageGuide.description}</p>
+          <Link href={dakarHeritageGuide.path} hrefLang="fr" className="mt-3 inline-block text-sm underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+            Lire le parcours de mémoire à Dakar
+          </Link>
+        </section>
       ) : null}
 
       <CityEventList events={city.events} cityName={city.city} />

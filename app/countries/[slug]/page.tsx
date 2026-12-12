@@ -1,3 +1,4 @@
+import { DestinationDirectoryLinks } from "../../components/destination-directory-links";
 import { liveEvents } from "../../live-directory";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -96,6 +97,8 @@ export default async function CountryPage({
           West Africa hub
         </Link>
       </p>
+
+      <DestinationDirectoryLinks places={country.cities.flatMap((city) => city.places)} country={country.country} />
 
       {country.events.length > 0 ? (
         <section className="mt-12">

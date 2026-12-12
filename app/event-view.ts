@@ -186,7 +186,7 @@ export function eventNote(summary: string, name: string, venue: string | null) {
 
 export function presentEvent(event: CircuitEvent) {
   const parsed = eventNameAndVenue(event.summary);
-  const { name } = parsed;
+  const name = event.name ?? parsed.name;
   const venue = event.venue ?? parsed.venue;
   const slug = eventSlug(event);
   return {
