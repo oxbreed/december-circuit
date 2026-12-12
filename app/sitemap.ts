@@ -1,4 +1,4 @@
-import { dakarHeritageGuide } from "./city-itineraries";
+import { bilingualGuidePaths } from "./bilingual-travel-guides";
 import type { MetadataRoute } from "next";
 import { citiesOnFile, cityIsThin } from "./cities";
 import { countriesOnFile } from "./countries";
@@ -29,7 +29,7 @@ const pageOnly = new Set([
 /** Real last-change dates from data/lastmod.json (node scripts/update-lastmod.mjs). */
 function modified(path: string): Date {
   let iso: string | null | undefined;
-  if (path === dakarHeritageGuide.path) iso = dakarHeritageGuide.checked;
+  if (bilingualGuidePaths.includes(path)) iso = "2026-12-12";
   else if (path === "/") iso = lastmod.home;
   else if (path.startsWith("/events/") && !lastmod.static[path]) iso = lastmod.events;
   else if (path.startsWith("/place/")) iso = lastmod.places;
@@ -64,7 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/west-africa", changeFrequency: "weekly", priority: 0.96 },
     { path: "/guide", changeFrequency: "weekly", priority: 0.9 },
     { path: "/guides", changeFrequency: "weekly", priority: 0.92 },
-    { path: dakarHeritageGuide.path },
+    ...bilingualGuidePaths.map((path) => ({ path })),
     { path: "/visa", changeFrequency: "monthly", priority: 0.88 },
     ...visaCheck().nationalityPages.map((page) => ({
       path: page.path,

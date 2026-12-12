@@ -1,3 +1,5 @@
+import { guideBySlug, guideLanguageLinks } from "../../bilingual-travel-guides";
+import { GuideLanguageLinks } from "../../components/guide-language-links";
 import Link from "next/link";
 import { dakarHeritageGuide as guide } from "../../city-itineraries";
 import { JsonLd } from "../../components/json-ld";
@@ -10,8 +12,11 @@ const page = pageMetadata({
   type: "article",
 });
 
+const pair = guideBySlug("dakar-parcours-memoire")!.pair;
+
 export const metadata = {
   ...page,
+  alternates: { ...page.alternates, languages: guideLanguageLinks(pair) },
   openGraph: { ...page.openGraph, locale: "fr_SN" },
 };
 
@@ -36,6 +41,7 @@ export default function DakarParcoursMemoirePage() {
         {" / "}
         <Link href={guide.cityPath} className={linkClass}>Dakar</Link>
       </nav>
+      <GuideLanguageLinks pair={pair} current="fr" />
       <p className="mt-6 text-[11px] uppercase tracking-[0.28em] text-lagoon">Dakar · guide à l’année</p>
       <h1 className="mt-3 font-display text-5xl leading-none tracking-tight md:text-6xl">{guide.title}</h1>
       <p className="mt-5 text-base leading-7 text-muted">{guide.description}</p>

@@ -1,5 +1,7 @@
+import { bilingualGuides } from "../../bilingual-travel-guides";
+import { GuideLanguageLinks } from "../../components/guide-language-links";
 import { DestinationDirectoryLinks } from "../../components/destination-directory-links";
-import { dakarHeritageGuide, heritageItineraryFor } from "../../city-itineraries";
+import { heritageItineraryFor } from "../../city-itineraries";
 import { HeritageItinerary } from "../../components/heritage-itinerary";
 import { liveEvents } from "../../live-directory";
 import type { Metadata } from "next";
@@ -72,6 +74,7 @@ export default async function CityPage({
   if (!city) notFound();
   const description = cityDescription(city);
   const heritageItinerary = heritageItineraryFor(city.slug);
+  const bilingualGuide = bilingualGuides.find((guide) => guide.citySlug === city.slug);
   const path = `/cities/${city.slug}`;
   const country = countriesOnFile(events).find((item) => item.country === city.country);
   const placesWithPins = cityPlacesItemListJsonLd(city);
@@ -127,13 +130,11 @@ export default async function CityPage({
       <DestinationDirectoryLinks places={city.places} country={city.country} city={city.city} />
 
       {heritageItinerary ? <HeritageItinerary itinerary={heritageItinerary} /> : null}
-      {path === dakarHeritageGuide.cityPath ? (
-        <section lang="fr" className="mt-10 border border-ink/15 bg-chart px-5 py-6 md:px-6">
-          <h2 className="font-display text-3xl tracking-tight">Visiter Dakar toute l’année</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">{dakarHeritageGuide.description}</p>
-          <Link href={dakarHeritageGuide.path} hrefLang="fr" className="mt-3 inline-block text-sm underline decoration-ink/30 underline-offset-4 hover:text-oxide">
-            Lire le parcours de mémoire à Dakar
-          </Link>
+      {bilingualGuide ? (
+        <section className="mt-10 border border-ink/15 bg-chart px-5 py-6 md:px-6">
+          <h2 className="font-display text-3xl tracking-tight">{city.city}: year-round travel guide</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">{bilingualGuide.copy.en.description}</p>
+          <GuideLanguageLinks pair={bilingualGuide} />
         </section>
       ) : null}
 
