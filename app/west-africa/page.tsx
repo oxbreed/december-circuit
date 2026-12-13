@@ -63,17 +63,23 @@ export default async function WestAfricaPage() {
       />
       <p className="mt-6 text-[11px] uppercase tracking-[0.28em] text-lagoon">On file</p>
       <h1 className="mt-3 font-display text-5xl leading-none tracking-tight md:text-7xl">
-        West Africa
+        West Africa year-round travel guides
       </h1>
       <p className="mt-5 max-w-2xl text-base leading-7 text-muted">
-        A year-round directory of cities and organiser pages already listed — hotels, restaurants,
-        clubs, practical stops, and more — with Detty December season pages when confirmed events
-        are on file. Booking always leaves this site. {disclaimer}
+        Plan a trip beyond December with city and heritage guides, plus hotels, restaurants,
+        nightlife and practical stops across West Africa. Selected guides are available in English
+        and French. Booking always leaves this site. {disclaimer}
       </p>
       <nav aria-label="West Africa hub" className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm leading-6">
         <Link href="/detty-december" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
           Detty December
         </Link>
+        <Link href="/detty-december/calendar" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+          Detty December 2026 events calendar
+        </Link>
+        <a href="#guides-in-french" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+          Guides in English and French
+        </a>
         <Link href="/guide" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
           Tourist guide
         </Link>

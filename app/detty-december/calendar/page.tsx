@@ -27,9 +27,21 @@ const monthNames = [
 const linkClass =
   "underline decoration-ink/30 underline-offset-4 hover:text-oxide";
 
+const festiveDates = [
+  { id: "christmas-events", title: "Christmas Eve and Christmas Day events", start: "2026-12-24", end: "2026-12-25" },
+  { id: "new-year-events", title: "New Year’s Eve and New Year’s Day events", start: "2026-12-31", end: "2027-01-01" },
+] as const;
+
 export default async function DettyDecemberCalendarPage() {
   const events = (await liveEvents()).filter((event) => inDettyDecember2026(event.when));
   const sorted = sortByStart(events);
+  const festiveListings = festiveDates.map((window) => ({
+    ...window,
+    events: sorted.filter((event) => {
+      const span = eventDateSpan(event.when);
+      return span && span.start <= window.end && span.end >= window.start;
+    }),
+  })).filter((window) => window.events.length);
   const groups = new Map<string, typeof sorted>();
   for (const event of sorted) {
     const start = eventDateSpan(event.when)?.start;
@@ -73,13 +85,26 @@ export default async function DettyDecemberCalendarPage() {
         }
         currentPath={path}
       >
-        <nav aria-label="Calendar months" className="mt-8 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+        <nav aria-label="Jump to dates" className="mt-8 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          {festiveListings.map(({ id, title }) => (
+            <a key={id} href={`#${id}`} className={linkClass}>{title}</a>
+          ))}
           {[...groups.keys()].map((key) => (
             <a key={key} href={`#${key.replace(/\s+/g, "-").toLowerCase()}`} className={linkClass}>
               {key} ({groups.get(key)?.length})
             </a>
           ))}
         </nav>
+
+        {festiveListings.map(({ id, title, events: listings }) => (
+          <section key={id} id={id} aria-labelledby={`${id}-heading`} className="mt-12 scroll-mt-28 border-t border-ink/10 pt-10">
+            <h2 id={`${id}-heading`} className="font-display text-3xl tracking-tight">{title}</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
+              Includes multi-day programmes that overlap these dates. Open the event and check the organiser’s daily schedule before booking.
+            </p>
+            <div className="mt-6"><EventDateList list={listings} /></div>
+          </section>
+        ))}
 
         {[...groups.entries()].map(([key, list]) => (
           <section
@@ -117,6 +142,8 @@ export default async function DettyDecemberCalendarPage() {
             </Link>
             {" · "}
             <Link href="/map" className={linkClass}>Map</Link>
+            {" · "}
+            <Link href="/west-africa" className={linkClass}>West Africa travel guides in English and French</Link>
           </p>
         </section>
       </SeasonGuideShell>
