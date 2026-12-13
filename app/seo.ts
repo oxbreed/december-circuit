@@ -96,9 +96,9 @@ export const staticSeo: Record<string, { title: string; description: string }> =
       "Your Detty December 2026 hub: confirmed events in Lagos, Accra, Abuja and Calabar, city guides, visa notes, the map and where to stay, in one place.",
   },
   "/west-africa": {
-    title: "West Africa Travel Guide: Cities, Hotels, Clubs & Events",
+    title: "West Africa Travel Guides: Year-Round, in English & French",
     description:
-      "Plan a West Africa trip with city guides, hotels, restaurants, clubs and landmarks across Nigeria, Ghana and Côte d’Ivoire, plus Detty December events.",
+      "Explore West Africa year-round: city guides in English and French, heritage routes, hotels, restaurants, nightlife and Detty December events.",
   },
   "/cities": {
     title: "West Africa City Guides: Lagos, Accra, Abuja, Abidjan & More",
@@ -198,7 +198,7 @@ export const staticSeo: Record<string, { title: string; description: string }> =
   "/detty-december/calendar": {
     title: "Detty December 2026 Calendar: Every Event by Date & City",
     description:
-      "Every confirmed Detty December 2026 event by date and city, from late November to early January, with links to each event page and its ticket source.",
+      "Browse Detty December 2026 events by date and city, including Christmas and New Year, with venues, organiser sources and ticket links where available.",
   },
   "/guides/things-to-do-in-lagos-in-december-2026": {
     title: "Things to Do in Lagos in December 2026: Events, Food & Stays",
