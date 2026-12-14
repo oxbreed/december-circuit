@@ -141,6 +141,9 @@ export function startDateWithTime(event: CircuitEvent) {
 }
 
 export function offersFor(event: CircuitEvent) {
+  // A door-only information page cannot sell tickets online.
+  if (event.sourceId === "festival-du-garba-guinee-organiser" &&
+      event.summary.includes("there is no online booking")) return null;
   const buy =
     event.ticketsUrl ??
     (hostOf(event.url) && ticketHosts.test(hostOf(event.url)!) ? event.url : undefined);

@@ -9,6 +9,7 @@ export type CircuitEvent = {
   name?: string;
   /** Optional short venue line for the event page and calendar links. Overrides the venue parsed from the summary. */
   venue?: string;
+  organizerNames?: string[];
   /** Exact details independently confirmed for this event edition. */
   confirmedDetails?: {
     venueName: string;
@@ -55,6 +56,8 @@ export const seedEvents: CircuitEvent[] = [
     urlLabel: "Official programme",
     ticketsUrl: "https://festivalgarbaguinee.com/billetterie",
     timeZone: "Africa/Conakry",
+    // https://festivalgarbaguinee.com/organisation
+    organizerNames: ["Borimaïnce Events", "Rise Up – Conakry"],
     sourceId: "festival-du-garba-guinee-organiser",
     slug: "festival-du-garba-guinee-conakry-2026",
     poster: {
@@ -174,6 +177,8 @@ export const seedEvents: CircuitEvent[] = [
       "Coca-Cola Rhythm Unplugged, Lil Baby and Kehlani, Eko Convention Centre.",
     url: "https://www.stylerave.com/rhythm-unplugged-2026-headliners/",
     urlLabel: "News report",
+    // https://happeningsofafrica.com/calendar/lagos/rhythm-unplugged
+    organizerNames: ["Flytime Promotions"],
     sourceId: "rhythm-unplugged-stylerave",
   },
   {

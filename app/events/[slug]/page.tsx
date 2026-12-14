@@ -91,7 +91,10 @@ export default async function EventPage({
 
   return (
     <main id="top" className="mx-auto w-full max-w-3xl px-5 pt-28 pb-28 md:px-8 md:pt-36 lg:pb-20">
-      <JsonLd data={eventJsonLd(event)} />
+      {/* December in Ghana is a national calendar, not one physical event. */}
+      {event.sourceId !== "december-in-ghana-myjoy" && (
+        <JsonLd data={eventJsonLd(event)} />
+      )}
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -132,6 +135,9 @@ export default async function EventPage({
         </div>
       </div>
       <p className="mt-8 text-base leading-8 text-ink">{event.summary}</p>
+      {event.organizerNames?.length ? (
+        <p className="mt-2 text-sm text-ink">Organised by {event.organizerNames.join(" and ")}</p>
+      ) : null}
       {poster ? (
         <figure className="mt-8 max-w-sm">
           <div className="border border-ink/15 bg-ink shadow-[4px_4px_0_0_rgba(184,67,47,0.12)]">
