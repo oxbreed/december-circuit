@@ -399,8 +399,12 @@ export function eventJsonLd(event: CircuitEvent) {
     inLanguage: "en",
   };
   if (timed.endDate) data.endDate = timed.endDate;
-  const organizer = organizerFor(event);
-  if (organizer) data.organizer = { "@type": "Organization", ...organizer };
+  if (event.organizerNames?.length) {
+    data.organizer = event.organizerNames.map((name) => ({ "@type": "Organization", name }));
+  } else {
+    const organizer = organizerFor(event);
+    if (organizer) data.organizer = { "@type": "Organization", ...organizer };
+  }
   const performers = performersFor(event);
   if (performers.length > 0) {
     data.performer = performers.map((name) => ({ "@type": "PerformingGroup", name }));
