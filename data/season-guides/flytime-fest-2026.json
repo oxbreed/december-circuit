@@ -5,10 +5,10 @@
   "title": "Flytime Fest 2026 lineup tracker",
   "region": "Lagos",
   "venueOnFile": "Eko Convention Centre",
-  "organiserUrl": "https://www.flytimefest.com/",
+  "organiserUrl": "https://www.flytimefest.com/lineup",
   "organiserLabel": "Organiser's page",
   "lineupStatus": "incomplete",
-  "statusPlain": "Flytime House of R&B has Brandy on file (20 December), from a named news report. Flytime Fest has Latto and Sexyy Red on file for 22 December, from the Guardian Nigeria guide. Flytime Circle has no named artists on file. The organiser homepage (flytimefest.com) does not yet name 2026 Fest or Circle nights.",
+  "statusPlain": "Flytime House of R&B has Brandy on file (20 December), from a named news report. Flytime Fest names the organiser lineup for 22, 23 and 24 December, including Aṣa and Babyface on 23 December and Wizkid and Ayra Starr on 24 December. Flytime Circle has no named artists on file.",
   "nights": [
     {
       "id": "house-of-rb",
@@ -36,26 +36,105 @@
       "when": "22-24 December",
       "name": "Flytime Fest",
       "venue": "Eko Convention Centre",
-      "lineupIncomplete": true,
+      "lineupIncomplete": false,
       "artists": [
         {
-          "name": "Latto",
-          "sourceUrl": "https://guardian.ng/life/life-features/detty-december-your-guide-to-lagos-concerts/",
-          "sourceLabel": "News report (Guardian Nigeria)",
+          "name": "Davido (22 December)",
+          "sourceUrl": "https://www.flytimefest.com/lineup",
+          "sourceLabel": "Organiser's page",
           "sourceId": "flytime-fest-home"
         },
         {
-          "name": "Sexyy Red",
-          "sourceUrl": "https://guardian.ng/life/life-features/detty-december-your-guide-to-lagos-concerts/",
-          "sourceLabel": "News report (Guardian Nigeria)",
+          "name": "A Boogie wit da Hoodie (22 December)",
+          "sourceUrl": "https://www.flytimefest.com/lineup",
+          "sourceLabel": "Organiser's page",
+          "sourceId": "flytime-fest-home"
+        },
+        {
+          "name": "Zlatan (22 December)",
+          "sourceUrl": "https://www.flytimefest.com/lineup",
+          "sourceLabel": "Organiser's page",
+          "sourceId": "flytime-fest-home"
+        },
+        {
+          "name": "Latto (22 December)",
+          "sourceUrl": "https://www.flytimefest.com/lineup",
+          "sourceLabel": "Organiser's page",
+          "sourceId": "flytime-fest-home"
+        },
+        {
+          "name": "Sexyy Red (22 December)",
+          "sourceUrl": "https://www.flytimefest.com/lineup",
+          "sourceLabel": "Organiser's page",
+          "sourceId": "flytime-fest-home"
+        },
+        {
+          "name": "Shoday (22 December)",
+          "sourceUrl": "https://www.flytimefest.com/lineup",
+          "sourceLabel": "Organiser's page",
+          "sourceId": "flytime-fest-home"
+        },
+        {
+          "name": "TXC (22 December)",
+          "sourceUrl": "https://www.flytimefest.com/lineup",
+          "sourceLabel": "Organiser's page",
+          "sourceId": "flytime-fest-home"
+        },
+        {
+          "name": "NO11 (22 December)",
+          "sourceUrl": "https://www.flytimefest.com/lineup",
+          "sourceLabel": "Organiser's page",
+          "sourceId": "flytime-fest-home"
+        },
+        {
+          "name": "Peruzzi (22 December)",
+          "sourceUrl": "https://www.flytimefest.com/lineup",
+          "sourceLabel": "Organiser's page",
+          "sourceId": "flytime-fest-home"
+        },
+        {
+          "name": "Sssoundgawd (22 December)",
+          "sourceUrl": "https://www.flytimefest.com/lineup",
+          "sourceLabel": "Organiser's page",
+          "sourceId": "flytime-fest-home"
+        },
+        {
+          "name": "Toyé (22 December)",
+          "sourceUrl": "https://www.flytimefest.com/lineup",
+          "sourceLabel": "Organiser's page",
+          "sourceId": "flytime-fest-home"
+        },
+        {
+          "name": "Aṣa (23 December)",
+          "sourceUrl": "https://www.flytimefest.com/lineup",
+          "sourceLabel": "Organiser's page",
+          "sourceId": "flytime-fest-home"
+        },
+        {
+          "name": "Babyface (23 December)",
+          "sourceUrl": "https://www.flytimefest.com/lineup",
+          "sourceLabel": "Organiser's page",
+          "sourceId": "flytime-fest-home"
+        },
+        {
+          "name": "Wizkid (24 December)",
+          "sourceUrl": "https://www.flytimefest.com/lineup",
+          "sourceLabel": "Organiser's page",
+          "sourceId": "flytime-fest-home"
+        },
+        {
+          "name": "Ayra Starr (24 December)",
+          "sourceUrl": "https://www.flytimefest.com/lineup",
+          "sourceLabel": "Organiser's page",
           "sourceId": "flytime-fest-home"
         }
       ],
-      "summaryOnFile": "Flytime Fest, Eko Convention Centre. Latto and Sexyy Red on 22 December.",
+      "summaryOnFile": "Flytime Fest, Eko Convention Centre. Davido, A Boogie wit da Hoodie, Zlatan, Latto, Sexyy Red, Shoday, TXC, NO11, Peruzzi, Sssoundgawd and Toyé on 22 December, Aṣa and Babyface on 23 December, Wizkid and Ayra Starr on 24 December.",
       "directorySourceId": "flytime-fest-home",
       "notes": [
-        "Latto and Sexyy Red on 22 December come from the Guardian Nigeria Lagos concerts guide (14 November 2026).",
-        "Organiser homepage probe (flytimefest.com) does not name 2026 Fest dates; ingest keeps holding that probe (DD-2), which does not change this seed row.",
+        "The organiser lineup page (flytimefest.com/lineup), opened 17 December 2026, assigns these acts to Tuesday 22 December, Wednesday 23 December and Thursday 24 December.",
+        "Latto and Sexyy Red were already on file from the Guardian Nigeria guide (14 November 2026). That guide is no longer the Fest row's source.",
+        "The homepage probe (flytimefest.com) still does not publish this row. The lineup page is the seed source.",
         "The Essence Brandy article is not a source for this Fest night."
       ]
     },
@@ -76,6 +155,13 @@
     }
   ],
   "changelog": [
+    {
+      "at": "2026-12-17",
+      "summary": "Flytime Fest now follows the organiser lineup page. Added the full 22 December bill, Aṣa and Babyface on 23 December, and Wizkid and Ayra Starr on 24 December. Circle still has no named artists.",
+      "sources": [
+        "https://www.flytimefest.com/lineup"
+      ]
+    },
     {
       "at": "2026-11-20",
       "summary": "Added Latto and Sexyy Red to Flytime Fest (22 December) from the Guardian Nigeria guide. Status stays incomplete: Flytime Circle has no named artists on file.",

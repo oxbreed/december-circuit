@@ -7,6 +7,15 @@ const eventSlugRedirects = slugHistory().map(({ from, to }) => ({
   permanent: true,
 }));
 
+// Zaama Disco moved from the Daily Post Monday date to the organiser's Sunday date.
+const retiredEventRedirects = [
+  {
+    source: "/events/accra-21-december-2026-black-sherif-s-zaama-disco",
+    destination: "/events/accra-20-december-2026-black-sherif-s-zaama-disco",
+    permanent: true,
+  },
+];
+
 const nextConfig: NextConfig = {
   devIndicators: false,
   cacheComponents: true,
@@ -26,7 +35,7 @@ const nextConfig: NextConfig = {
     },
   },
   async redirects() {
-    return eventSlugRedirects;
+    return [...retiredEventRedirects, ...eventSlugRedirects];
   },
 };
 

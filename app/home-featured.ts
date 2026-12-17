@@ -125,7 +125,7 @@ export const homeFeatureKeys: ReadonlyArray<HomeFeatureKey> = [
     id: "black-sherif-zaama-disco",
     artist: "Black Sherif",
     title: "Zaama Disco",
-    date: "21 December",
+    date: "20 December",
     sourceId: "zaama-disco-dailypost",
     poster: "/landmarks/zaama-disco-2026.jpg",
   },
