@@ -137,10 +137,9 @@ function findKeyEvent(listed: readonly CircuitEvent[], key: HomeFeatureKey) {
 }
 
 /**
- * Existing featured cards stay in their homeFeatureKeys order. The new shows
- * that have a picture are appended, and a listing already on a card is not
- * added again. Show-more extras are other upcoming events that already have
- * a picture. Expired nights drop out.
+ * The same featured cards as before, plus imaged upcoming extras, ordered by
+ * start date. A range such as 16–31 December sorts on 16 December. Same-day
+ * cards keep their previous relative order. Expired nights drop out.
  */
 export function featuredRailFrom(listed: readonly CircuitEvent[], now = new Date()) {
   const upcoming = upcomingEventsFrom(now, listed);
@@ -195,7 +194,12 @@ export function featuredRailFrom(listed: readonly CircuitEvent[], now = new Date
     return [cardFromEvent(event)];
   });
 
-  return { top, more };
+  const ordered = [...top, ...more]
+    .map((card, index) => ({ card, index, start: eventDateSpan(card.date)?.start ?? "9999" }))
+    .sort((a, b) => a.start.localeCompare(b.start) || a.index - b.index)
+    .map((row) => row.card);
+
+  return { top: ordered, more: [] };
 }
 
 export function railIsDateOrdered(cards: readonly RailCard[]) {
