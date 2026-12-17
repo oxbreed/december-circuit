@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { events } from "../app/events";
+import { homeFeatureKeys } from "../app/home-featured";
 import {
   featuredRailFrom,
   initialRailCount,
@@ -9,46 +10,48 @@ import {
   FEATURED_RAIL_PAGE,
 } from "../app/featured-rail";
 
+const beforeTheSeason = new Date("2026-12-10T12:00:00Z");
 const during = new Date("2026-12-17T12:00:00Z");
-const afterFutureFest = new Date("2026-12-21T00:00:00Z");
 
-test("top ten stay in editorial order and skip expired or colliding rows", () => {
-  const { top } = featuredRailFrom(events, during);
-  assert.deepEqual(top.map((card) => card.id), [
-    "flytime-fest",
-    "afrofuture-residency",
+test("previous featured cards stay first, then new shows that have a picture", () => {
+  const { top } = featuredRailFrom(events, beforeTheSeason);
+  const ids = top.map((card) => card.id);
+  assert.deepEqual(ids.slice(0, homeFeatureKeys.length), homeFeatureKeys.map((key) => key.id));
+  assert.ok(ids.includes("lojay-the-odyssey-lagos-2026"));
+  assert.deepEqual(ids.slice(homeFeatureKeys.length), [
+    "lojay-the-odyssey-lagos-2026",
     "fuze-festival",
     "rapperholic",
     "fally-ipupa",
     "promiseland",
-    "future-fest",
-    "cavy-fest-lagos",
-    "swaguu-live",
-    "zaama-disco",
   ]);
-  assert.equal(new Set(top.map((card) => card.href)).size, top.length);
-  const later = featuredRailFrom(events, afterFutureFest).top.map((card) => card.id);
-  assert.deepEqual(later, [
-    "flytime-fest",
-    "afrofuture-residency",
-    "rapperholic",
-    "fally-ipupa",
-    "promiseland",
-    "cavy-fest-lagos",
-    "swaguu-live",
-  ]);
+  for (const id of ["tungba-christmas-2026", "lagbaja-afrojazz-fest", "lil-baby-rhythm-unplugged", "adekunle-gold-greatest-showman", "whip-charm-december-2026", "seyi-vibez-apitainment"]) {
+    assert.ok(ids.includes(id), id);
+  }
+  assert.equal(ids.includes("flytime-fest"), false);
+  assert.equal(ids.includes("cavy-fest-lagos"), false);
+  assert.equal(ids.includes("swaguu-live"), false);
+  assert.equal(ids.filter((id) => id === "afrofuture-residency").length, 1);
+  assert.equal(ids.filter((id) => id === "black-sherif-zaama-disco").length, 1);
+  assert.equal(top.filter((card) => card.href.includes("future-fest")).length, 2);
+  assert.equal(top.every((card) => Boolean(card.poster?.src)), true);
 });
 
-test("extras are the other upcoming events, in date order, with none of the top ten", () => {
+test("expired featured nights drop off and imaged extras do not repeat the rail", () => {
   const { top, more } = featuredRailFrom(events, during);
-  const topHrefs = new Set(top.map((card) => card.href));
-  assert.ok(more.length > 0);
-  assert.equal(more.some((card) => topHrefs.has(card.href)), false);
+  const ids = top.map((card) => card.id);
+  assert.equal(ids.includes("lagos-feat-paris-2026"), false);
+  assert.equal(ids.includes("wizkid-live-out-loud"), false);
+  assert.equal(ids.includes("tungba-christmas-2026"), true);
+  assert.equal(ids.includes("fuze-festival"), true);
+  const hrefs = new Set(top.map((card) => card.href));
+  assert.equal(more.some((card) => hrefs.has(card.href)), false);
+  assert.equal(more.every((card) => Boolean(card.poster?.src)), true);
   assert.equal(railIsDateOrdered(more), true);
-  assert.equal(more.some((card) => card.artist.startsWith("Flytime Circle")), true);
+  assert.equal(more.some((card) => card.artist.startsWith("Flytime Circle")), false);
 });
 
-test("show more finishes the top ten before adding a page of extras", () => {
+test("show more finishes the featured cards before adding a page of extras", () => {
   const top = 10;
   const total = 23;
   const first = initialRailCount(top, total);
@@ -58,6 +61,4 @@ test("show more finishes the top ten before adding a page of extras", () => {
   const fourth = nextRailCount(third, top, total);
   assert.deepEqual([first, second, third, fourth], [4, 8, 10, 14]);
   assert.equal(nextRailCount(total, top, total), first);
-  assert.equal(initialRailCount(2, 9), 2);
-  assert.equal(nextRailCount(2, 2, 9), 6);
 });

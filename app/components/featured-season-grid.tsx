@@ -10,13 +10,7 @@ import { SaveTripButton } from "./save-trip-button";
 /** First row: a swipe rail on phones, two across on tablets, four from `lg`. */
 
 function PosterFrame({ feature, index }: { feature: RailCard; index: number }) {
-  if (!feature.poster) {
-    return (
-      <div aria-hidden="true" className="flex aspect-[4/5] w-full items-end bg-ink p-4">
-        <p className="font-display text-3xl leading-none tracking-tight text-chart">{feature.artist}</p>
-      </div>
-    );
-  }
+  if (!feature.poster) return null;
   return (
     <div className="relative aspect-[4/5] w-full overflow-hidden bg-ink">
       <Image
@@ -34,9 +28,11 @@ function PosterFrame({ feature, index }: { feature: RailCard; index: number }) {
 function FeaturedCard({ feature, index }: { feature: RailCard; index: number }) {
   return (
     <li className={`flex w-[68%] min-w-0 shrink-0 snap-start flex-col sm:w-auto ${homeCard}`}>
-      <Link prefetch={false} href={feature.href} className="block" tabIndex={-1} aria-hidden="true">
-        <PosterFrame feature={feature} index={index} />
-      </Link>
+      {feature.poster ? (
+        <Link prefetch={false} href={feature.href} className="block" tabIndex={-1} aria-hidden="true">
+          <PosterFrame feature={feature} index={index} />
+        </Link>
+      ) : null}
       <div className="flex min-w-0 flex-1 flex-col gap-3 p-3 sm:p-4">
         <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-oxide">{feature.date}</p>
         <div className="min-w-0">
