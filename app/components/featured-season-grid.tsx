@@ -3,15 +3,20 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FEATURED_COUNT, FEATURED_OVERFLOW_ONLY, type HomeFeature } from "../home-featured";
-import { compareEventStarts } from "../event-dates";
+import { FEATURED_RAIL_PAGE, initialRailCount, nextRailCount, type RailCard } from "../featured-rail-count";
 import { homeCard, homeSeeAll } from "./home-section";
 import { SaveTripButton } from "./save-trip-button";
 
-/** First FEATURED_COUNT (8) cards: a swipe rail on phones, two across on tablets, 4x2 from `lg`. */
+/** First row: a swipe rail on phones, two across on tablets, four from `lg`. */
 
-/** Every poster fills the same 4:5 frame; wide artwork is cropped, not boxed in black. */
-function PosterFrame({ feature, index }: { feature: HomeFeature; index: number }) {
+function PosterFrame({ feature, index }: { feature: RailCard; index: number }) {
+  if (!feature.poster) {
+    return (
+      <div aria-hidden="true" className="flex aspect-[4/5] w-full items-end bg-ink p-4">
+        <p className="font-display text-3xl leading-none tracking-tight text-chart">{feature.artist}</p>
+      </div>
+    );
+  }
   return (
     <div className="relative aspect-[4/5] w-full overflow-hidden bg-ink">
       <Image
@@ -26,11 +31,9 @@ function PosterFrame({ feature, index }: { feature: HomeFeature; index: number }
   );
 }
 
-function FeaturedCard({ feature, index }: { feature: HomeFeature; index: number }) {
+function FeaturedCard({ feature, index }: { feature: RailCard; index: number }) {
   return (
-    <li
-      className={`flex w-[68%] min-w-0 shrink-0 snap-start flex-col sm:w-auto ${homeCard}`}
-    >
+    <li className={`flex w-[68%] min-w-0 shrink-0 snap-start flex-col sm:w-auto ${homeCard}`}>
       <Link prefetch={false} href={feature.href} className="block" tabIndex={-1} aria-hidden="true">
         <PosterFrame feature={feature} index={index} />
       </Link>
@@ -53,26 +56,21 @@ function FeaturedCard({ feature, index }: { feature: HomeFeature; index: number 
   );
 }
 
-export function FeaturedSeasonGrid({ featured, gridId = "featured-events-grid" }: { featured: HomeFeature[]; gridId?: string }) {
-  const [expanded, setExpanded] = useState(false);
-  const lojay = featured.find((feature) => feature.id === "lojay-the-odyssey-lagos-2026");
-  const dated = featured.filter((feature) => feature.id !== lojay?.id).sort((a, b) => compareEventStarts(a.date, b.date));
-  // The editorial swap applies only to this homepage display, never the calendar.
-  const whip = dated.findIndex((feature) => feature.id === "whip-charm-december-2026");
-  const alo = dated.findIndex((feature) => feature.id === "alo-once-upon-a-song");
-  if (whip >= 0 && alo >= 0 && whip !== alo) {
-    [dated[alo], dated[whip]] = [dated[whip], dated[alo]];
-  }
-  if (lojay) {
-    // Insert after the fourth visible card; preserve the pre-existing featured order.
-    const fourth = dated.filter((feature) => !FEATURED_OVERFLOW_ONLY.has(feature.id))[3];
-    dated.splice(fourth ? dated.indexOf(fourth) + 1 : dated.length, 0, lojay);
-  }
-  const primary = dated.filter((feature) => !FEATURED_OVERFLOW_ONLY.has(feature.id));
-  const overflowOnly = dated.filter((feature) => FEATURED_OVERFLOW_ONLY.has(feature.id));
-  const first = primary.slice(0, FEATURED_COUNT);
-  const extras = [...primary.slice(FEATURED_COUNT), ...overflowOnly];
-  const visible = expanded ? dated : first;
+export function FeaturedSeasonGrid({
+  top,
+  more,
+  gridId = "featured-events-grid",
+}: {
+  top: RailCard[];
+  more: RailCard[];
+  gridId?: string;
+}) {
+  const total = top.length + more.length;
+  const initial = initialRailCount(top.length, total);
+  const [shown, setShown] = useState(initial);
+  const visible = [...top, ...more].slice(0, shown);
+  const expanded = shown > initial;
+  const complete = shown >= total;
 
   return (
     <div>
@@ -85,16 +83,16 @@ export function FeaturedSeasonGrid({ featured, gridId = "featured-events-grid" }
           <FeaturedCard key={feature.id} feature={feature} index={index} />
         ))}
       </ul>
-      {extras.length > 0 ? (
+      {total > initial ? (
         <div className="mt-6">
           <button
             type="button"
             className={homeSeeAll}
             aria-expanded={expanded}
             aria-controls={gridId}
-            onClick={() => setExpanded((open) => !open)}
+            onClick={() => setShown((count) => (complete ? initial : nextRailCount(count, top.length, total, FEATURED_RAIL_PAGE)))}
           >
-            {expanded ? "Show less" : "See more"}
+            {complete ? "Show less" : "Show more"}
           </button>
         </div>
       ) : null}

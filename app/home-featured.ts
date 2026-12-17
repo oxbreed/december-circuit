@@ -19,13 +19,9 @@ import { eventTripId } from "./trip";
  *
  * /events keeps its own major list in event-major.ts.
  *
- * Order matters. The first FEATURED_COUNT keys are the homepage "Featured this
- * season" cards. Overflow-only entries stay available under See more and keep
- * their event pages, posters, and calendar listings.
+ * Order here is the hero carousel and the event-page poster match. The homepage
+ * "Featured this season" rail has its own order in featured-rail.ts.
  */
-export const FEATURED_COUNT = 8;
-export const FEATURED_OVERFLOW_ONLY: ReadonlySet<string> = new Set();
-
 export type HomeFeatureKey = {
   id: string;
   artist: string;
