@@ -40,7 +40,7 @@ Merge identity is `region` + `when` + `summary` so same-day Carnival schedule ni
 | `detty-december-tickets` | https://tix.dot360.co/org/livespot/detty-december | **Auto** attaches outbound `ticketsUrl` only (no fares). |
 | `rhythm-unplugged-stylerave` | Style Rave Rhythm Unplugged 2026 | **Auto** when 21 Dec + Eko + Lil Baby + Kehlani are all stated. |
 | `flytime-house-rb-essence` | Essence Brandy / House of R&B | **Auto** only when the article fetches and states House of R&B + Brandy + 20 Dec. HTTP 403 → **held**; seed row kept. Not a source for Fest/Circle. |
-| `flytime-fest-home` | https://www.flytimefest.com/ | **Probe / held.** Homepage does not name 2026 nights. Flytime Fest + Circle stay seed-only until DD-2 has a solid organiser page. |
+| `flytime-fest-home` | https://www.flytimefest.com/lineup | **Seed.** The lineup page names Fest on 22, 23 and 24 December 2026. The homepage probe stays held and does not replace that seed row. Circle is still unannounced. |
 | `carnival-calabar` | https://www.carnival.crossriverstate.gov.ng/ (+ schedule JS chunk) | **Auto** peak rollup 26–30 Dec when Cultural / Junior / Parade / Bikers / Nyoro (and theme when present) are on the official schedule. **Individual schedule rows with date + title also auto-publish** (sourced from the official schedule JS). |
 | `december-in-ghana-myjoy` | MyJoyOnline GTA calendar | **Auto** season dates 1 Dec 2026 – 3 Jan 2027 when stated. |
 | `december-in-ghana-official` | https://decemberingh.com/ | **Probe / held** until the official page states 2026 dates. |
@@ -50,7 +50,7 @@ Merge identity is `region` + `when` + `summary` so same-day Carnival schedule ni
 | `adekunle-gold-showman-jetron` | https://www.jetronticket.com/ag-2026 | **Probe / held.** Official ticket page for The Greatest Showman. Seed row (updated 20 Nov 2026). |
 | `afrojazz-fest` | https://afrojazzfest.org/ | **Probe / held.** Official festival page for AfroJazz Fest 2026, To the Roots. Seed row (added 20 Nov 2026). |
 | `afrofuture-residency` | https://www.afrofuture.com/ | **Probe / held.** Seed row only (added 20 Nov 2026). |
-| `zaama-disco-dailypost` | Daily Post Ghana, 2026 Detty December calendar | **Probe / held.** Seed row only (added 20 Nov 2026). |
+| `zaama-disco-dailypost` | https://www.zaamadisco.com/ | **Seed.** Official page says Sunday 20 December 2026. An earlier Daily Post roundup said Monday 21 December; the listing follows the organiser. |
 | `bhim-festival` | https://bhimfestival.com/ | **Probe / held.** Seed row only (added 20 Nov 2026). |
 | `victony-bonfire-abuja` | Mainland Block Party, Capital BlockParty / The Bonfire Experience | **Probe / held.** Seed row only (added 20 Nov 2026). |
 | `moelogo-abuja-tix` | https://tix.africa/discover/moelogo-live-in-abuja | **Probe / held.** Seed row only (added 20 Nov 2026). |

@@ -784,7 +784,7 @@ export async function runEventIngest(): Promise<IngestReport> {
     when: "22-24 December",
     summary: "Flytime Fest",
     holdReason:
-      "No organiser page opened that names Flytime Fest 22–24 December 2026. Essence Brandy article is not this event’s source. Seed row kept until a solid source exists (DD-2).",
+      "Homepage probe still does not publish Flytime Fest. The public seed row uses the organiser lineup page (flytimefest.com/lineup), checked 17 Dec 2026. This hold only stops the homepage probe from replacing that row.",
   });
   held.push({
     sourceId: "flytime-fest-home",

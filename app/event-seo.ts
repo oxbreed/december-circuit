@@ -40,13 +40,49 @@ const performersBySource: Record<string, string[]> = {
   "apitainment-seyi-apitix": ["Seyi Vibez"],
   "cavy-fest-woya": ["The Cavemen"],
   "mother-africa-festival-tikerama": ["Quavo"],
+  "fally-ipupa-tikerama": ["Fally Ipupa"],
+  "rapperholic-home": ["Sarkodie"],
+  "fuze-festival-tikkbay": ["Flavour", "Tiwa Savage", "Adekunle Gold", "Fola", "OG Abbah"],
+  "himra-ebimpe-tikerama": ["Himra"],
+  "promiseland-home": ["King Promise"],
+  "swaguu-live-mainland": ["Seyi Vibez"],
+  "tiakola-abidjan-tickie": ["Tiakola"],
+  "kweku-smoke-revival": ["Kweku Smoke"],
+  "cavy-fest-lagos": ["The Cavemen"],
+  "llona-on-the-road-apitix": ["Llona"],
+  "kojo-antwi-get-antwified": ["Kojo Antwi"],
+  "bisa-kdei-convention": ["Bisa Kdei"],
+  "meiway-zo-gang-tikerama": ["Meiway", "Le Zo Gang"],
+  "eko-groove-jetron": ["SPINALL", "Dj Six7even"],
+  "nimo-live-arathejay": ["Arathejay"],
+  "legacy-nite-kumasi": ["Kojo Antwi", "Kwabena Kwabena", "Akosua Agyapong", "Fameye", "Lasmid"],
+  "king-paluta-kumasi": ["King Paluta"],
 };
 
 /** Per-name performers where one source covers several different rows. */
 const performersByName: { match: RegExp; performers: string[] }[] = [
   { match: /^ICONIQ FEST Abuja/i, performers: ["Fola"] },
   { match: /^Future Fest/i, performers: ["Olamide", "Asake"] },
-  { match: /^Flytime Fest/i, performers: ["Latto", "Sexyy Red"] },
+  {
+    match: /^Flytime Fest/i,
+    performers: [
+      "Davido",
+      "A Boogie wit da Hoodie",
+      "Zlatan",
+      "Latto",
+      "Sexyy Red",
+      "Shoday",
+      "TXC",
+      "NO11",
+      "Peruzzi",
+      "Sssoundgawd",
+      "Toyé",
+      "Aṣa",
+      "Babyface",
+      "Wizkid",
+      "Ayra Starr",
+    ],
+  },
   { match: /^Mr P Live/i, performers: ["Mr P"] },
   { match: /^Moelogo/i, performers: ["Moelogo"] },
 ];
@@ -72,6 +108,7 @@ const offset: Record<string, string> = {
   Abuja: "+01:00",
   Calabar: "+01:00",
   Accra: "+00:00",
+  Kumasi: "+00:00",
   Abidjan: "+00:00",
 };
 

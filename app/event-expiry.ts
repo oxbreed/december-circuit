@@ -9,6 +9,7 @@ const countryTimeZones: Record<string, string> = {
   calabar: "Africa/Lagos",
   nigeria: "Africa/Lagos",
   accra: "Africa/Accra",
+  kumasi: "Africa/Accra",
   ghana: "Africa/Accra",
   abidjan: "Africa/Abidjan",
   "cote d ivoire": "Africa/Abidjan",
