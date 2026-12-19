@@ -83,7 +83,13 @@ export default async function EventPage({
   const whenLabel = fullEventDateLabel(event.when);
   const span = eventDateSpan(event.when);
   const calendar = calendarLinksFor(event);
-  const stays = nearbyStaysFor(event);
+  // Eko's venue directory confirms this convention centre is part of the hotel.
+  const venueStaySlug =
+    slug === "lagos-21-december-2026-coca-cola-rhythm-unplugged-lil-baby-and-kehlani" &&
+    view.region === "Lagos" && view.venue === "Eko Convention Centre"
+      ? "eko-hotels-suites-lagos"
+      : undefined;
+  const stays = nearbyStaysFor(event, 6, venueStaySlug);
   const sourceLabel = event.urlLabel ?? "Source";
   const partnerCity = seasonCities.find((item) => item.city === view.region);
   const featured = isFeaturedEvent(eventSlug(event));
@@ -194,20 +200,21 @@ export default async function EventPage({
 
       {stays.length > 0 ? (
         <section className="mt-10 border-t border-ink/10 pt-8">
-          <h2 className="font-display text-2xl tracking-tight">Nearby stays</h2>
+          <h2 className="font-display text-2xl tracking-tight">Stays in {view.region}</h2>
           <p className="mt-2 text-sm leading-7 text-muted">
-            Hotels and short-stays already listed for {view.region} on this site —
-            organiser pages only, no invented rates.
+            {stays[0]?.atVenue
+              ? `The first stay is at the venue. Other stays in ${view.region} are not ranked by distance.`
+              : "These stays are in the same city and are not ranked by distance."}
           </p>
           <ul className="mt-5 divide-y divide-ink/10 border border-ink/15 bg-chart">
-            {stays.map(({ place }) => (
+            {stays.map(({ place, atVenue }) => (
               <li
                 key={place.slug}
                 className="flex flex-col gap-2 px-4 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:px-5"
               >
                 <div className="min-w-0">
                   <p className="text-[10px] uppercase tracking-[0.18em] text-lagoon">
-                    {place.category}
+                    {atVenue ? "At the venue" : place.category}
                   </p>
                   <Link
                     href={`/place/${place.slug}`}
