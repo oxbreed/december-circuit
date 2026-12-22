@@ -48,6 +48,17 @@ export type CircuitEvent = {
  */
 export const seedEvents: CircuitEvent[] = [
   {
+    region: "Lagos",
+    when: "30 December 2026",
+    summary: "Atlantis The Party. Day party at Watercress Event Centre, Allen, Ikeja, Lagos, from 1 pm to 11 pm WAT. Regular tickets were listed at ₦12,000 when checked on 22 December; check the ticket page for current price and availability.",
+    venue: "Watercress Event Centre, Allen, Ikeja",
+    url: "https://popouttickets.com/events/atpdettydecember",
+    urlLabel: "Popout Tickets",
+    ticketsUrl: "https://popouttickets.com/events/atpdettydecember",
+    sourceId: "cms:event-lagos-atlantis-the-party",
+    slug: "event-lagos-atlantis-the-party",
+  },
+  {
     region: "Conakry, Guinea",
     when: "11-13 December",
     summary: "Festival du Garba Guinée. A three-day food and live music festival with Habib Fatako as guest of honour, AB Sylla on the lineup and live Zouglou. The organiser sells tickets at the entrance only, from GNF 35,000; there is no online booking.",
