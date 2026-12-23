@@ -322,7 +322,7 @@ export function featuredRailFrom(listed: readonly CircuitEvent[], now = new Date
   }
 
   // Editor-selected Flytime headline nights within the existing festival row.
-  // Use text cards rather than borrowing an unrelated or unlicensed flyer.
+  // Original editorial artwork; no third-party photos or unofficial poster claims.
   const flytime = upcoming.find((event) =>
     event.sourceId === "flytime-fest-home" && event.when === "22-24 December");
   if (flytime) {
@@ -338,6 +338,14 @@ export function featuredRailFrom(listed: readonly CircuitEvent[], now = new Date
         artist: night.artist,
         title: "Flytime Fest, Eko Convention Centre",
         date: night.date,
+        poster: {
+          src: `/events/${night.id}.svg`,
+          alt: `${night.artist} at Flytime Fest, ${night.date} 2026, Eko Convention Centre, Lagos. Dirty December editorial artwork.`,
+          name: night.artist,
+          city: "Lagos",
+          credit: "Dirty December editorial artwork, lineup verified with Flytime Fest.",
+          creditUrl: "https://www.flytimefest.com/lineup",
+        },
       });
       seenIds.add(night.id);
     }
