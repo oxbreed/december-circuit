@@ -322,13 +322,13 @@ export function featuredRailFrom(listed: readonly CircuitEvent[], now = new Date
   }
 
   // Editor-selected Flytime headline nights within the existing festival row.
-  // Original editorial artwork; no third-party photos or unofficial poster claims.
+  // Source-attributed Flytime promotional artwork, matched to each headline date.
   const flytime = upcoming.find((event) =>
     event.sourceId === "flytime-fest-home" && event.when === "22-24 December");
   if (flytime) {
     const nights = [
-      { id: "flytime-asa-babyface-2026", date: "23 December", artist: "Aṣa & Babyface" },
-      { id: "flytime-wizkid-ayra-starr-2026", date: "24 December", artist: "Wizkid & Ayra Starr" },
+      { id: "flytime-asa-babyface-2026", date: "23 December", artist: "Aṣa & Babyface", poster: "/events/flytime-asa-babyface-official-2026.svg", credit: "Flytime Promotions, via Nollywood Reporter.", creditUrl: "https://thenollywoodreporter.com/news/asa-returns-to-lagos-flytime-fest-2026/" },
+      { id: "flytime-wizkid-ayra-starr-2026", date: "24 December", artist: "Wizkid & Ayra Starr", poster: "/events/flytime-wizkid-ayra-starr-official-2026.svg", credit: "Flytime Promotions, via HypeTribe.", creditUrl: "https://hypetribeng.com/wizkid-ayra-starr-flytime-fest-2026/" },
     ] as const;
     for (const night of nights) {
       if (isFeaturedNightExpired(flytime, night.date, now) || seenIds.has(night.id)) continue;
@@ -339,12 +339,12 @@ export function featuredRailFrom(listed: readonly CircuitEvent[], now = new Date
         title: "Flytime Fest, Eko Convention Centre",
         date: night.date,
         poster: {
-          src: `/events/${night.id}.svg`,
-          alt: `${night.artist} at Flytime Fest, ${night.date} 2026, Eko Convention Centre, Lagos. Dirty December editorial artwork.`,
+          src: night.poster,
+          alt: `${night.artist} at Flytime Fest, ${night.date} 2026, Eko Convention Centre, Lagos. Flytime Fest promotional poster.`,
           name: night.artist,
           city: "Lagos",
-          credit: "Dirty December editorial artwork, lineup verified with Flytime Fest.",
-          creditUrl: "https://www.flytimefest.com/lineup",
+          credit: night.credit,
+          creditUrl: night.creditUrl,
         },
       });
       seenIds.add(night.id);
