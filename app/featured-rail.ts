@@ -321,6 +321,28 @@ export function featuredRailFrom(listed: readonly CircuitEvent[], now = new Date
     seenIds.add("lojay-the-odyssey-lagos-2026");
   }
 
+  // Editor-selected Flytime headline nights within the existing festival row.
+  // Use text cards rather than borrowing an unrelated or unlicensed flyer.
+  const flytime = upcoming.find((event) =>
+    event.sourceId === "flytime-fest-home" && event.when === "22-24 December");
+  if (flytime) {
+    const nights = [
+      { id: "flytime-asa-babyface-2026", date: "23 December", artist: "Aṣa & Babyface" },
+      { id: "flytime-wizkid-ayra-starr-2026", date: "24 December", artist: "Wizkid & Ayra Starr" },
+    ] as const;
+    for (const night of nights) {
+      if (isFeaturedNightExpired(flytime, night.date, now) || seenIds.has(night.id)) continue;
+      top.push({
+        ...cardFromEvent(flytime),
+        id: night.id,
+        artist: night.artist,
+        title: "Flytime Fest, Eko Convention Centre",
+        date: night.date,
+      });
+      seenIds.add(night.id);
+    }
+  }
+
   const usedHrefs = new Set(top.map((card) => card.href));
   for (const spec of addedWithImages) {
     const event = upcoming.find((row) => row.sourceId === spec.sourceId && row.when === spec.when);
