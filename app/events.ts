@@ -802,6 +802,26 @@ export const seedEvents: CircuitEvent[] = [
   },
   {
     region: "Lagos",
+    when: "31 December",
+    name: "The Greater Lagos Countdown 2027",
+    summary:
+      "The Greater Lagos Countdown 2027. The 10th anniversary countdown concert, theme A Decade of Excellence. Starts at 7pm and runs until 5am WAT. Free tickets; a ticket is mandatory for access. Lineup and more venues to be announced soon.",
+    venue: "Tafawa Balewa Square, Lagos",
+    organizerNames: ["Lagos State Government", "Lagos State Ministry of Tourism, Arts and Culture"],
+    url: "https://tix.africa/discover/lagoscountdown2027",
+    urlLabel: "Official page",
+    ticketsUrl: "https://tix.africa/discover/lagoscountdown2027",
+    sourceId: "greater-lagos-countdown-tix",
+    poster: {
+      src: "/events/greater-lagos-countdown-2027.webp",
+      alt: "The Greater Lagos Countdown 2027 official poster for 31 December at Tafawa Balewa Square, Lagos",
+      credit: "Lagos State Government and the Lagos State Ministry of Tourism, Arts and Culture, via the Tix Africa listing.",
+      width: 1152,
+      height: 1440,
+    },
+  },
+  {
+    region: "Lagos",
     when: "2 January",
     name: "Amapiano Land Lagos – New Year's Celebration",
     summary:

@@ -230,6 +230,21 @@ const addedWithImages: readonly AddedSpec[] = [
     },
   },
   {
+    id: "greater-lagos-countdown",
+    sourceId: "greater-lagos-countdown-tix",
+    when: "31 December",
+    artist: "The Greater Lagos Countdown 2027",
+    title: "New Year's Eve, Tafawa Balewa Square",
+    poster: {
+      src: "/events/greater-lagos-countdown-2027.webp",
+      alt: "The Greater Lagos Countdown 2027 official poster for 31 December at Tafawa Balewa Square, Lagos",
+      name: "The Greater Lagos Countdown 2027",
+      city: "Lagos",
+      credit: "Lagos State Government and the Lagos State Ministry of Tourism, Arts and Culture, via the Tix Africa listing.",
+      creditUrl: "https://tix.africa/discover/lagoscountdown2027",
+    },
+  },
+  {
     id: "amapiano-land",
     sourceId: "amapiano-land-lagos",
     when: "2 January",
