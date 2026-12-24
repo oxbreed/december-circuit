@@ -237,6 +237,13 @@ export const seedEvents: CircuitEvent[] = [
     url: "https://punchng.com/full-list-lauryn-hill-brandy-lil-baby-others-set-for-lagos-detty-december/",
     urlLabel: "News report",
     sourceId: "flytime-fest-home",
+    poster: {
+      src: "/events/flytime-circle-2026.webp",
+      alt: "Flytime Circle 2026 poster for 25 December at Eko Convention Centre, Lagos",
+      credit: "Flytime Promotions, organiser poster.",
+      width: 1290,
+      height: 1594,
+    },
   },
   {
     region: "Lagos",
