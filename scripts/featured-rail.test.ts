@@ -50,7 +50,7 @@ test("expired featured nights drop off and the remaining cards stay in date orde
   assert.equal(ids.includes("tungba-christmas-2026"), true);
   assert.equal(ids.includes("fuze-festival"), true);
   assert.ok(ids.indexOf("fuze-festival") < ids.indexOf("fally-ipupa"));
-  assert.equal(top.some((card) => card.id === "flytime-circle" && card.poster?.src === "/events/flytime-circle-2026.webp"), true);
+  assert.equal(top.some((card) => card.id === "flytime-circle" && card.artist === "Asake" && card.title === "Flytime Circle, Eko Convention Centre" && card.date === "25 December" && card.poster?.src === "/events/flytime-circle-2026.webp"), true);
   assert.ok(ids.indexOf("rapperholic") < ids.indexOf("flytime-circle"));
   assert.ok(ids.indexOf("flytime-circle") < ids.indexOf("adekunle-gold-greatest-showman"));
   assert.equal(new Set(top.map((card) => card.href + "\n" + card.id)).size, top.length);
