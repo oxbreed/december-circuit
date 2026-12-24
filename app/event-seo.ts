@@ -63,6 +63,7 @@ const performersBySource: Record<string, string[]> = {
 const performersByName: { match: RegExp; performers: string[] }[] = [
   { match: /^ICONIQ FEST Abuja/i, performers: ["Fola"] },
   { match: /^Future Fest/i, performers: ["Olamide", "Asake"] },
+  { match: /^Flytime Circle/i, performers: ["Asake"] },
   {
     match: /^Flytime Fest/i,
     performers: [

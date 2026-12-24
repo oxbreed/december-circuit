@@ -65,6 +65,21 @@ const addedWithImages: readonly AddedSpec[] = [
     },
   },
   {
+    id: "flytime-circle",
+    sourceId: "flytime-fest-home",
+    when: "25 December",
+    artist: "Asake",
+    title: "Flytime Circle, Eko Convention Centre",
+    poster: {
+      src: "/events/flytime-circle-2026.webp",
+      alt: "Flytime Circle 2026 poster for 25 December at Eko Convention Centre, Lagos",
+      name: "Flytime Circle",
+      city: "Lagos",
+      credit: "Flytime Promotions, organiser poster.",
+      creditUrl: "https://www.flytimefest.com/",
+    },
+  },
+  {
     id: "fally-ipupa",
     sourceId: "fally-ipupa-tikerama",
     when: "24-25 December",

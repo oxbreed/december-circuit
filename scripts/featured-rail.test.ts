@@ -19,12 +19,14 @@ test("featured cards stay the same set and sort by start date", () => {
   assert.deepEqual(more, []);
   assert.equal(railIsDateOrdered(top), true);
   for (const key of homeFeatureKeys) assert.ok(ids.includes(key.id), key.id);
-  for (const id of ["lojay-the-odyssey-lagos-2026", "fuze-festival", "rapperholic", "fally-ipupa", "promiseland"]) {
+  for (const id of ["lojay-the-odyssey-lagos-2026", "fuze-festival", "rapperholic", "flytime-circle", "fally-ipupa", "promiseland"]) {
     assert.ok(ids.includes(id), id);
   }
   assert.ok(ids.indexOf("afrofuture-residency") < ids.indexOf("davido-oriade"));
   assert.ok(ids.indexOf("fuze-festival") < ids.indexOf("fally-ipupa"));
   assert.ok(ids.indexOf("fally-ipupa") < ids.indexOf("tungba-christmas-2026"));
+  assert.ok(ids.indexOf("rapperholic") < ids.indexOf("flytime-circle"));
+  assert.ok(ids.indexOf("flytime-circle") < ids.indexOf("adekunle-gold-greatest-showman"));
   assert.deepEqual(ids.slice(0, 2), ["lagos-feat-paris-2026", "lojay-the-odyssey-lagos-2026"]);
   for (const id of ["tungba-christmas-2026", "lagbaja-afrojazz-fest", "lil-baby-rhythm-unplugged", "adekunle-gold-greatest-showman", "whip-charm-december-2026", "seyi-vibez-apitainment"]) {
     assert.ok(ids.includes(id), id);
@@ -48,7 +50,9 @@ test("expired featured nights drop off and the remaining cards stay in date orde
   assert.equal(ids.includes("tungba-christmas-2026"), true);
   assert.equal(ids.includes("fuze-festival"), true);
   assert.ok(ids.indexOf("fuze-festival") < ids.indexOf("fally-ipupa"));
-  assert.equal(top.some((card) => card.artist.startsWith("Flytime Circle")), false);
+  assert.equal(top.some((card) => card.id === "flytime-circle" && card.artist === "Asake" && card.title === "Flytime Circle, Eko Convention Centre" && card.date === "25 December" && card.poster?.src === "/events/flytime-circle-2026.webp"), true);
+  assert.ok(ids.indexOf("rapperholic") < ids.indexOf("flytime-circle"));
+  assert.ok(ids.indexOf("flytime-circle") < ids.indexOf("adekunle-gold-greatest-showman"));
   assert.equal(new Set(top.map((card) => card.href + "\n" + card.id)).size, top.length);
 });
 

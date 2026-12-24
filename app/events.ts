@@ -229,14 +229,21 @@ export const seedEvents: CircuitEvent[] = [
     region: "Lagos",
     when: "25 December",
     summary:
-      "Flytime Circle, Eko Convention Centre. The lineup is still unannounced.",
-    // Punch (opened 22 Nov 2026) names Flytime Circle on 25 December and says
-    // further artiste announcements are expected. flytimefest.com still does
-    // not name the 2026 Circle night. The Essence House of R&B article is not
-    // this row's source.
+      "Flytime Circle, Eko Convention Centre. Asake is the confirmed performer.",
+    // Punch (opened 22 Nov 2026) names Flytime Circle on 25 December.
+    // The owner confirmed Asake as the performer on 24 December 2026.
+    // flytimefest.com still does not name the 2026 Circle night. The Essence
+    // House of R&B article is not this row's source.
     url: "https://punchng.com/full-list-lauryn-hill-brandy-lil-baby-others-set-for-lagos-detty-december/",
     urlLabel: "News report",
     sourceId: "flytime-fest-home",
+    poster: {
+      src: "/events/flytime-circle-2026.webp",
+      alt: "Flytime Circle 2026 poster for 25 December at Eko Convention Centre, Lagos",
+      credit: "Flytime Promotions, organiser poster.",
+      width: 1290,
+      height: 1558,
+    },
   },
   {
     region: "Lagos",
