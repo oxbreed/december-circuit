@@ -260,6 +260,21 @@ const addedWithImages: readonly AddedSpec[] = [
     },
   },
   {
+    id: "zttw-fest",
+    sourceId: "zttw-fest-home",
+    when: "2 January",
+    artist: "Zlatan",
+    title: "ZTTW Fest, White Stone Event Place",
+    poster: {
+      src: "/events/zttw-fest-2027.webp",
+      alt: "ZTTW Fest 2027 official poster for 2 January at White Stone Event Place, Oniru, Lagos",
+      name: "ZTTW Fest 2027",
+      city: "Lagos",
+      credit: "ZTTW Fest, organiser poster.",
+      creditUrl: "https://zttwfest.com",
+    },
+  },
+  {
     id: "escape-zuma",
     sourceId: "escape-zuma-lituation",
     when: "4 January",

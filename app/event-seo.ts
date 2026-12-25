@@ -57,6 +57,23 @@ const performersBySource: Record<string, string[]> = {
   "nimo-live-arathejay": ["Arathejay"],
   "legacy-nite-kumasi": ["Kojo Antwi", "Kwabena Kwabena", "Akosua Agyapong", "Fameye", "Lasmid"],
   "king-paluta-kumasi": ["King Paluta"],
+  "zttw-fest-home": [
+    "Zlatan",
+    "Ayo Maff",
+    "Bella Shmurda",
+    "Jeriq",
+    "Fola",
+    "Hot Keed",
+    "Kidd Carder",
+    "Laime",
+    "Mayorkun",
+    "Peruzzi",
+    "PsychoYP",
+    "Shoday",
+    "Small Doctor",
+    "Straffitti",
+    "Wavestar",
+  ],
 };
 
 /** Per-name performers where one source covers several different rows. */

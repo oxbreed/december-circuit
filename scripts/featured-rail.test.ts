@@ -19,12 +19,15 @@ test("featured cards stay the same set and sort by start date", () => {
   assert.deepEqual(more, []);
   assert.equal(railIsDateOrdered(top), true);
   for (const key of homeFeatureKeys) assert.ok(ids.includes(key.id), key.id);
-  for (const id of ["lojay-the-odyssey-lagos-2026", "fuze-festival", "rapperholic", "flytime-circle", "fally-ipupa", "promiseland", "countdown-nye", "greater-lagos-countdown"]) {
+  for (const id of ["lojay-the-odyssey-lagos-2026", "fuze-festival", "rapperholic", "flytime-circle", "fally-ipupa", "promiseland", "countdown-nye", "greater-lagos-countdown", "zttw-fest"]) {
     assert.ok(ids.includes(id), id);
   }
   assert.equal(top.some((card) => card.id === "greater-lagos-countdown" && card.artist === "The Greater Lagos Countdown 2027" && card.title === "New Year's Eve, Tafawa Balewa Square" && card.date === "31 December" && card.poster?.src === "/events/greater-lagos-countdown-2027.webp"), true);
   assert.ok(ids.indexOf("countdown-nye") < ids.indexOf("greater-lagos-countdown"));
   assert.ok(ids.indexOf("greater-lagos-countdown") < ids.indexOf("amapiano-land"));
+  assert.equal(top.some((card) => card.id === "zttw-fest" && card.artist === "Zlatan" && card.title === "ZTTW Fest, White Stone Event Place" && card.date === "2 January" && card.poster?.src === "/events/zttw-fest-2027.webp"), true);
+  assert.ok(ids.indexOf("amapiano-land") < ids.indexOf("zttw-fest"));
+  assert.ok(ids.indexOf("zttw-fest") < ids.indexOf("escape-zuma"));
   assert.ok(ids.indexOf("afrofuture-residency") < ids.indexOf("davido-oriade"));
   assert.ok(ids.indexOf("fuze-festival") < ids.indexOf("fally-ipupa"));
   assert.ok(ids.indexOf("fally-ipupa") < ids.indexOf("tungba-christmas-2026"));
@@ -60,6 +63,9 @@ test("expired featured nights drop off and the remaining cards stay in date orde
   assert.equal(top.some((card) => card.id === "greater-lagos-countdown" && card.artist === "The Greater Lagos Countdown 2027" && card.title === "New Year's Eve, Tafawa Balewa Square" && card.date === "31 December" && card.poster?.src === "/events/greater-lagos-countdown-2027.webp"), true);
   assert.ok(ids.indexOf("countdown-nye") < ids.indexOf("greater-lagos-countdown"));
   assert.ok(ids.indexOf("greater-lagos-countdown") < ids.indexOf("amapiano-land"));
+  assert.equal(top.some((card) => card.id === "zttw-fest" && card.artist === "Zlatan" && card.title === "ZTTW Fest, White Stone Event Place" && card.date === "2 January" && card.poster?.src === "/events/zttw-fest-2027.webp"), true);
+  assert.ok(ids.indexOf("amapiano-land") < ids.indexOf("zttw-fest"));
+  assert.ok(ids.indexOf("zttw-fest") < ids.indexOf("escape-zuma"));
   assert.equal(new Set(top.map((card) => card.href + "\n" + card.id)).size, top.length);
 });
 

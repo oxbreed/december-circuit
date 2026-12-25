@@ -842,6 +842,25 @@ export const seedEvents: CircuitEvent[] = [
   },
   {
     region: "Lagos",
+    when: "2 January",
+    name: "ZTTW Fest 2027",
+    summary:
+      "ZTTW Fest 2027. Zero to the World. Zlatan, Ayo Maff, Bella Shmurda, Jeriq, Fola, Hot Keed, Kidd Carder, Laime, Mayorkun, Peruzzi, PsychoYP, Shoday, Small Doctor, Straffitti and Wavestar, with more acts still to be announced.",
+    venue: "White Stone Event Place, Oniru, Lagos",
+    url: "https://zttwfest.com",
+    urlLabel: "Official page",
+    ticketsUrl: "https://tixpassport.com/e/zttw-fest",
+    sourceId: "zttw-fest-home",
+    poster: {
+      src: "/events/zttw-fest-2027.webp",
+      alt: "ZTTW Fest 2027 official poster for 2 January at White Stone Event Place, Oniru, Lagos",
+      credit: "ZTTW Fest, organiser poster.",
+      width: 1706,
+      height: 2048,
+    },
+  },
+  {
+    region: "Lagos",
     when: "4 January",
     name: "The Escape at Zuma Lagos (Lituation Homecoming)",
     summary:
