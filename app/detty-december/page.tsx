@@ -54,16 +54,25 @@ export default async function DettyDecemberPage() {
       />
       <p className="mt-6 text-[11px] uppercase tracking-[0.28em] text-lagoon">December 2026</p>
       <h1 className="mt-3 font-display text-5xl leading-none tracking-tight md:text-7xl">
-        Detty <span className="italic text-oxide">December</span>
+        Detty <span className="italic text-oxide">December 2026</span>
       </h1>
       <p className="mt-5 max-w-2xl text-base leading-7 text-muted">
-        A season hub for diaspora travellers: confirmed events already on file, city organiser
-        pages for Lagos, Accra, and Calabar, visa notes from official immigration pages, and
-        outbound ticket or flight links. {disclaimer}
+        Detty December is a festive homecoming season, with concerts, parties, food and cultural
+        celebrations especially in Lagos and Accra. It usually runs through December into early
+        January; individual events have their own dates and venues.
+      </p>
+      <p className="mt-3 max-w-2xl text-base leading-7 text-muted">
+        Plan your 2026 trip with confirmed events in{" "}
+        <Link href="/countries/nigeria" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">Nigeria</Link>{" "}
+        and <Link href="/countries/ghana" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">Ghana</Link>,
+        city guides, official ticket links and places to stay. {disclaimer}
       </p>
       <nav aria-label="Season hub" className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm leading-6">
         <Link href={allEventsHref} className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
           All confirmed events
+        </Link>
+        <Link href="/detty-december/calendar" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+          2026 events calendar by date
         </Link>
         <Link href="/guides" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
           Season guides 2026

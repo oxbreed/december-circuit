@@ -11,14 +11,14 @@ const hubs = [
   {
     href: "/detty-december",
     kicker: "Season focus",
-    title: "Detty December hub",
-    blurb: "Lagos season guide, confirmed nights, and how to plan around the festivities.",
+    title: "Detty December events and dates",
+    blurb: "Plan your December homecoming with confirmed events in Lagos, Accra and other cities.",
   },
   {
     href: "/west-africa",
     kicker: "Year-round",
-    title: "West Africa year-round",
-    blurb: "Explore city guides and find things to do beyond December.",
+    title: "West Africa travel guides",
+    blurb: "Explore city guides, heritage, hotels and things to do any time of year.",
   },
 ] as const;
 
