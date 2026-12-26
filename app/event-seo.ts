@@ -57,6 +57,7 @@ const performersBySource: Record<string, string[]> = {
   "nimo-live-arathejay": ["Arathejay"],
   "legacy-nite-kumasi": ["Kojo Antwi", "Kwabena Kwabena", "Akosua Agyapong", "Fameye", "Lasmid"],
   "king-paluta-kumasi": ["King Paluta"],
+  "weloveya-festival-2026": ["Olamide", "Angélique Kidjo", "Aya Nakamura", "Offset", "Rick Ross", "Tiakola", "Niska", "Tayc", "Singuila", "Fola", "Seyi Vibez"],
   "apala-disco-night-iii-2027": ["Musiliu Haruna Ishola", "DJ Tunez", "Terry Apala", "Broda Shaggi"],
   "zttw-fest-home": [
     "Zlatan",
