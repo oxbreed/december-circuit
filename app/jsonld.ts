@@ -400,7 +400,11 @@ export function eventJsonLd(event: CircuitEvent) {
   };
   if (timed.endDate) data.endDate = timed.endDate;
   if (event.organizerNames?.length) {
-    data.organizer = event.organizerNames.map((name) => ({ "@type": "Organization", name }));
+    data.organizer = event.organizerNames.map((name) => ({
+      "@type": "Organization",
+      name,
+      ...(event.organizerNames?.length === 1 && event.organizerUrl ? { url: event.organizerUrl } : {}),
+    }));
   } else {
     const organizer = organizerFor(event);
     if (organizer) data.organizer = { "@type": "Organization", ...organizer };

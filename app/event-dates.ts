@@ -55,9 +55,9 @@ export function datesOnFile(when: string): { startDate: string; endDate?: string
     };
   }
 
-  const day = when.match(/^(\d{1,2}) ([A-Za-z]+)$/);
+  const day = when.match(/^(\d{1,2}) ([A-Za-z]+)(?: (\d{4}))?$/);
   if (day) {
-    const startDate = isoDate(day[1], day[2], yearForMonth(day[2]));
+    const startDate = isoDate(day[1], day[2], yearForMonth(day[2], day[3]));
     return { startDate, endDate: startDate };
   }
 

@@ -1,6 +1,6 @@
 import { datesOnFile } from "./event-dates";
 
-type EventDate = { when: string; region: string; timeZone?: string };
+type EventDate = { when: string; region: string; timeZone?: string; endsAt?: string };
 
 const countryTimeZones: Record<string, string> = {
   // Nigeria: WAT. Ghana and Côte d'Ivoire: GMT, no DST.
@@ -47,9 +47,14 @@ function localDay(now: Date, zone: string) {
   return `${at("year")}-${at("month")}-${at("day")}`;
 }
 
-/** Treat source dates as inclusive local calendar days, not invented show times. */
+/** Exact source-backed ends take precedence; otherwise use inclusive local calendar days. */
 export function isEventExpired(event: EventDate, now = new Date()) {
   const span = validSpan(event.when);
+  if (span && event.endsAt && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(event.endsAt) &&
+      validIsoDay(event.endsAt.slice(0, 10))) {
+    const end = Date.parse(event.endsAt);
+    if (Number.isFinite(end) && Number.isFinite(now.getTime())) return now.getTime() >= end;
+  }
   let today: string | null;
   try {
     today = localDay(now, event.timeZone ?? eventZone(event.region));

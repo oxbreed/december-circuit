@@ -186,12 +186,12 @@ export function startDateWithTime(event: CircuitEvent) {
   const zone = offset[event.region];
   const time = startTimeOf(event);
   if (!time || !zone || !/^\d{4}-\d{2}-\d{2}$/.test(dates.startDate)) {
-    return { startDate: dates.startDate, endDate: dates.endDate };
+    return { startDate: dates.startDate, endDate: event.endsAt ?? dates.endDate };
   }
   const single = !dates.endDate || dates.endDate === dates.startDate;
   return {
     startDate: `${dates.startDate}T${time}:00${zone}`,
-    endDate: single ? undefined : dates.endDate,
+    endDate: event.endsAt ?? (single ? undefined : dates.endDate),
   };
 }
 
@@ -207,7 +207,7 @@ export function offersFor(event: CircuitEvent) {
     "@type": "Offer",
     url: buy,
   };
-  // Only price the summary states outright: Mother Africa "from 20,000 F CFA".
+  // Only extract an explicitly stated lower price; never invent a ceiling.
   const cfa = event.summary.match(/from\s+([\d,]+)\s*F CFA/i);
   if (cfa) {
     offer["@type"] = "AggregateOffer";

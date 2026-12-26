@@ -1,0 +1,48 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { seedEvents } from "../app/events";
+import { eventJsonLd } from "../app/jsonld";
+import { presentEvent } from "../app/event-view";
+
+const expected = [
+  ["amapiano-land-lagos", "https://www.eventbrite.com/o/121884796738", "lagos-2-january-2027-amapiano-land-lagos-new-year-s-celebration"],
+  ["escape-zuma-lituation", "https://www.eventbrite.co.uk/o/lituation-events-ent-109426594531", "lagos-4-january-2027-the-escape-at-zuma-lagos-lituation-homecoming"],
+  ["padel-pilates-softlife", "https://www.eventbrite.com/o/detty-experience-120248219331", "lagos-30-december-2026-padel-pilates-softlife-wellness-morning"],
+] as const;
+
+test("Search Console's three upcoming examples use verified organiser profiles, not ticket links", () => {
+  for (const [id, url, slug] of expected) {
+    const event = seedEvents.find((row) => row.sourceId === id)!;
+    const schema = eventJsonLd(event);
+    assert.deepEqual(schema.organizer, [{ "@type": "Organization", name: event.organizerNames![0], url }]);
+    assert.equal(presentEvent(event).slug, slug);
+    assert.equal((schema.offers as { url: string }).url, event.ticketsUrl);
+  }
+});
+
+test("Mother Africa keeps the ticket link without an expiring price or invented ceiling", () => {
+  const event = seedEvents.find((row) => row.sourceId === "mother-africa-festival-tikerama")!;
+  const schema = eventJsonLd(event);
+  assert.match(event.summary, /Check current pass prices with Tikerama/);
+  assert.doesNotMatch(event.summary, /20,000/);
+  assert.deepEqual(schema.offers, { "@type": "Offer", url: event.ticketsUrl });
+  assert.deepEqual(schema.organizer, [{ "@type": "Organization", name: "KT7 Production", url: event.organizerUrl }]);
+  assert.equal(presentEvent(event).slug, "abidjan-27-28-december-2026-mother-africa-festival-2026");
+});
+
+test("Do not assign a single URL to multiple named organisers", () => {
+  const event = seedEvents.find((row) => row.sourceId === "escape-zuma-lituation")!;
+  const schema = eventJsonLd({ ...event, organizerNames: ["One", "Two"] });
+  assert.deepEqual(schema.organizer, [{ "@type": "Organization", name: "One" }, { "@type": "Organization", name: "Two" }]);
+});
+
+test("Verified overnight party closing times are carried into structured data", () => {
+  for (const [id, end] of [
+    ["countdown-nye-lituation", "2027-01-01T05:00:00+01:00"],
+    ["amapiano-land-lagos", "2027-01-03T06:00:00+01:00"],
+    ["escape-zuma-lituation", "2027-01-05T04:00:00+01:00"],
+  ]) {
+    const event = seedEvents.find((row) => row.sourceId === id)!;
+    assert.equal(eventJsonLd(event).endDate, end);
+  }
+});
