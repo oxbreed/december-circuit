@@ -97,3 +97,18 @@ test("Apala Disco Night III appears once in Featured on the correct date and exp
   assert.equal(row.url, "https://www.intunezwetrust.com/shows/");
   assert.equal(row.ticketsUrl, undefined);
 });
+
+test("WeLovEya uses the official 2026 image; remains featured on 27 December and expires locally", () => {
+  const now = new Date("2026-12-27T12:00:00Z");
+  const cards = featuredRailFrom(events, now).top.filter((card) => card.id === "weloveya-festival");
+  assert.equal(cards.length, 1);
+  assert.equal(cards[0].date, "26-27 December");
+  assert.equal(cards[0].region, "Cotonou");
+  assert.equal(cards[0].poster?.src, "/events/weloveya-festival-2026.webp");
+  assert.equal(cards[0].poster?.fit, "contain");
+  const event = events.find((row) => row.sourceId === "weloveya-festival-2026")!;
+  assert.equal(event.timeZone, "Africa/Porto-Novo");
+  assert.ok(event.summary.includes("Olamide"));
+  assert.equal(event.ticketsUrl, undefined);
+  assert.equal(featuredRailFrom(events, new Date("2026-12-27T23:00:00Z")).top.some((card) => card.id === "weloveya-festival"), false);
+});

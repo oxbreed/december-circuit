@@ -19,7 +19,7 @@ function PosterFrame({ feature, index }: { feature: RailCard; index: number }) {
         fill
         sizes="(max-width: 639px) 68vw, (max-width: 1023px) 48vw, 25vw"
         loading={index < 2 ? "eager" : "lazy"}
-        className="object-cover"
+        className={feature.poster.fit === "contain" ? "object-contain" : "object-cover"}
       />
     </div>
   );

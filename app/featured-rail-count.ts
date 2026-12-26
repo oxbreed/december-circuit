@@ -16,6 +16,7 @@ export type RailCard = {
     city: string;
     credit?: string;
     creditUrl?: string;
+    fit?: "contain";
   };
 };
 

@@ -231,6 +231,7 @@ export type HomePoster = {
   city: string;
   credit?: string;
   creditUrl?: string;
+  fit?: "contain";
 };
 
 export type HomeFeature = {

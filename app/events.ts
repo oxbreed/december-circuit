@@ -52,6 +52,27 @@ export type CircuitEvent = {
  */
 export const seedEvents: CircuitEvent[] = [
   {
+    region: "Cotonou",
+    when: "26-27 December",
+    name: "WeLovEya Festival 2026",
+    summary:
+      "WeLovEya Festival 2026. The fifth edition of Cotonou's Afro-urban festival takes place across 26 and 27 December at Place de l’Amazone. The festival-wide lineup includes Olamide, Angélique Kidjo, Aya Nakamura, Offset, Rick Ross, Tiakola, Niska, Tayc, Singuila, Fola and Seyi Vibez. Check the organiser's latest updates for the remaining programme, stage times and wristband availability; online sales may close during the festival.",
+    venue: "Place de l’Amazone, Cotonou, Benin",
+    organizerNames: ["Fondation Eya"],
+    organizerUrl: "https://weloveyafestival.com/",
+    url: "https://weloveyafestival.com/",
+    urlLabel: "Official festival programme and pass information",
+    timeZone: "Africa/Porto-Novo",
+    sourceId: "weloveya-festival-2026",
+    poster: {
+      src: "/events/weloveya-festival-2026.webp",
+      alt: "WeLovEya official festival sharing artwork: 26 and 27 December 2026, Place de l’Amazone, Cotonou",
+      credit: "WeLovEya Festival, official website sharing artwork.",
+      width: 1200,
+      height: 630,
+    },
+  },
+  {
     region: "Lagos",
     when: "30 December 2026",
     summary: "Atlantis The Party. Day party at Watercress Event Centre, Allen, Ikeja, Lagos, from 1 pm to 11 pm WAT. Regular tickets were listed at ₦12,000 when checked on 22 December; check the ticket page for current price and availability.",

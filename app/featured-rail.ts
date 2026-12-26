@@ -35,6 +35,22 @@ type AddedSpec = {
  */
 const addedWithImages: readonly AddedSpec[] = [
   {
+    id: "weloveya-festival",
+    sourceId: "weloveya-festival-2026",
+    when: "26-27 December",
+    artist: "WeLovEya Festival",
+    title: "Place de l’Amazone, Cotonou",
+    poster: {
+      src: "/events/weloveya-festival-2026.webp",
+      alt: "WeLovEya official sharing artwork for 26 and 27 December 2026 at Place de l’Amazone, Cotonou",
+      name: "WeLovEya Festival 2026",
+      city: "Cotonou",
+      credit: "WeLovEya Festival, official website sharing artwork.",
+      creditUrl: "https://weloveyafestival.com/",
+      fit: "contain",
+    },
+  },
+  {
     id: "fuze-festival",
     sourceId: "fuze-festival-tikkbay",
     when: "19 December",
