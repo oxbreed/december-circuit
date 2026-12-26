@@ -80,3 +80,20 @@ test("show more finishes the featured cards before adding a page of extras", () 
   assert.deepEqual([first, second, third, fourth], [4, 8, 10, 14]);
   assert.equal(nextRailCount(total, top, total), first);
 });
+
+test("Apala Disco Night III appears once in Featured on the correct date and expires", () => {
+  const now = new Date("2026-12-26T18:00:00Z");
+  const { top } = featuredRailFrom(events, now);
+  const cards = top.filter((card) => card.id === "apala-disco-night-iii");
+  assert.equal(cards.length, 1);
+  assert.equal(cards[0].title, "Apala Disco Night III, La Madison Place");
+  assert.equal(cards[0].date, "3 January 2027");
+  assert.equal(cards[0].poster?.src, "/events/apala-disco-night-iii-2027.webp");
+  const ids = top.map((card) => card.id);
+  assert.ok(ids.indexOf("zttw-fest") < ids.indexOf("apala-disco-night-iii"));
+  assert.ok(ids.indexOf("apala-disco-night-iii") < ids.indexOf("escape-zuma"));
+  assert.equal(featuredRailFrom(events, new Date("2027-01-04T12:00:00Z")).top.some((card) => card.id === "apala-disco-night-iii"), false);
+  const row = events.find((event) => event.sourceId === "apala-disco-night-iii-2027")!;
+  assert.equal(row.url, "https://www.intunezwetrust.com/shows/");
+  assert.equal(row.ticketsUrl, undefined);
+});

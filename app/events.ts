@@ -873,6 +873,26 @@ export const seedEvents: CircuitEvent[] = [
   },
   {
     region: "Lagos",
+    when: "3 January 2027",
+    name: "Apala Disco Night III",
+    summary:
+      "Apala Disco Night III. A live celebration of Nigerian Apala music and contemporary nightlife with Musiliu Haruna Ishola, DJ Tunez, Terry Apala and Broda Shaggi at La Madison Place. DJ Tunez confirms the date on his official show schedule; check his official updates for current ticket availability, prices and timings.",
+    venue: "La Madison Place, Lagos",
+    organizerNames: ["DJ Tunez"],
+    organizerUrl: "https://www.intunezwetrust.com/",
+    url: "https://www.intunezwetrust.com/shows/",
+    urlLabel: "Official show dates",
+    sourceId: "apala-disco-night-iii-2027",
+    poster: {
+      src: "/events/apala-disco-night-iii-2027.webp",
+      alt: "Apala Disco Night III promotional poster for Sunday 3 January 2027 at La Madison Place, Lagos, with Musiliu Haruna Ishola, DJ Tunez, Terry Apala and Broda Shaggi",
+      credit: "DJ Tunez and Terry Apala, promotional flyer.",
+      width: 709,
+      height: 945,
+    },
+  },
+  {
+    region: "Lagos",
     when: "4 January",
     name: "The Escape at Zuma Lagos (Lituation Homecoming)",
     summary:
