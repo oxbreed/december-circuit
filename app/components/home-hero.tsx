@@ -29,11 +29,13 @@ export async function HomeHero() {
               id="home-hero-heading"
               className="mt-3 max-w-xl text-balance font-display text-[2.4rem] leading-[1.02] tracking-tight text-ink sm:text-5xl lg:text-6xl"
             >
-              Your guide to Detty <span className="italic text-oxide">December</span>
+              Dirty December: <span className="italic text-oxide">West Africa travel</span>
             </h1>
             <p className="mt-3 max-w-md text-base leading-7 text-muted sm:mt-4">
-              Find concerts and festivals, discover where to stay and eat, and plan your trip across{" "}
-              <Link href="/west-africa" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">West Africa</Link>.
+              Find confirmed{" "}
+              <Link href="/detty-december" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">Detty December events and dates</Link>,{" "}
+              discover hotels, restaurants and cultural experiences, and explore{" "}
+              <Link href="/west-africa" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">West Africa all year round</Link>.
             </p>
             <div className="mt-5 flex flex-wrap gap-3 sm:mt-6">
               <Link href="/events" className={`${actionClass} bg-oxide text-chart`}>

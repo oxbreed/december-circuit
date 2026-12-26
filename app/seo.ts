@@ -81,9 +81,9 @@ export function fitDescription(input: string, fillers: string[] = descFillers) {
  */
 export const staticSeo: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "Detty December 2026 Events: Lagos, Accra, Abuja & Abidjan",
+    title: "Dirty December | Detty December & West Africa Travel",
     description:
-      "Plan Detty December 2026 with confirmed concerts and festivals in Lagos, Accra, Abuja and Abidjan, plus a map, visa notes and a city-by-city guide.",
+      "Plan your trip with Dirty December, an independent West Africa travel directory for Detty December events, hotels, restaurants and year-round city guides.",
   },
   "/events": {
     title: "West Africa Events Calendar: Concerts, Festivals & Parties",
@@ -93,7 +93,7 @@ export const staticSeo: Record<string, { title: string; description: string }> =
   "/detty-december": {
     title: "Detty December 2026: Events, Dates, Cities & Travel Guide",
     description:
-      "Your Detty December 2026 hub: confirmed events in Lagos, Accra, Abuja and Calabar, city guides, visa notes, the map and where to stay, in one place.",
+      "Find Detty December 2026 dates, confirmed events in Nigeria and Ghana, city guides, where to stay and official ticket links. Plan your homecoming.",
   },
   "/west-africa": {
     title: "West Africa Travel Guides: Year-Round, in English & French",

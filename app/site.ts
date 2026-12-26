@@ -14,8 +14,7 @@ export const defaultShareImage = {
   height: 900,
 } as const;
 
-export const defaultDescription =
-  "Detty December 2026 guide: confirmed events, hotels, places and maps for Lagos, Accra, Abuja, Abidjan and Calabar, with official ticket and booking links.";
+export const defaultDescription = staticSeo["/"].description;
 
 export function absoluteUrl(path: string) {
   if (path === "/") return siteUrl;
