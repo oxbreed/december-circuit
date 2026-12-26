@@ -36,3 +36,27 @@ test("feature nights expire separately; later replacements keep their order", ()
   assert.equal(isFeaturedNightExpired(festival, "1 December", now), false);
   assert.deepEqual(unexpiredEvents([row("21 December"), festival, next], now), [festival, next]);
 });
+
+test("explicit-year CMS single dates expire at local midnight and retain that year", () => {
+  const trivia = row("13 December 2026");
+  assert.equal(isEventExpired(trivia, asDate("2026-12-13T22:59:59Z")), false);
+  assert.equal(isEventExpired(trivia, asDate("2026-12-13T23:00:00Z")), true);
+  assert.deepEqual(unexpiredEvents([trivia, row("31 December")], asDate("2026-12-24T12:00:00Z")), [row("31 December")]);
+  assert.equal(isEventExpired(row("1 January 2026"), asDate("2026-12-24T12:00:00Z")), true);
+});
+
+test("overnight countdown remains available after midnight until the ticket page's exact end", () => {
+  const countdown = { ...row("31 December"), endsAt: "2027-01-01T05:00:00Z" };
+  assert.equal(isEventExpired(countdown, asDate("2026-12-31T23:01:00Z")), false);
+  assert.equal(isFeaturedNightExpired(countdown, "31 December", asDate("2026-12-31T23:01:00Z")), true);
+  assert.equal(isEventExpired(countdown, asDate("2027-01-01T04:59:59.999Z")), false);
+  assert.equal(isEventExpired(countdown, asDate("2027-01-01T05:00:00Z")), true);
+  assert.deepEqual(unexpiredEvents([countdown], asDate("2027-01-01T01:00:00Z")), [countdown]);
+  assert.deepEqual(unexpiredEvents([countdown], asDate("2027-01-01T05:00:00Z")), []);
+});
+
+test("invalid or timezone-free exact ends fall back to calendar expiry", () => {
+  for (const endsAt of ["2027-01-01T05:00:00", "2027-02-30T05:00:00Z", "not-a-date"]) {
+    assert.equal(isEventExpired({ ...row("31 December"), endsAt }, asDate("2026-12-31T23:01:00Z")), true);
+  }
+});

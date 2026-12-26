@@ -10,6 +10,8 @@ export type CircuitEvent = {
   /** Optional short venue line for the event page and calendar links. Overrides the venue parsed from the summary. */
   venue?: string;
   organizerNames?: string[];
+  /** Verified profile or site for the sole named organiser; never a guessed ticket URL. */
+  organizerUrl?: string;
   /** Exact details independently confirmed for this event edition. */
   confirmedDetails?: {
     venueName: string;
@@ -34,6 +36,8 @@ export type CircuitEvent = {
     verifiedOn: string;
     posterRights: "organiser-cleared" | "licensed";
   };
+  /** Source-backed exact end instant, including a time-zone offset; does not change the public slug. */
+  endsAt?: string;
   /** IANA zone for events outside the original calendar's default market list. */
   timeZone?: string;
   /** Tier-1 feed id from event-feeds.ts when the row was confirmed by ingest. */
@@ -441,13 +445,15 @@ export const seedEvents: CircuitEvent[] = [
     region: "Abidjan",
     when: "27-28 December",
     summary:
-      "Mother Africa Festival 2026. 5th edition, with Quavo headlining, at Marcory Zone 4 in Abidjan, Côte d’Ivoire. Organised by KT7 Production. Tickets from 20,000 F CFA (XOF). Hours unconfirmed; previous editions ran 14:00–04:00.",
+      "Mother Africa Festival 2026. 5th edition, with Quavo headlining, at Marcory Zone 4 in Abidjan, Côte d’Ivoire. Check current pass prices with Tikerama. Confirm the current schedule with the organiser.",
     // Official festival site motherafricafestival.com resolved but the vhost
     // was suspended (HTTP 503, x-suspended-vhost) when this row was added, so
     // it is omitted. Official tickets: Tikerama.
     url: "https://tikerama.com/fr/evenements/mother-africa-festival-2026",
     urlLabel: "Official page",
     ticketsUrl: "https://tikerama.com/fr/evenements/mother-africa-festival-2026",
+    organizerNames: ["KT7 Production"],
+    organizerUrl: "https://tikerama.com/fr/organisateurs/24f4a063-fcc7-4b46-91b4-974e4247007e",
     sourceId: "mother-africa-festival-tikerama",
   },
   // Seed rows added 17 Dec 2026. The public calendar sorts by date, so these
@@ -771,6 +777,7 @@ export const seedEvents: CircuitEvent[] = [
     url: "https://www.eventbrite.com/e/padels-pilates-softlife-wellness-morning-tickets-2004094820557",
     urlLabel: "Event listing",
     ticketsUrl: "https://www.eventbrite.com/e/padels-pilates-softlife-wellness-morning-tickets-2004094820557",
+    organizerUrl: "https://www.eventbrite.com/o/detty-experience-120248219331",
     sourceId: "padel-pilates-softlife",
     poster: {
       src: "/events/padel-pilates-softlife-2026.webp",
@@ -792,6 +799,7 @@ export const seedEvents: CircuitEvent[] = [
     urlLabel: "Event listing",
     ticketsUrl: "https://www.eventbrite.co.uk/e/the-countdown-new-years-eve-tickets-2004902387010",
     sourceId: "countdown-nye-lituation",
+    endsAt: "2027-01-01T05:00:00+01:00",
     poster: {
       src: "/events/the-countdown-nye-2026.webp",
       alt: "The Countdown New Year's Eve poster for 31 December 2026 at Casa 45, Victoria Island",
@@ -805,13 +813,15 @@ export const seedEvents: CircuitEvent[] = [
     when: "31 December",
     name: "The Greater Lagos Countdown 2027",
     summary:
-      "The Greater Lagos Countdown 2027. The 10th anniversary countdown concert, theme A Decade of Excellence. Starts at 7pm and runs until 5am WAT. Free tickets; a ticket is mandatory for access. Lineup and more venues to be announced soon.",
+      "The Greater Lagos Countdown 2027. The 10th anniversary countdown concert, theme A Decade of Excellence. The ticket page displays 7pm–5am UTC (8pm–6am WAT), while the event description gives 7pm–5am without a zone; confirm local timing with the organiser. Free tickets; a ticket is mandatory for access. Lineup and more venues to be announced soon.",
     venue: "Tafawa Balewa Square, Lagos",
     organizerNames: ["Lagos State Government", "Lagos State Ministry of Tourism, Arts and Culture"],
     url: "https://tix.africa/discover/lagoscountdown2027",
     urlLabel: "Official page",
     ticketsUrl: "https://tix.africa/discover/lagoscountdown2027",
     sourceId: "greater-lagos-countdown-tix",
+    // Tix displays 05:00 UTC on 1 January; retain the date-only slug and avoid early expiry.
+    endsAt: "2027-01-01T05:00:00Z",
     poster: {
       src: "/events/greater-lagos-countdown-2027.webp",
       alt: "The Greater Lagos Countdown 2027 official poster for 31 December at Tafawa Balewa Square, Lagos",
@@ -831,7 +841,9 @@ export const seedEvents: CircuitEvent[] = [
     url: "https://www.eventbrite.com/e/amapianoland-lagos-lagos-biggest-new-years-celebration-tickets-2006890217665",
     urlLabel: "Event listing",
     ticketsUrl: "https://www.eventbrite.com/e/amapianoland-lagos-lagos-biggest-new-years-celebration-tickets-2006890217665",
+    organizerUrl: "https://www.eventbrite.com/o/121884796738",
     sourceId: "amapiano-land-lagos",
+    endsAt: "2027-01-03T06:00:00+01:00",
     poster: {
       src: "/events/amapiano-land-lagos-2027.webp",
       alt: "Amapiano Land Lagos New Year's Celebration poster for 2 January 2027 at Casa 45, Victoria Island",
@@ -870,7 +882,9 @@ export const seedEvents: CircuitEvent[] = [
     url: "https://www.eventbrite.co.uk/e/the-escape-at-zuma-lagos-tickets-2005473572441",
     urlLabel: "Event listing",
     ticketsUrl: "https://www.eventbrite.co.uk/e/the-escape-at-zuma-lagos-tickets-2005473572441",
+    organizerUrl: "https://www.eventbrite.co.uk/o/lituation-events-ent-109426594531",
     sourceId: "escape-zuma-lituation",
+    endsAt: "2027-01-05T04:00:00+01:00",
     poster: {
       src: "/events/the-escape-zuma-lagos-2027.webp",
       alt: "The Escape at Zuma Lagos poster for 4 January 2027 at Zuma Lagos, Victoria Island",
