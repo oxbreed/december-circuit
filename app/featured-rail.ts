@@ -275,6 +275,21 @@ const addedWithImages: readonly AddedSpec[] = [
     },
   },
   {
+    id: "apala-disco-night-iii",
+    sourceId: "apala-disco-night-iii-2027",
+    when: "3 January 2027",
+    artist: "DJ Tunez & Terry Apala",
+    title: "Apala Disco Night III, La Madison Place",
+    poster: {
+      src: "/events/apala-disco-night-iii-2027.webp",
+      alt: "Apala Disco Night III promotional poster for Sunday 3 January 2027 at La Madison Place, Lagos",
+      name: "Apala Disco Night III",
+      city: "Lagos",
+      credit: "DJ Tunez and Terry Apala, promotional flyer.",
+      creditUrl: "https://www.intunezwetrust.com/shows/",
+    },
+  },
+  {
     id: "escape-zuma",
     sourceId: "escape-zuma-lituation",
     when: "4 January",
