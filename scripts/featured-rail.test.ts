@@ -104,8 +104,8 @@ test("WeLovEya uses the official 2026 image; remains featured on 27 December and
   assert.equal(cards.length, 1);
   assert.equal(cards[0].date, "26-27 December");
   assert.equal(cards[0].region, "Cotonou");
-  assert.equal(cards[0].poster?.src, "/events/weloveya-festival-2026.webp");
-  assert.equal(cards[0].poster?.fit, "contain");
+  assert.equal(cards[0].poster?.src, "/events/weloveya-olamide-2026.webp");
+  assert.equal(cards[0].artist, "Olamide at WeLovEya");
   const event = events.find((row) => row.sourceId === "weloveya-festival-2026")!;
   assert.equal(event.timeZone, "Africa/Porto-Novo");
   assert.ok(event.summary.includes("Olamide"));
