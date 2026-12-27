@@ -112,3 +112,26 @@ test("WeLovEya uses the official 2026 image; remains featured on 27 December and
   assert.equal(event.ticketsUrl, undefined);
   assert.equal(featuredRailFrom(events, new Date("2026-12-27T23:00:00Z")).top.some((card) => card.id === "weloveya-festival"), false);
 });
+
+test("Wizkid at Taste the Culture and Burna Boy at VEIN appear once with dated artwork", () => {
+  const { top } = featuredRailFrom(events, new Date("2026-12-27T12:00:00Z"));
+  for (const [id, artist, date, region, poster, sourceId] of [
+    ["taste-the-culture-wizkid","Wizkid","27 December","Accra","/events/wizkid-taste-the-culture-2026.webp","taste-the-culture-accra-2026"],
+    ["burna-boy-vein-end-of-year","Burna Boy","31 December","Lagos","/events/burna-boy-vein-2026.webp","burna-boy-vein-end-of-year-2026"],
+  ]) {
+    const matches = top.filter((card) => card.id === id);
+    assert.equal(matches.length,1);
+    assert.equal(matches[0].artist,artist);
+    assert.equal(matches[0].date,date);
+    assert.equal(matches[0].region,region);
+    assert.equal(matches[0].poster?.src,poster);
+    const rows = events.filter((row)=>row.sourceId===sourceId);
+    assert.equal(rows.length,1);
+    assert.equal(rows[0].ticketsUrl,undefined);
+  }
+  assert.ok(railIsDateOrdered(top));
+  const afterWiz = featuredRailFrom(events,new Date("2026-12-28T00:00:00Z")).top;
+  assert.equal(afterWiz.some((card)=>card.id==="taste-the-culture-wizkid"),false);
+  assert.equal(afterWiz.some((card)=>card.id==="burna-boy-vein-end-of-year"),true);
+  assert.equal(featuredRailFrom(events,new Date("2026-12-31T23:00:00Z")).top.some((card)=>card.id==="burna-boy-vein-end-of-year"),false);
+});
