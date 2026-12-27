@@ -35,6 +35,36 @@ type AddedSpec = {
  */
 const addedWithImages: readonly AddedSpec[] = [
   {
+    id: "taste-the-culture-wizkid",
+    sourceId: "taste-the-culture-accra-2026",
+    when: "27 December",
+    artist: "Wizkid",
+    title: "Taste the Culture, El-Wak Stadium",
+    poster: {
+      src: "/events/wizkid-taste-the-culture-2026.webp",
+      alt: "Wizkid at Taste the Culture on 27 December 2026, El-Wak Stadium, Accra",
+      name: "Taste the Culture 2026",
+      city: "Accra",
+      credit: "Taste the Culture, official artist announcement via GhanaMotion.",
+      creditUrl: "https://www.ghanamotion.com/wizkid-taste-the-culture-festival-el-wak-stadium-accra/",
+    },
+  },
+  {
+    id: "burna-boy-vein-end-of-year",
+    sourceId: "burna-boy-vein-end-of-year-2026",
+    when: "31 December",
+    artist: "Burna Boy",
+    title: "End of the Year Party, VEIN Lagos",
+    poster: {
+      src: "/events/burna-boy-vein-2026.webp",
+      alt: "End of the Year Party with Burna Boy at VEIN Lagos, 31 December 2026",
+      name: "End of the Year Party with Burna Boy",
+      city: "Lagos",
+      credit: "VEIN Lagos / Sheyman, supplied promotional artwork.",
+      creditUrl: "https://www.instagram.com/sheyman/",
+    },
+  },
+  {
     id: "weloveya-festival",
     sourceId: "weloveya-festival-2026",
     when: "26-27 December",
