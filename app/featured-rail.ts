@@ -35,6 +35,21 @@ type AddedSpec = {
  */
 const addedWithImages: readonly AddedSpec[] = [
   {
+    id: "swaguu-live",
+    sourceId: "swaguu-live-mainland",
+    when: "29 December",
+    artist: "Seyi Vibez",
+    title: "SWAGUU Live in Concert, Tafawa Balewa Square",
+    poster: {
+      src: "/events/seyi-vibez-swaguu-2026.webp",
+      alt: "Updated Seyi Vibez SWAGUU Live flyer, 29 December 2026, Tafawa Balewa Square, 9:30 pm to 4 am",
+      name: "SWAGUU Live in Concert",
+      city: "Lagos",
+      credit: "Mainland Block Party / The Plug, supplied updated promotional artwork.",
+      creditUrl: "https://www.instagram.com/mainlandblockparty/",
+    },
+  },
+  {
     id: "taste-the-culture-wizkid",
     sourceId: "taste-the-culture-accra-2026",
     when: "27 December",

@@ -39,7 +39,7 @@ test("featured cards stay the same set and sort by start date", () => {
   }
   assert.equal(ids.includes("flytime-fest"), false);
   assert.equal(ids.includes("cavy-fest-lagos"), false);
-  assert.equal(ids.includes("swaguu-live"), false);
+  assert.equal(ids.includes("swaguu-live"), true);
   assert.equal(ids.filter((id) => id === "afrofuture-residency").length, 1);
   assert.equal(ids.filter((id) => id === "black-sherif-zaama-disco").length, 1);
   assert.equal(top.filter((card) => card.href.includes("future-fest")).length, 2);
@@ -134,4 +134,20 @@ test("Wizkid at Taste the Culture and Burna Boy at VEIN appear once with dated a
   assert.equal(afterWiz.some((card)=>card.id==="taste-the-culture-wizkid"),false);
   assert.equal(afterWiz.some((card)=>card.id==="burna-boy-vein-end-of-year"),true);
   assert.equal(featuredRailFrom(events,new Date("2026-12-31T23:00:00Z")).top.some((card)=>card.id==="burna-boy-vein-end-of-year"),false);
+});
+
+test("SWAGUU updates the existing event and uses the corrected overnight original flyer", () => {
+  const rows = events.filter((row) => row.sourceId === "swaguu-live-mainland");
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].slug, "lagos-29-december-2026-seyi-vibez-swaguu-live-concert");
+  assert.equal(rows[0].poster?.src, "/events/seyi-vibez-swaguu-2026.webp");
+  assert.ok(rows[0].summary.includes("9:30 pm WAT"));
+  assert.ok(!rows[0].summary.includes("₦15,000"));
+  const top = featuredRailFrom(events, new Date("2026-12-30T02:59:59Z")).top;
+  const matches = top.filter((card) => card.id === "swaguu-live");
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].date, "29 December");
+  assert.equal(matches[0].poster?.src, "/events/seyi-vibez-swaguu-2026.webp");
+  assert.equal(matches[0].href, "/events/lagos-29-december-2026-seyi-vibez-swaguu-live-concert");
+  assert.equal(featuredRailFrom(events, new Date("2026-12-30T03:00:00Z")).top.some((card) => card.id === "swaguu-live"), false);
 });
