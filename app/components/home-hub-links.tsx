@@ -35,6 +35,12 @@ const cityHubs = [
     title: "Abuja",
     blurb: "Stays, dining and nightlife around Nigeria’s capital.",
   },
+  {
+    href: "/cities/abidjan",
+    kicker: "Abidjan · Côte d’Ivoire",
+    title: "Abidjan",
+    blurb: "December concerts, listed hotels and French city guides.",
+  },
 ] as const;
 
 export function HomeHubLinks() {
@@ -45,7 +51,7 @@ export function HomeHubLinks() {
       kicker="City hubs"
       title="Open a neighbourhood or city"
       titleId="city-hubs-heading"
-      lede="Direct guides for Lagos, Victoria Island, Ikoyi, Lekki, the Mainland, Accra and Abuja."
+      lede="Direct guides for Lagos, Victoria Island, Ikoyi, Lekki, the Mainland, Accra, Abuja and Abidjan."
     >
       <nav aria-label="City and neighbourhood hubs">
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

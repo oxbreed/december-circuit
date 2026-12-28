@@ -32,6 +32,8 @@ export function pageMetadata({
   type = "website",
   image,
   robots,
+  locale = "en_GB",
+  languages,
 }: {
   title: string;
   description: string;
@@ -45,6 +47,8 @@ export function pageMetadata({
   };
   /** When set (e.g. thin city pages), controls indexing without removing the page. */
   robots?: Metadata["robots"];
+  locale?: string;
+  languages?: Record<string, string>;
 }): Metadata {
   const override = staticSeo[path];
   const fullTitle = override ? override.title : fitTitle(title);
@@ -67,7 +71,10 @@ export function pageMetadata({
   return {
     title: { absolute: fullTitle },
     description: fullDescription,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      ...(languages ? { languages } : {}),
+    },
     ...(robots ? { robots } : {}),
     openGraph: {
       title: fullTitle,
@@ -75,7 +82,7 @@ export function pageMetadata({
       url: path,
       siteName,
       type,
-      locale: "en_GB",
+      locale,
       images: [share],
     },
     twitter: {

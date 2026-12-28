@@ -58,6 +58,11 @@ export async function generateMetadata({
               "Accra 2026 | Detty December Events, Food and Stays",
               "Accra Travel Guide: Events, Food & Places to Stay",
             ]
+          : city.city === "Abidjan"
+            ? [
+                "Abidjan 2026: Concerts, Dirty December & City Guide",
+                "Abidjan Travel Guide: Events, Food & Places to Stay",
+              ]
           : [
               `${city.city} Travel Guide: Events, Food & Places to Stay`,
               `${city.city}, ${city.country}: Things to Do & Where to Stay`,
@@ -202,6 +207,18 @@ export default async function CityPage({
             {" · "}
             <Link href="/guides/accra-ghana-2026" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
               Accra December guide
+            </Link>
+          </>
+        ) : null}
+        {city.slug === "abidjan" ? (
+          <>
+            {" · "}
+            <Link href="/guides/abidjan-december-2026" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+              Abidjan December guide
+            </Link>
+            {" · "}
+            <Link href="/guides/abidjan-decembre-2026" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+              Guide Abidjan décembre
             </Link>
           </>
         ) : null}

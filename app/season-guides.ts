@@ -187,6 +187,38 @@ export const seasonGuideIndex: SeasonGuideMeta[] = [
     description:
       "A first-timer's Detty December 2026 guide for Lagos: transport, budgeting, what to wear, tickets and safety, with links to official pages and listings on file.",
   },
+  {
+    year: SEASON_YEAR,
+    slug: "abidjan-december-2026",
+    path: "/guides/abidjan-december-2026",
+    title: "Abidjan December 2026",
+    description:
+      "Abidjan December 2026–27 guide: confirmed concerts on file, listed hotels and places, airport notes, plus eSIM and travel-money links for visitors.",
+  },
+  {
+    year: SEASON_YEAR,
+    slug: "africa-december-travel-2026",
+    path: "/guides/africa-december-travel-2026",
+    title: "Africa December travel 2026",
+    description:
+      "Pan-African December travel for 2026–27: Lagos, Accra and Abidjan listings on file, plus planning notes for Nairobi, Cape Town and Kigali trips.",
+  },
+  {
+    year: SEASON_YEAR,
+    slug: "best-esim-nigeria-ghana-africa-december",
+    path: "/guides/best-esim-nigeria-ghana-africa-december",
+    title: "Best eSIM for Nigeria, Ghana and Africa December travel",
+    description:
+      "Best eSIM for Nigeria, Ghana and Africa December travel: set up data before you land in Lagos, Accra or Abidjan, then open the labelled Saily link.",
+  },
+  {
+    year: SEASON_YEAR,
+    slug: "spend-gbp-usd-eur-lagos-accra",
+    path: "/guides/spend-gbp-usd-eur-lagos-accra",
+    title: "Spend GBP, USD or EUR in Lagos and Accra",
+    description:
+      "How to spend GBP, USD and EUR in Lagos and Accra: hold USD, GBP and EUR, send money to NGN, and spend abroad where Wise cards are available.",
+  },
 ];
 
 export function flytimeTracker(): FlytimeTracker {

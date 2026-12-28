@@ -221,10 +221,24 @@ export function offersFor(event: CircuitEvent) {
   return offer;
 }
 
+function francophoneRegion(region: string) {
+  return /abidjan|côte d’ivoire|cote d'ivoire|cotonou|conakry|dakar|lomé|lome|douala/i.test(
+    region,
+  );
+}
+
 export function eventSeoTitle(event: CircuitEvent) {
   const view = presentEvent(event);
   const date = eventDateShort(event.when);
   const name = view.name;
+  if (francophoneRegion(view.region) || francophoneRegion(event.region)) {
+    return fitTitleFrom([
+      `${name} à ${view.region}, ${date} : billets`,
+      `Concert ${name} ${view.region} ${date} : billets`,
+      `${name}, ${view.region} ${date} | Tickets`,
+      `${name} ${view.region} ${date.slice(-4)}: Date & Tickets`,
+    ]);
+  }
   return fitTitleFrom([
     `${name}, ${view.region} ${date}: Tickets & Details`,
     `${name}, ${view.region} ${date} | Tickets`,
@@ -236,12 +250,21 @@ export function eventSeoTitle(event: CircuitEvent) {
 export function eventSeoDescription(event: CircuitEvent) {
   const view = presentEvent(event);
   const date = eventDateShort(event.when);
+  if (francophoneRegion(view.region) || francophoneRegion(event.region)) {
+    const venue = view.venue ? ` à ${view.venue}` : "";
+    const lead = `${view.name} : ${date} à ${view.region}${venue}. Concert et Dirty December / Detty December 2026.`;
+    return fitDescription(lead, [
+      "Vérifiez la date, le lieu et le lien billetterie officiel avant de partir.",
+      "Guide Dirty December pour Abidjan et l’Afrique de l’Ouest.",
+      "Dates, lieux et liens officiels sur Dirty December.",
+    ]);
+  }
   const venue = view.venue ? ` at ${view.venue}` : "";
   const note = view.note ? ` ${view.note}` : "";
   const lead = `${view.name}: ${date} in ${view.region}${venue}.${note}`;
   return fitDescription(lead, [
     "Check the date, venue and official ticket link before you go.",
-    "Part of the Detty December 2026 calendar for Lagos and Accra.",
+    "Part of the Detty December 2026 calendar for Lagos, Accra and Abidjan.",
     "Dates, venues and official links on Dirty December.",
   ]);
 }

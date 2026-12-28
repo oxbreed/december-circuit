@@ -38,11 +38,18 @@ export async function generateMetadata({
   const country = countryBySlug(slug, await liveEvents());
   if (!country) return { title: "Country" };
   return pageMetadata({
-    title: fitTitleFrom([
-      `${country.country} Travel Guide: Cities & December 2026 Events`,
-      `${country.country} Detty December 2026: Cities & Events`,
-      `${country.country} Travel Guide: Cities, Places & Events`,
-    ]),
+    title: fitTitleFrom(
+      country.slug === "cote-d-ivoire"
+        ? [
+            "Côte d’Ivoire 2026: Abidjan Concerts & December Guide",
+            "Côte d’Ivoire Travel Guide: Abidjan Cities & Events",
+          ]
+        : [
+            `${country.country} Travel Guide: Cities & December 2026 Events`,
+            `${country.country} Detty December 2026: Cities & Events`,
+            `${country.country} Travel Guide: Cities, Places & Events`,
+          ],
+    ),
     description: countryDescription(country),
     path: `/countries/${country.slug}`,
   });
@@ -96,6 +103,18 @@ export default async function CountryPage({
         <Link href="/west-africa" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
           West Africa hub
         </Link>
+        {country.slug === "cote-d-ivoire" ? (
+          <>
+            {" · "}
+            <Link href="/guides/abidjan-december-2026" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+              Abidjan December guide
+            </Link>
+            {" · "}
+            <Link href="/guides/abidjan-decembre-2026" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide" hrefLang="fr">
+              Guide Abidjan décembre
+            </Link>
+          </>
+        ) : null}
       </p>
 
       <DestinationDirectoryLinks places={country.cities.flatMap((city) => city.places)} country={country.country} />

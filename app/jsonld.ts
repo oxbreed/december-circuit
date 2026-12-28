@@ -32,6 +32,12 @@ import {
 
 export { datesOnFile };
 
+function francophoneRegion(region: string) {
+  return /abidjan|côte d’ivoire|cote d'ivoire|cotonou|conakry|dakar|lomé|lome|douala/i.test(
+    region,
+  );
+}
+
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -56,6 +62,11 @@ export function organizationJsonLd() {
       url: publisherUrl,
     },
     sameAs: [publisherUrl],
+    areaServed: {
+      "@type": "Continent",
+      name: "Africa",
+    },
+    knowsLanguage: ["en", "fr"],
   };
 }
 
@@ -65,10 +76,10 @@ export function siteJsonLd() {
     "@type": "WebSite",
     "@id": `${siteUrl}/#website`,
     name: siteName,
-    alternateName: "Dirty December",
+    alternateName: ["Dirty December", "Detty December"],
     url: siteUrl,
     description: defaultDescription,
-    inLanguage: "en",
+    inLanguage: ["en", "fr"],
     publisher: { "@id": `${siteUrl}/#organization` },
     potentialAction: {
       "@type": "SearchAction",
@@ -458,7 +469,7 @@ export function eventJsonLd(event: CircuitEvent) {
     location,
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
-    inLanguage: "en",
+    inLanguage: francophoneRegion(event.region) ? "fr" : "en",
   };
   if (timed.endDate) data.endDate = timed.endDate;
   if (event.organizerNames?.length) {
@@ -500,6 +511,7 @@ export function articleJsonLd({
   image,
   datePublished,
   dateModified,
+  inLanguage = "en",
 }: {
   path: string;
   headline: string;
@@ -507,6 +519,7 @@ export function articleJsonLd({
   image: string;
   datePublished: string;
   dateModified?: string;
+  inLanguage?: string;
 }) {
   const url = absoluteUrl(path);
   return {
@@ -519,7 +532,7 @@ export function articleJsonLd({
     dateModified: dateModified ?? datePublished,
     url,
     mainEntityOfPage: url,
-    inLanguage: "en",
+    inLanguage,
     image: [absoluteUrl(image)],
     author: {
       "@type": "Organization",

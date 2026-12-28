@@ -23,11 +23,11 @@ test("home and season snippets serve distinct evergreen and December intents", (
   const home = staticSeo["/"];
   const season = staticSeo["/detty-december"];
   assert.match(home.title, /^Dirty December 2026/);
-  assert.match(home.title, /Detty December Lagos & Accra/);
-  assert.match(home.description, /Lagos, Accra and Ghana/);
-  assert.match(home.description, /budget calculator/);
-  assert.match(season.title, /^Detty December 2026:/);
-  assert.match(season.description, /Nigeria and Ghana/);
+  assert.match(home.title, /Detty December Lagos, Accra, Abidjan/);
+  assert.match(home.description, /Lagos, Accra, Abidjan and Ghana/);
+  assert.match(home.description, /eSIM and travel-money/);
+  assert.match(season.title, /^Detty December 2026/);
+  assert.match(season.description, /Nigeria, Ghana and Côte d’Ivoire/);
   assert.notEqual(home.title, season.title);
   for (const snippet of [home, season]) {
     assert.ok(snippet.title.length >= TITLE_MIN && snippet.title.length <= TITLE_MAX);

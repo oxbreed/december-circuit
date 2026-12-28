@@ -53,6 +53,21 @@ export const faqItems: FaqItem[] = [
       "Open [[/visa|Visa and entry]] (also in the [[/guide#entry|tourist guide]]). Lagos and Calabar are in Nigeria. Accra is in Ghana. Those pages repeat the linked Nigeria Immigration Service and Ghana Immigration Service pages, show a check date, and do not take a visa application or a payment. US, UK, and Canada travellers can open [[/visa/us|US]], [[/visa/uk|UK]], or [[/visa/canada|Canada]]. Read those official links for the current rules.",
   },
   {
+    question: "What is the best eSIM for Nigeria, Ghana and Africa December travel?",
+    answer:
+      "Set up a travel eSIM before you fly so you land in Lagos, Accra or Abidjan with data. This site labels [[/go/saily|Saily]] as the eSIM partner; plans and coverage stay on Saily. Read the [[/guides/best-esim-nigeria-ghana-africa-december|eSIM guide]] and the [[/guides/meilleure-esim-nigeria-ghana-afrique|French eSIM guide]]. We may earn a commission — see [[/disclosure|Disclosure]].",
+  },
+  {
+    question: "How do I spend GBP, USD or EUR in Lagos and Accra?",
+    answer:
+      "Hold USD, GBP and EUR, send money to NGN, and spend abroad where Wise cards are available. This site labels [[/go/wise|Wise]] as the travel-money partner; rates stay on Wise. Read [[/guides/spend-gbp-usd-eur-lagos-accra|the travel-money guide]] and the [[/guides/depenser-gbp-usd-eur-lagos-accra|French guide]]. We may earn a commission — see [[/disclosure|Disclosure]].",
+  },
+  {
+    question: "Where is the Abidjan December guide in French?",
+    answer:
+      "Open [[/guides/abidjan-decembre-2026|Abidjan décembre 2026]] for the French guide, or [[/guides/abidjan-december-2026|Abidjan December 2026]] in English. Both use concerts and places already on file.",
+  },
+  {
     question: "Where are the 2026 season guides?",
     answer:
       "Open [[/guides|Season guides 2026]] for the permanent year URLs: [[/events/flytime-fest-2026|Flytime Fest lineup tracker]], [[/guides/carnival-calabar-2026|Carnival Calabar programme]], [[/guides/lagos-december-2026|Lagos December]], and [[/guides/accra-ghana-2026|Accra and Ghana]]. They use only records and official pages already on file.",

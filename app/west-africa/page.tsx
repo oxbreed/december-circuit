@@ -92,6 +92,12 @@ export default async function WestAfricaPage() {
         <Link href="/flights" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
           Flights
         </Link>
+        <Link href="/guides/africa-december-travel-2026" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+          Africa December travel
+        </Link>
+        <Link href="/guides/abidjan-decembre-2026" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide" hrefLang="fr">
+          Abidjan décembre 2026
+        </Link>
         <Link href="/cities" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
           All cities
         </Link>

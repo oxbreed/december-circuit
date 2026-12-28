@@ -1,3 +1,4 @@
+import { africaSeoGuidePaths } from "./africa-seo-guides";
 import { bilingualGuidePaths } from "./bilingual-travel-guides";
 import type { MetadataRoute } from "next";
 import { citiesOnFile, cityIsThin } from "./cities";
@@ -76,6 +77,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/accra", changeFrequency: "weekly", priority: 0.9 },
     { path: "/abuja", changeFrequency: "weekly", priority: 0.88 },
     ...bilingualGuidePaths.map((path) => ({ path })),
+    ...africaSeoGuidePaths
+      .filter((path) => !seasonGuideIndex.some((guide) => guide.path === path))
+      .map((path) => ({
+        path,
+        changeFrequency: "weekly" as const,
+        priority: 0.9,
+      })),
     { path: "/visa", changeFrequency: "monthly", priority: 0.88 },
     ...visaCheck().nationalityPages.map((page) => ({
       path: page.path,

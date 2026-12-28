@@ -46,11 +46,13 @@ export async function generateMetadata({
   if (!resolved) return { title: "Event" };
   const { event } = resolved;
   const view = presentEvent(event);
+  const francophone = /abidjan|cotonou|conakry|dakar|lome|lomé|douala/i.test(event.region);
   return pageMetadata({
     title: eventSeoTitle(event),
     description: eventSeoDescription(event),
     path: view.href,
     image: shareImageForEvent(event),
+    locale: francophone ? "fr_CI" : "en_GB",
     ...(isEventExpired(event) ? { robots: { index: false, follow: true } } : {}),
   });
 }

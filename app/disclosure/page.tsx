@@ -87,6 +87,18 @@ export default function DisclosurePage() {
           .
         </p>
 
+        <h2 className="pt-8 font-display text-3xl leading-none tracking-tight">
+          Version française
+        </h2>
+        <p lang="fr">
+          Certains liens sortants, dont Saily eSIM et Wise, sont des liens affiliés. Si vous
+          vous inscrivez via l’un d’eux, nous pouvons percevoir une commission. Les liens
+          partenaires passent par une adresse de ce site qui commence par <code>/go/</code>,
+          puis ouvrent le site du partenaire. Wise : détenez USD, GBP et EUR, envoyez de
+          l’argent vers le NGN, et dépensez à l’étranger là où les cartes Wise sont
+          disponibles. Les forfaits, taux et inscriptions restent chez le partenaire.
+        </p>
+
         <h2 className="pt-8 font-display text-3xl leading-none tracking-tight">Questions</h2>
         <p>
           Email{" "}

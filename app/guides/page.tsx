@@ -65,6 +65,37 @@ export default function GuidesHubPage() {
         </Link>
       </section>
 
+      <section aria-labelledby="africa-december-fr" className="mt-12 border-y border-ink/15 py-6">
+        <h2 id="africa-december-fr" className="font-display text-3xl tracking-tight">
+          Africa December, eSIM and travel money
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
+          Abidjan December guides in English and French, pan-African December planning, and labelled
+          Saily eSIM and Wise travel-money notes. Wise: hold USD, GBP and EUR, send money to NGN,
+          and spend abroad where Wise cards are available.
+        </p>
+        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          <Link href="/guides/abidjan-december-2026" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+            Abidjan December 2026
+          </Link>
+          <Link href="/guides/abidjan-decembre-2026" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide" hrefLang="fr">
+            Abidjan décembre 2026
+          </Link>
+          <Link href="/guides/africa-december-travel-2026" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+            Africa December travel
+          </Link>
+          <Link href="/guides/voyage-afrique-decembre-2026" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide" hrefLang="fr">
+            Voyage Afrique décembre
+          </Link>
+          <Link href="/guides/best-esim-nigeria-ghana-africa-december" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+            Best eSIM for Africa December
+          </Link>
+          <Link href="/guides/spend-gbp-usd-eur-lagos-accra" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+            Spend GBP, USD or EUR
+          </Link>
+        </p>
+      </section>
+
       <section aria-labelledby="west-africa-year-round" className="mt-12 border-y border-ink/15 py-6">
         <h2 id="west-africa-year-round" className="font-display text-3xl tracking-tight">West Africa Year-Round</h2>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">

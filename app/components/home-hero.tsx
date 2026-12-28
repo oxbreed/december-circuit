@@ -86,6 +86,9 @@ export function HomeHero() {
           <Link href="/abuja" className="inline-flex min-h-10 items-center underline decoration-ink/30 underline-offset-4 hover:text-oxide">
             Abuja
           </Link>
+          <Link href="/cities/abidjan" className="inline-flex min-h-10 items-center underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+            Abidjan
+          </Link>
         </nav>
       </div>
     </section>
