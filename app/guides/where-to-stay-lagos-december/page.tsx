@@ -18,7 +18,7 @@ const linkClass = "underline decoration-ink/30 underline-offset-4 hover:text-oxi
 export const metadata = pageMetadata({
   title: "Where to stay in Lagos in December",
   description:
-    "Where to stay in Lagos for Detty December 2026: hotels and short-stays already listed on dirtydecember.info, labelled hotel searches on Trip.com, Agoda and Booking.com, and Airbnb’s Lagos search. No invented prices or availability.",
+    "Where to stay in Lagos for Detty December 2026: hotels and short-stays already listed on dirtydecember.info, labelled hotel searches on Trip.com, Agoda, Booking.com and Expedia, and Airbnb’s Lagos search. No invented prices or availability.",
   path,
   type: "article",
 });

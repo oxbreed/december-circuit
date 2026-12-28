@@ -109,7 +109,7 @@ export default function CookiesPage() {
         <h2 className="pt-8 font-display text-3xl leading-none tracking-tight">Partner sites</h2>
         <p>
           A partner link (it starts with <code>/go/</code>) opens a hotel, flight, or tour site
-          such as Trip.com, Agoda, Booking.com, or Viator. Once you are on that site, it may set
+          such as Trip.com, Agoda, Booking.com, Expedia, or Viator. Once you are on that site, it may set
           its own cookies, including a cookie that tells it this site referred you. Those cookies
           are covered by that site’s own cookie and privacy notices, not this one. See the{" "}
           <Link href="/disclosure" className={link}>

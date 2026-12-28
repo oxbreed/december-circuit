@@ -49,12 +49,14 @@ export default async function LagosNeighbourhoodPage({
   if (!hood) notFound();
 
   const places = placesInLagosNeighbourhood(await livePlacesOnFile(), hood.id);
-  const bookingHref = goHref("booking", {
+  const stayQuery = {
     city: "Lagos",
     country: "Nigeria",
     area: hood.bookingArea === "Lagos" ? undefined : hood.bookingArea,
     placement: `lagos-${hood.id}`,
-  });
+  };
+  const bookingHref = goHref("booking", stayQuery);
+  const expediaHref = goHref("expedia", stayQuery);
 
   return (
     <>
@@ -99,7 +101,7 @@ export default async function LagosNeighbourhoodPage({
           <figcaption className="mt-2 text-xs leading-5 text-muted">{hood.image.caption}</figcaption>
         </figure>
 
-        <p className="mt-8">
+        <p className="mt-8 flex flex-wrap gap-3">
           <PartnerLink
             href={bookingHref}
             partner="booking"
@@ -109,6 +111,16 @@ export default async function LagosNeighbourhoodPage({
             className="inline-flex bg-ink px-5 py-3 text-[11px] uppercase tracking-[0.16em] text-chart"
           >
             Search stays in {hood.name}
+          </PartnerLink>
+          <PartnerLink
+            href={expediaHref}
+            partner="expedia"
+            placement={`lagos-${hood.id}`}
+            event="stay_click"
+            earning={partnerEarning("expedia")}
+            className="inline-flex border border-ink/25 px-5 py-3 text-[11px] uppercase tracking-[0.16em] text-ink hover:border-oxide hover:text-oxide"
+          >
+            Expedia stays in {hood.name}
           </PartnerLink>
         </p>
 

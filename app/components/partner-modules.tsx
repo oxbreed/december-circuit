@@ -3,6 +3,7 @@ import { partnerEarning } from "../affiliate-config";
 import {
   clickEventFor,
   commissionLabel,
+  expediaStayAvailable,
   goHref,
   partners,
   optionalStayPartnerSlugs,
@@ -35,10 +36,14 @@ function anyEarning(slugs: readonly PartnerSlug[]) {
   return slugs.some((slug) => partnerEarning(slug));
 }
 
-function liveStayPartnerSlugs() {
+function liveStayPartnerSlugs(city?: string) {
   return [
     ...stayPartnerSlugs,
-    ...optionalStayPartnerSlugs.filter((slug) => partnerEarning(slug)),
+    ...optionalStayPartnerSlugs.filter((slug) => {
+      if (!partnerEarning(slug)) return false;
+      if (slug === "expedia") return expediaStayAvailable(city);
+      return true;
+    }),
   ];
 }
 
@@ -95,7 +100,7 @@ function PartnerRow({
   );
 }
 
-/** Hotel search on Trip.com, Agoda, and Booking.com for one or more cities. */
+/** Hotel search on Trip.com, Agoda, Booking.com, and Expedia for one or more cities. */
 export function StayPartners({
   cities = seasonCities,
   placement,
@@ -107,15 +112,15 @@ export function StayPartners({
   heading?: string;
   className?: string;
 }) {
-  const slugs = liveStayPartnerSlugs();
-  const earning = anyEarning(slugs);
+  const earning = cities.some((item) => anyEarning(liveStayPartnerSlugs(item.city)));
   return (
     <aside aria-label="Hotel search on partner sites" className={`${className} border border-ink/15 bg-chart px-5 py-6 md:px-6`}>
       <p className="text-[11px] uppercase tracking-[0.22em] text-lagoon">{earning ? "Partner links" : "Outbound search"}</p>
       <h3 className="mt-2 font-display text-2xl leading-none tracking-tight md:text-3xl">{heading}</h3>
       <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
         Compare live partner searches for the city. Prices, availability, and booking are on
-        their site, not here. Extra partners appear only when a verified campaign id is set.
+        their site, not here. Expedia uses a verified city or neighbourhood hotel link where
+        one is on file.
       </p>
       <div className="mt-2 grid gap-5">
         {cities.map((item) => (
@@ -123,7 +128,12 @@ export function StayPartners({
             <p className="mt-3 font-display text-xl leading-none tracking-tight">
               {item.city}, {item.country}
             </p>
-            <PartnerRow slugs={slugs} city={item.city} country={item.country} placement={placement} />
+            <PartnerRow
+              slugs={liveStayPartnerSlugs(item.city)}
+              city={item.city}
+              country={item.country}
+              placement={placement}
+            />
           </div>
         ))}
       </div>
@@ -148,16 +158,16 @@ export function ListedStayPartners({
   category?: string;
   placement: string;
 }) {
-  const slugs = liveStayPartnerSlugs();
+  const slugs = liveStayPartnerSlugs(city);
   const earning = anyEarning(slugs);
   return (
     <section aria-label="Compare this stay on partner sites" className="mt-10 border border-ink/15 bg-chart px-5 py-6">
       <p className="text-[11px] uppercase tracking-[0.22em] text-lagoon">Booking comparison</p>
       <h2 className="mt-2 font-display text-2xl tracking-tight">Compare dates on partner sites</h2>
       <p className="mt-2 text-sm leading-7 text-muted">
-        Searches for “{name}” in {city}. Booking.com uses the verified MEA deep link. Other
-        partners appear only when their campaign is live. The stay may or may not be listed
-        there; prices and availability are on their site, not here.
+        Searches for “{name}” in {city}. Booking.com uses the verified MEA deep link. Expedia
+        uses the verified city or neighbourhood hotel link when one is on file. The stay may
+        or may not be listed there; prices and availability are on their site, not here.
       </p>
       <PartnerRow
         slugs={slugs}
@@ -173,18 +183,23 @@ export function ListedStayPartners({
   );
 }
 
-/** Trip.com flight search beside the Google Flights board. */
-export function FlightPartners({ placement, className = "mt-8" }: { placement: string; className?: string }) {
-  const slugs: PartnerSlug[] = ["tripcom-flights"];
+/** Trip.com and Expedia flight search beside the Google Flights board. */
+export function FlightPartners({
+  placement,
+  className = "mt-8",
+  lede = "These links open Trip.com’s flight search and Expedia’s verified flights-to-Lagos search. Fares and seats are on their site, not here.",
+}: {
+  placement: string;
+  className?: string;
+  lede?: string;
+}) {
+  const slugs: PartnerSlug[] = ["tripcom-flights", "expedia-flights"];
   const earning = anyEarning(slugs);
   return (
     <aside aria-label="Flight search on partner sites" className={`${className} border border-ink/15 bg-chart px-5 py-6 md:px-6`}>
       <p className="text-[11px] uppercase tracking-[0.22em] text-lagoon">{earning ? "Partner link" : "Outbound search"}</p>
       <h3 className="mt-2 font-display text-2xl leading-none tracking-tight md:text-3xl">Book on a travel site</h3>
-      <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-        The board above compares routes on Google Flights. To book, this link opens Trip.com’s
-        flight search — fares and seats are on their site, not here.
-      </p>
+      <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">{lede}</p>
       <PartnerRow slugs={slugs} placement={placement} />
       <PartnerDisclosure earning={earning} />
     </aside>

@@ -20,7 +20,11 @@ export default function FlightsPage() {
       <h1 className="sr-only">Flights to Lagos, Accra and Abuja for Detty December 2026</h1>
       <FlightsSection records={flightSearches} />
       <section id="book" aria-label="Book flights and stays" className="mx-auto w-full min-w-0 max-w-6xl px-5 pb-12 md:px-8">
-        <FlightPartners placement="flights-board" className="mt-2" />
+        <FlightPartners
+          placement="flights-board"
+          className="mt-2"
+          lede="The board above compares routes on Google Flights. To book, these links open Trip.com’s flight search and Expedia’s verified flights-to-Lagos search — fares and seats are on their site, not here."
+        />
         <StayPartners placement="flights-stays" heading="Where to stay when you land" />
       </section>
       <GetAroundRidesSection />

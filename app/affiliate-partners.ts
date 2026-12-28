@@ -15,6 +15,7 @@ export type PartnerSlug =
   | "booking"
   | "expedia"
   | "tripcom-flights"
+  | "expedia-flights"
   | "viator"
   | "getyourguide";
 
@@ -37,6 +38,12 @@ export const partners: Record<PartnerSlug, PartnerMeta> = {
     kind: "flights",
     label: "Flights on Trip.com",
   },
+  "expedia-flights": {
+    slug: "expedia-flights",
+    name: "Expedia",
+    kind: "flights",
+    label: "Flights to Lagos on Expedia",
+  },
   viator: { slug: "viator", name: "Viator", kind: "experiences", label: "Tours on Viator" },
   getyourguide: {
     slug: "getyourguide",
@@ -48,6 +55,12 @@ export const partners: Record<PartnerSlug, PartnerMeta> = {
 
 export const stayPartnerSlugs: readonly PartnerSlug[] = ["tripcom-hotels", "agoda", "booking"];
 export const optionalStayPartnerSlugs: readonly PartnerSlug[] = ["expedia"];
+
+/** Cities with a verified Expedia Group hotel deep link. */
+export function expediaStayAvailable(city?: string | null) {
+  const value = (city ?? "").trim().toLowerCase();
+  return value === "lagos" || value === "accra" || value === "abuja";
+}
 
 export function isPartnerSlug(value: string): value is PartnerSlug {
   return Object.prototype.hasOwnProperty.call(partners, value);
