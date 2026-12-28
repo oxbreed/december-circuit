@@ -76,7 +76,7 @@ export function PartnerLink({
     <a
       href={href}
       target="_blank"
-      rel={earning ? "sponsored nofollow noopener" : "nofollow noopener"}
+      rel={earning ? "sponsored noopener noreferrer" : "nofollow noopener noreferrer"}
       className={className}
       onClick={() => trackClick(event, { partner, placement, earning })}
     >

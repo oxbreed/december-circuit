@@ -3,6 +3,7 @@ import { disclaimer } from "../brand";
 import { Breadcrumbs } from "../components/breadcrumbs";
 import { JsonLd } from "../components/json-ld";
 import { VisaNationalityLoadMore } from "../components/guides-hub-load-more";
+import { TravelEssentials } from "../components/partner-modules";
 import { VisaSections } from "../components/visa-sections";
 import { breadcrumbJsonLd } from "../jsonld";
 import { visaCheck } from "../season-guides";
@@ -41,6 +42,7 @@ export default function VisaPage() {
         For diaspora visitors planning Detty December or a West Africa trip. {disclaimer}
       </p>
       <VisaSections headingLevel="h1" />
+      <TravelEssentials placement="visa-essentials" heading="Data and money after entry" className="mt-12" />
       <section className="mt-12 border-t border-ink/10 pt-8">
         <h2 className="font-display text-3xl leading-tight tracking-tight">
           By passport

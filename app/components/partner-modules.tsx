@@ -10,6 +10,7 @@ import {
   stayPartnerSlugs,
   type PartnerSlug,
 } from "../affiliate-partners";
+import { SailyWiseShowcase } from "./saily-wise-showcase";
 import { PartnerLink } from "./tracked-link";
 
 /**
@@ -47,10 +48,18 @@ function liveStayPartnerSlugs(city?: string) {
   ];
 }
 
-export function PartnerDisclosure({ earning, className = "mt-4" }: { earning: boolean; className?: string }) {
+export function PartnerDisclosure({
+  earning,
+  className = "mt-4",
+  earningHint = "if you book through these links",
+}: {
+  earning: boolean;
+  className?: string;
+  earningHint?: string;
+}) {
   return (
     <p className={`${className} text-[11px] leading-5 uppercase tracking-[0.12em] text-muted`}>
-      {earning ? `${commissionLabel} if you book through these links · ` : "Partner search links · leaves this site · "}
+      {earning ? `${commissionLabel} ${earningHint} · ` : "Partner search links · leaves this site · "}
       <Link href="/disclosure" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
         How links are labelled
       </Link>
@@ -245,6 +254,34 @@ export function ExperiencePartners({
         ))}
       </ul>
       <PartnerDisclosure earning={earning} />
+    </aside>
+  );
+}
+
+/** Saily eSIM and Wise travel-money links for trip planning. */
+export function TravelEssentials({
+  placement,
+  heading = "Data and money before you land",
+  className = "mt-8",
+}: {
+  placement: string;
+  heading?: string;
+  className?: string;
+}) {
+  const slugs: PartnerSlug[] = ["saily", "wise"];
+  const earning = anyEarning(slugs);
+  return (
+    <aside
+      aria-label="Travel eSIM and money on partner sites"
+      className={`${className} border border-ink/15 bg-chart px-5 py-6 md:px-6`}
+    >
+      <SailyWiseShowcase
+        placement={placement}
+        heading={heading}
+        sailyEarning={partnerEarning("saily")}
+        wiseEarning={partnerEarning("wise")}
+        earning={earning}
+      />
     </aside>
   );
 }

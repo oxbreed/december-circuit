@@ -65,6 +65,26 @@ export function QuickHubs() {
         >
           Flights to Lagos on Expedia
         </PartnerLink>
+        <PartnerLink
+          href={goHref("saily", { placement: "plan-your-trip" })}
+          partner="saily"
+          placement="plan-your-trip"
+          event="outbound_go"
+          earning={partnerEarning("saily")}
+          className="inline-flex min-h-11 items-center border border-ink/15 bg-chart px-4 text-sm font-medium hover:text-oxide"
+        >
+          Saily eSIM
+        </PartnerLink>
+        <PartnerLink
+          href={goHref("wise", { placement: "plan-your-trip" })}
+          partner="wise"
+          placement="plan-your-trip"
+          event="outbound_go"
+          earning={partnerEarning("wise")}
+          className="inline-flex min-h-11 items-center border border-ink/15 bg-chart px-4 text-sm font-medium hover:text-oxide"
+        >
+          Wise travel card
+        </PartnerLink>
       </nav>
     </div>
   );

@@ -5,6 +5,7 @@ import { HomeHero } from "./components/home-hero";
 import { HomeHubLinks } from "./components/home-hub-links";
 import { HomeLagosYearRound } from "./components/home-lagos-year-round";
 import { HomeStartNav } from "./components/home-start-nav";
+import { HomeTravelPartners } from "./components/home-travel-partners";
 import { HomeWhereToStay } from "./components/home-where-to-stay";
 import { PlanYourTrip } from "./components/plan-your-trip";
 import { UpcomingHome } from "./components/upcoming-home";
@@ -31,6 +32,7 @@ export default function Home() {
       <HomeStartNav />
       <UpcomingHome />
       <PlanYourTrip />
+      <HomeTravelPartners />
     </main>
   );
 }

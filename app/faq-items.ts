@@ -60,7 +60,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "How do hotels and short stays work here?",
     answer:
-      "Hotels and short-stay names on the home page and in the guide open that place’s own organiser page. Museums, ports, and other places stay on the places list the same way. Labelled partner searches on Trip.com, Agoda, Booking.com, and Expedia sit beside them; booking happens on those sites, not here.",
+      "Hotels and short-stay names on the home page and in the guide open that place’s own organiser page. Museums, ports, and other places stay on the places list the same way. Labelled partner searches on Trip.com, Agoda, Booking.com, and Expedia sit beside them; booking happens on those sites, not here. Plan your trip also lists labelled Saily eSIM and Wise links for data and travel money.",
   },
   {
     question: "How does the map work?",

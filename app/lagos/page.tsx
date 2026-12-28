@@ -8,7 +8,7 @@ import {
   lagosLink,
 } from "../components/lagos-guide-chrome";
 import { ConciergeCta, FeatureVenueCta } from "../components/lagos-monetization";
-import { FlightPartners, StayPartners } from "../components/partner-modules";
+import { FlightPartners, StayPartners, TravelEssentials } from "../components/partner-modules";
 import {
   breadcrumbJsonLd,
   faqPageJsonLdFor,
@@ -164,6 +164,7 @@ export default function LagosYearRoundHubPage() {
         <FeatureVenueCta placement="lagos-hub-feature" />
         <ConciergeCta placement="lagos-hub-concierge" />
         <FlightPartners placement="lagos-hub-flights" />
+        <TravelEssentials placement="lagos-hub-essentials" heading="Lagos data and travel money" />
         <StayPartners cities={[lagos]} placement="lagos-hub-stay" heading="Search Lagos hotels" />
         <LagosFaqList items={hubFaqs} />
       </LagosGuideShell>

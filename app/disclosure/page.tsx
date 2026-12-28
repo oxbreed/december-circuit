@@ -26,15 +26,17 @@ export default function DisclosurePage() {
         <h2 className="pt-8 font-display text-3xl leading-none tracking-tight">The short version</h2>
         <p>
           dirtydecember.info is a free directory operated by Oxbreed Management. Some links to
-          hotel, flight, and tour booking sites are affiliate links. If you book through one of
-          them, we may earn a commission from that site. Some listings may be paid placements.
-          Both are labelled where they appear. Neither changes what a sourced record says.
+          hotel, flight, tour, eSIM, and travel-money sites are affiliate links. If you book or
+          sign up through one of them, we may earn a commission from that site. Some listings
+          may be paid placements. Both are labelled where they appear. Neither changes what a
+          sourced record says.
         </p>
 
         <h2 className="pt-8 font-display text-3xl leading-none tracking-tight">Affiliate links</h2>
         <p>
-          Partner links for hotel, flight, and tour searches (for example Trip.com, Agoda,
-          Booking.com, Expedia, and Viator) go through a short first-party address that starts with{" "}
+          Partner links for hotel, flight, and tour searches, plus Saily eSIM and Wise (for
+          example Trip.com, Agoda, Booking.com, Expedia, Viator, Saily, and Wise) go through a
+          short first-party address that starts with{" "}
           <code>/go/</code> and then open the partner’s own site. When this site has an affiliate
           account with that partner, the link carries our partner code and is labelled “We may
           earn a commission”. When it does not, the link is a plain search and is labelled as an

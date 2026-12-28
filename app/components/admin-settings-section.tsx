@@ -119,6 +119,8 @@ export function currentAffiliateProviders(): AffiliateProviderRow[] {
     { name: "Booking.com", earning: partnerEarning("booking"), env: ["BOOKING_CJ_PID", "BOOKING_CJ_LINK_ID", "BOOKING_AID"] },
     { name: "Expedia", earning: partnerEarning("expedia") || partnerEarning("expedia-flights"), env: [] },
     { name: "Viator", earning: partnerEarning("viator"), env: ["VIATOR_PID", "VIATOR_MCID"] },
+    { name: "Saily eSIM", earning: partnerEarning("saily"), env: [] },
+    { name: "Wise", earning: partnerEarning("wise"), env: [] },
   ];
 }
 

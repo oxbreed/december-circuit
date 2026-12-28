@@ -8,7 +8,7 @@ import {
   listedPlacesItemListJsonLd,
   touristDestinationJsonLd,
 } from "../jsonld";
-import { StayPartners } from "./partner-modules";
+import { StayPartners, TravelEssentials } from "./partner-modules";
 import { quietDisclosure } from "../quiet-disclosure";
 import { HubEditorial, HubFaqList, type HubEditorialCopy } from "./hub-editorial";
 import { JsonLd } from "./json-ld";
@@ -107,6 +107,10 @@ export async function CityDiscoveryHub({
         </Link>
       </p>
 
+      <TravelEssentials
+        placement={`${city.toLowerCase()}-hub-essentials`}
+        heading={`${city} data and travel money`}
+      />
       <StayPartners cities={[{ city, country }]} placement={`${city.toLowerCase()}-hub-stay`} heading={`Search ${city} hotels`} />
       <HubFaqList items={editorial.faqs} />
       <p className="mt-10 max-w-xl text-sm leading-7 text-muted">
