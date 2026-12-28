@@ -35,6 +35,21 @@ type AddedSpec = {
  */
 const addedWithImages: readonly AddedSpec[] = [
   {
+    id: "timaya-day-5",
+    sourceId: "timaya-day-5-2027",
+    when: "1 January 2027",
+    artist: "Timaya, Awilo Longomba & Tiwa Savage",
+    title: "Timaya Day 5.0, Samson Siasia Stadium",
+    poster: {
+      src: "/events/timaya-day-5-2027.webp",
+      alt: "Official Timaya Day 5.0 Awilo Longomba poster, 1 January 2027, Yenagoa",
+      name: "Timaya Day 5.0",
+      city: "Yenagoa",
+      credit: "Timaya / DM Records Ltd, supplied official promotional flyer.",
+      creditUrl: "https://www.instagram.com/timayatimaya/",
+    },
+  },
+  {
     id: "swaguu-live",
     sourceId: "swaguu-live-mainland",
     when: "29 December",
