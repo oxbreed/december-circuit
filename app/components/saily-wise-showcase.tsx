@@ -24,7 +24,7 @@ const copy = {
     wiseCopy:
       "A travel card and international transfers for USD, GBP, EUR, and NGN trips. Wise shows the exchange rate and fees on its own site before you send.",
     wiseCta: "Open Wise",
-    wiseSupport: "Victoria Island evening",
+    wiseSupport: "Lagos evenings",
   },
   fr: {
     kicker: "Liens partenaires",
@@ -43,7 +43,7 @@ const copy = {
     wiseCopy:
       "Une carte de voyage et des virements internationaux pour les trajets en USD, GBP, EUR et NGN. Wise affiche le taux et les frais sur son site avant l’envoi.",
     wiseCta: "Ouvrir Wise",
-    wiseSupport: "Soirée à Victoria Island",
+    wiseSupport: "Soirées à Lagos",
   },
 } as const;
 
@@ -262,15 +262,26 @@ export function SailyWiseShowcase({
           </h4>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">{text.wiseCopy}</p>
           <figure className="mt-4">
-            <span className="relative block aspect-[21/9] overflow-hidden bg-ink">
-              <Image
-                src="/images/partners/wise-lagos-rooftop.jpg"
-                alt="Friends at a Victoria Island rooftop table at night"
-                fill
-                sizes="(max-width: 768px) 100vw, 1100px"
-                className="object-cover object-center"
-              />
-            </span>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              <li className="relative aspect-[16/9] overflow-hidden bg-ink">
+                <Image
+                  src="/images/partners/wise-lagos-rooftop.jpg"
+                  alt="Friends at a Victoria Island rooftop table at night"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 480px"
+                  className="object-cover object-center"
+                />
+              </li>
+              <li className="relative aspect-[16/9] overflow-hidden bg-ink">
+                <Image
+                  src="/images/partners/wise-lagos-couple.jpg"
+                  alt="Couple at a Lagos waterfront table looking at a phone and a green travel card"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 480px"
+                  className="object-cover object-center"
+                />
+              </li>
+            </ul>
             <figcaption className="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted">
               {text.wiseSupport}
             </figcaption>
