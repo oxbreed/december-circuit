@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { goHref } from "../affiliate-partners";
 import { PartnerLangSwitch, usePartnerLang, type PartnerLang } from "./partner-lang";
 import { SailyWordmark } from "./saily-wordmark";
@@ -22,9 +23,12 @@ const copy = {
     generic: "Generic / All Devices",
     wiseTitle: "Wise",
     wiseCopy:
-      "A travel card and international transfers for USD, GBP, EUR, and NGN trips. Wise shows the exchange rate and fees on its own site before you send.",
+      "Send money internationally to NGN and hold USD, GBP, or EUR for travel, with a Wise card where available. Wise shows live exchange rates and fees on its own site before you send.",
     wiseCta: "Open Wise",
     wiseSupport: "Lagos evenings",
+    disclosureEarn: "Affiliate link: we may earn a commission if you use these links",
+    disclosurePlain: "Partner links · leaves this site",
+    disclosureLink: "How links are labelled",
   },
   fr: {
     kicker: "Liens partenaires",
@@ -41,9 +45,12 @@ const copy = {
     generic: "Tous appareils",
     wiseTitle: "Wise",
     wiseCopy:
-      "Une carte de voyage et des virements internationaux pour les trajets en USD, GBP, EUR et NGN. Wise affiche le taux et les frais sur son site avant l’envoi.",
+      "Envoyez de l’argent à l’international vers le NGN et détenez USD, GBP ou EUR pour voyager, avec une carte Wise selon disponibilité. Wise affiche les taux et frais en direct sur son site avant l’envoi.",
     wiseCta: "Ouvrir Wise",
     wiseSupport: "Soirées à Lagos",
+    disclosureEarn: "Lien affilié : nous pouvons percevoir une commission si vous utilisez ces liens",
+    disclosurePlain: "Liens partenaires · quitte ce site",
+    disclosureLink: "Comment les liens sont libellés",
   },
 } as const;
 
@@ -116,11 +123,13 @@ export function SailyWiseShowcase({
   heading,
   sailyEarning,
   wiseEarning,
+  earning,
 }: {
   placement: string;
   heading?: string;
   sailyEarning: boolean;
   wiseEarning: boolean;
+  earning: boolean;
 }) {
   const { lang, setLang } = usePartnerLang();
   const text = copy[lang];
@@ -324,6 +333,12 @@ export function SailyWiseShowcase({
           </PartnerLink>
         </div>
       </section>
+      <p className="mt-4 text-[11px] leading-5 uppercase tracking-[0.12em] text-muted">
+        {earning ? `${text.disclosureEarn} · ` : `${text.disclosurePlain} · `}
+        <Link href="/disclosure" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+          {text.disclosureLink}
+        </Link>
+      </p>
     </div>
   );
 }

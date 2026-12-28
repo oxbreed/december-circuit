@@ -31,7 +31,7 @@ const copy = {
       },
       wise: {
         role: "International money and travel card",
-        blurb: "Hold and spend USD, GBP, EUR, and NGN. Rates and fees are shown on Wise.",
+        blurb: "Hold USD, GBP, and EUR, send money to NGN, and spend abroad where Wise cards are available. Live rates and fees are shown on Wise.",
         cta: "Open Wise",
       },
       saily: {
@@ -61,7 +61,7 @@ const copy = {
       },
       wise: {
         role: "Argent international et carte de voyage",
-        blurb: "Détenir et dépenser USD, GBP, EUR et NGN. Taux et frais s’affichent sur Wise.",
+        blurb: "Détenez USD, GBP et EUR, envoyez vers le NGN et dépensez à l’étranger selon la disponibilité de la carte Wise. Taux et frais en direct sur Wise.",
         cta: "Ouvrir Wise",
       },
       saily: {

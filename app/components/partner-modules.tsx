@@ -280,8 +280,8 @@ export function TravelEssentials({
         heading={heading}
         sailyEarning={partnerEarning("saily")}
         wiseEarning={partnerEarning("wise")}
+        earning={earning}
       />
-      <PartnerDisclosure earning={earning} earningHint="if you use these links" />
     </aside>
   );
 }
