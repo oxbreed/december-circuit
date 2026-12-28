@@ -3,6 +3,7 @@ import { approvalCounts, listApprovals, approvalTitle } from "../admin-approvals
 import { listSupportRequests } from "../support/requests";
 import { listAdminAudit } from "../admin-audit";
 import { eventRowsForAdmin, placeRowsForAdmin } from "./admin-directory-data";
+import { loadTrafficInventory } from "../admin-traffic";
 import { AdminOverviewSection } from "./admin-directory-sections";
 import { hrefForSection } from "../admin-routes";
 import { formatLondonStamp } from "../admin-format";
@@ -16,11 +17,21 @@ export async function AdminHomeSection() {
   ]);
   let eventCount = 0;
   let placeCount = 0;
+  let featuredCount = 0;
+  let lagosCount = 0;
   try {
     eventCount = eventRowsForAdmin().length;
     placeCount = placeRowsForAdmin().length;
   } catch (error) {
     console.error("Admin home counts", error);
+  }
+  try {
+    const inventory = await loadTrafficInventory();
+    eventCount = inventory.events;
+    featuredCount = inventory.featured;
+    lagosCount = inventory.lagosPages.length;
+  } catch (error) {
+    console.error("Admin home inventory", error);
   }
 
   return (
@@ -41,7 +52,17 @@ export async function AdminHomeSection() {
             value={String(support.counts.open)}
             href={hrefForSection("support")}
           />
-          <HomeStat label="Events on file" value={String(eventCount)} href={hrefForSection("events")} />
+          <HomeStat label="Live events" value={String(eventCount)} href={hrefForSection("events")} />
+          <HomeStat
+            label="Featured this season"
+            value={String(featuredCount)}
+            href={hrefForSection("traffic")}
+          />
+          <HomeStat
+            label="Lagos hub pages"
+            value={String(lagosCount)}
+            href={hrefForSection("traffic")}
+          />
           <HomeStat label="Places on file" value={String(placeCount)} href={hrefForSection("places")} />
           <HomeStat
             label="Approved intake"
@@ -58,6 +79,7 @@ export async function AdminHomeSection() {
             ["events", "Add or edit an event"],
             ["places", "Add or edit a place"],
             ["affiliates", "Check partner clicks"],
+            ["traffic", "Traffic and monetization"],
             ["dashboard", "Open Insights"],
             ["audit", "Read the audit log"],
           ].map(([id, label]) => (

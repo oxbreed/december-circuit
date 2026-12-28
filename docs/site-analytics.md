@@ -12,6 +12,7 @@ DirtyDecember monitors visits and performance with **Vercel Web Analytics**, **V
 | `POST /api/analytics/web-vital` | Best-effort LCP / INP / CLS samples from the `web-vitals` library. Quiet no-op if table/key missing. |
 | Client beacons in `SiteAnalytics` | Page views + Web Vitals on App Router navigations. Skips `/admin`, `/api/*`, `/auth/*`. |
 | `/admin` → **Dashboard / Insights** | First-party insights: 24h / 7d / 30d / 90d range with previous-period deltas, KPI cards, time series of page views and outbound clicks, ranked lists, Core Web Vitals p75, and a recent activity feed. Each widget fails on its own. |
+| `/admin` → **Traffic** | Live inventory, affiliate click counts, featured inquiries, GA4 / Search Console / sitemap readiness, and optional Google 28-day charts. |
 | `/preview/admin-dashboard` | Fixture preview for visual QA of the current dashboard (noindex). Local and Vercel preview only. 404 on production. |
 | `/preview/analytics-overview` | Fixture preview of the earlier Overview Report card (noindex). Local and Vercel preview only. 404 on production. |
 | Google Analytics 4 (`NEXT_PUBLIC_GA_MEASUREMENT_ID` or `NEXT_PUBLIC_GA_ID`, default `G-WHF2P9X0Y6`) | Loads gtag on every public page. Set either var to `off` to disable GA. First-party page views and outbound click logs still wait for `dd_analytics_consent`. |
@@ -69,6 +70,7 @@ Enable **Web Analytics** and **Speed Insights** on the Vercel project if they ar
 | `SUPABASE_SERVICE_ROLE_KEY` | For first-party rows + `/admin` dashboard | Already used for admin. Server only. |
 | `SITE_PAGEVIEWS_ENABLED` | No | Default on when unset. Set `false` to skip first-party pageview **and** web-vital inserts. |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` / `NEXT_PUBLIC_GA_ID` | No | Optional override. Unset: every environment uses `G-WHF2P9X0Y6`. Set to a `G-` id to override, or `off` to disable. |
+| `GOOGLE_SERVICE_ACCOUNT_JSON` | No | Server only. When set, `/admin?section=traffic` can pull live 28-day GA4 and Search Console metrics. Unset: the panel shows a connect note and no sample numbers. |
 
 See `.env.example`.
 

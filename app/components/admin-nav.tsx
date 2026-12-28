@@ -25,7 +25,10 @@ export const adminNavGroups: NavGroup[] = [
   },
   {
     label: "Partners",
-    items: [{ id: "affiliates", label: "Affiliates" }],
+    items: [
+      { id: "affiliates", label: "Affiliates" },
+      { id: "traffic", label: "Traffic" },
+    ],
   },
   {
     label: "Insights",

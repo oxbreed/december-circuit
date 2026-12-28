@@ -6,6 +6,10 @@ import { AdminApprovalsSection } from "../components/admin-approvals-section";
 import { AdminSupportSection } from "../components/admin-support-section";
 import { AdminContentSection } from "../components/admin-content-section";
 import { AdminAffiliatesSection } from "../components/admin-affiliates-section";
+import {
+  AdminTrafficSection,
+  AdminTrafficSectionFallback,
+} from "../components/admin-traffic-section";
 import { AdminAuditSection } from "../components/admin-audit-section";
 import { AdminSearchSection } from "../components/admin-search-section";
 import {
@@ -301,6 +305,12 @@ async function AdminSession({
       {section === "featured" ? safeSection("Featured", () => AdminContentSection({ kind: "featured" })) : null}
 
       {section === "landmarks" ? safeSection("Landmarks", () => AdminContentSection({ kind: "landmark" })) : null}
+
+      {section === "traffic" ? (
+        <Suspense fallback={<AdminTrafficSectionFallback />}>
+          {safeSection("Traffic & Monetization", () => AdminTrafficSection())}
+        </Suspense>
+      ) : null}
 
       {section === "affiliates" ? (
         <Suspense

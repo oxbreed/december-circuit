@@ -7,6 +7,7 @@ export type AdminSection =
   | "featured"
   | "landmarks"
   | "affiliates"
+  | "traffic"
   | "dashboard"
   | "audit"
   | "reviews"
