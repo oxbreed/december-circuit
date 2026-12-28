@@ -225,7 +225,7 @@ export default async function LagosDecember2026Page() {
           )}
           <p className="mt-4 text-sm leading-7 text-muted">
             <Link
-              href="/cities/lagos"
+              href="/lagos"
               className="underline decoration-ink/30 underline-offset-4 hover:text-oxide"
             >
               Lagos city page

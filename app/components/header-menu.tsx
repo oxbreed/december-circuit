@@ -8,18 +8,21 @@ import { createPortal } from "react-dom";
 type Item = { n?: string; label: string; href: string; hint?: string };
 
 const explore: Item[] = [
-  { n: "01", label: "Events", href: "/events", hint: "Concerts and festivals" },
-  { n: "02", label: "Places", href: "/places", hint: "Stay, eat, go out" },
-  { n: "03", label: "Map", href: "/map", hint: "The season on a map" },
+  { n: "01", label: "Stays", href: "/places?category=Hotels", hint: "Hotels and short-stay" },
+  { n: "02", label: "Restaurants", href: "/places?category=Restaurants", hint: "Places to eat" },
+  { n: "03", label: "Beach resorts", href: "/places?category=Beach%20resorts", hint: "Weekend beaches" },
+  { n: "04", label: "Nightlife & Events", href: "/events", hint: "Concerts, clubs, festivals" },
 ];
 
 const plan: Item[] = [
-  { n: "04", label: "Lagos", href: "/lagos", hint: "Year-round food, beaches, budget" },
-  { n: "05", label: "Guides", href: "/guides", hint: "Season city guides" },
-  { n: "06", label: "Travel guide", href: "/guide", hint: "Visa, arrival, getting around" },
-  { n: "07", label: "My trip", href: "/#trip", hint: "Saved events and places" },
-  { n: "08", label: "Visa", href: "/visa", hint: "Entry notes" },
-  { n: "09", label: "Flights", href: "/flights", hint: "Outbound search" },
+  { n: "05", label: "Lagos", href: "/lagos", hint: "Neighbourhoods, food, beaches, budget" },
+  { n: "06", label: "Accra", href: "/accra", hint: "Stays, food and events on file" },
+  { n: "07", label: "Abuja", href: "/abuja", hint: "Stays, food and events on file" },
+  { n: "08", label: "Guides & Tools", href: "/guides", hint: "Season city guides" },
+  { n: "09", label: "Travel guide", href: "/guide", hint: "Visa, arrival, getting around" },
+  { n: "10", label: "My trip", href: "/#trip", hint: "Saved events and places" },
+  { n: "11", label: "Visa", href: "/visa", hint: "Entry notes" },
+  { n: "12", label: "Flights", href: "/flights", hint: "Outbound search" },
 ];
 
 const more: Item[] = [

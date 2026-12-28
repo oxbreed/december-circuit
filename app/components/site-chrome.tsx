@@ -3,21 +3,22 @@
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navPrimary } from "../brand";
+import { navDock, navPrimary } from "../brand";
 import { HeaderMenu } from "./header-menu";
 import { HeaderSearch } from "./header-search";
 import { HeaderTripLink } from "./header-trip-link";
-import { DesktopNewsTicker } from "./desktop-news-ticker";
 import { PlaneMark } from "./plane-mark";
 import { SiteFooter } from "./site-footer";
 
 function current(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
+  const path = href.split("?")[0] ?? href;
+  if (path === "/") return pathname === "/";
+  return pathname === path || pathname.startsWith(`${path}/`);
 }
 
 function NavLinks({ pathname, dock = false }: { pathname: string; dock?: boolean }) {
-  return navPrimary.filter(([, href]) => !dock || (href !== "/visa" && href !== "/lagos")).map(([label, href]) => {
+  const items = dock ? navDock : navPrimary;
+  return items.map(([label, href]) => {
     const active = current(pathname, href);
     return (
       <Link key={href} href={href} aria-current={active ? "page" : undefined}
@@ -66,7 +67,6 @@ export function SiteChrome({ children, support }: { children: ReactNode; support
           </div>
         </div>
         <div className="hidden h-0.5 bg-oxide lg:block" />
-        <DesktopNewsTicker />
       </header>
       <div className="mobile-scroll lg:contents">
       {children}
@@ -75,7 +75,6 @@ export function SiteChrome({ children, support }: { children: ReactNode; support
       <div className="mobile-dock">
         <nav aria-label="Mobile pages" className="contents lg:hidden">
           <Suspense fallback={<NavLinks pathname="" dock />}><ActiveNavLinks dock /></Suspense>
-          <HeaderTripLink dock />
         </nav>
         {support}
       </div>

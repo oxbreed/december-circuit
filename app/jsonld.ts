@@ -4,6 +4,7 @@ import { faqAnswerPlain, faqItems } from "./faq-items";
 import { presentEvent } from "./event-view";
 import type { CircuitEvent } from "./events";
 import { pinForName, pinsInCity } from "./geo";
+import { lagosNeighbourhoods, lagosNeighbourhoodsFor } from "./lagos-neighbourhoods";
 import type { Pin } from "./pins";
 import type { Place } from "./places";
 import { places } from "./places";
@@ -296,6 +297,17 @@ export function listedPlaceJsonLd(place: PlaceRecord) {
     sameAs: place.url,
   };
   if (pin) data.geo = geoFromPin(pin);
+  const hoods = lagosNeighbourhoodsFor(place);
+  if (hoods[0]) {
+    const hood = lagosNeighbourhoods.find((item) => item.id === hoods[0]);
+    if (hood) {
+      data.containedInPlace = {
+        "@type": "Place",
+        name: `${hood.name}, Lagos`,
+        url: absoluteUrl(hood.path),
+      };
+    }
+  }
   return data;
 }
 

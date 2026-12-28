@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { lazy, Suspense } from "react";
+import { LagosTripItinerary } from "./lagos-trip-itinerary";
 import { removeTrip, useTripItems } from "./trip-storage";
 
 const TripRowsList = lazy(() => import("./trip-rows").then((module) => ({ default: module.TripRowsList })));
@@ -37,6 +38,7 @@ export function MyTripList() {
       <Suspense fallback={<p role="status">Loading your saved stops…</p>}>
         <TripRowsList items={items} onRemove={removeTrip} />
       </Suspense>
+      <LagosTripItinerary />
     </div>
   );
 }

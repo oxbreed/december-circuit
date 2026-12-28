@@ -1,13 +1,23 @@
 export const disclaimer =
   "Independent community directory. Not affiliated with Livespot360 or Detty December Fest™.";
 
-/** Primary header destinations — scannable “where to go” set. */
+/** Primary header destinations — discovery pillars. */
 export const navPrimary = [
-  ["Events", "/events"],
-  ["Places", "/places"],
+  ["Stays", "/places?category=Hotels"],
+  ["Restaurants", "/places?category=Restaurants"],
+  ["Beach Resorts", "/places?category=Beach%20resorts"],
+  ["Nightlife & Events", "/events"],
+  ["Guides & Tools", "/guides"],
   ["Lagos", "/lagos"],
+] as const;
+
+/** Compact mobile dock. Lagos stays visible. */
+export const navDock = [
+  ["Stays", "/places?category=Hotels"],
+  ["Eat", "/places?category=Restaurants"],
+  ["Lagos", "/lagos"],
+  ["Nights", "/events"],
   ["Guides", "/guides"],
-  ["Visa", "/visa"],
 ] as const;
 
 /**

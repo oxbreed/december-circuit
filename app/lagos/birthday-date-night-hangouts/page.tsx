@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { disclaimer } from "../../brand";
 import { JsonLd } from "../../components/json-ld";
 import {
   ComparisonTable,
@@ -97,7 +96,7 @@ export default function LagosHangoutsPage() {
         lede={
           <>
             Pick the area, then the room. Venues named here are already listed on this
-            directory. {disclaimer}
+            directory.
           </>
         }
         currentPath={lagosHangoutsPath}

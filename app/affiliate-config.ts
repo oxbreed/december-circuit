@@ -17,6 +17,8 @@ import { partners, type GoQuery, type PartnerSlug } from "./affiliate-partners";
  * - BOOKING_AID — Booking.com direct affiliate id (used only when CJ IDs are
  *   not present)
  * - VIATOR_PID + VIATOR_MCID — override the Viator defaults below
+ * - EXPEDIA_CAMREF or EXPEDIA_AFFILIATE_ID — Expedia / Impact campaign id.
+ *   No default. Stay comparison slots hide Expedia until one of these is set.
  */
 
 /** Public Trip.com params for the Oxbreed Management Ltd site. Env vars override. */
@@ -76,6 +78,13 @@ function clip(value: string | null | undefined, max = 80) {
   return trimmed.length > max ? trimmed.slice(0, max) : trimmed;
 }
 
+function hotelSearchText(query: GoQuery) {
+  const name = clip(query.name, 120);
+  const city = clip(query.city);
+  const country = clip(query.country);
+  return [name, city, country].filter(Boolean).join(", ");
+}
+
 function searchText(query: GoQuery) {
   const name = clip(query.name);
   const city = clip(query.city);
@@ -119,7 +128,7 @@ function tripCom(base: string, query: GoQuery, keyword: boolean): Built {
 
 function bookingSearch(query: GoQuery) {
   const url = new URL("https://www.booking.com/searchresults.html");
-  const text = searchText(query);
+  const text = hotelSearchText(query);
   if (text) url.searchParams.set("ss", text);
   return url;
 }
@@ -140,6 +149,8 @@ function isLagosBookingQuery(query: GoQuery, context: string) {
 
 /** Pick a verified Lagos MEA deep link from placement, stay name, area, or city. */
 function lagosBookingDeepLink(query: GoQuery) {
+  // A named hotel always uses a targeted Booking.com search, not the city page.
+  if (clip(query.name, 120)) return null;
   const context = bookingContext(query);
   if (!isLagosBookingQuery(query, context)) return null;
 
@@ -212,6 +223,15 @@ const builders: Record<PartnerSlug, (query: GoQuery) => Built> = {
     const aid = env("BOOKING_AID");
     if (aid) dest.searchParams.set("aid", aid);
     return { url: dest, earning: Boolean(aid) };
+  },
+  // Shown only when a verified Expedia / Impact campaign id is set. No default ID.
+  expedia: (query) => {
+    const url = new URL("https://www.expedia.com/Hotel-Search");
+    const text = hotelSearchText(query);
+    if (text) url.searchParams.set("destination", text);
+    const camref = env("EXPEDIA_CAMREF") ?? env("EXPEDIA_AFFILIATE_ID");
+    if (camref) url.searchParams.set("camref", camref);
+    return { url, earning: Boolean(camref) };
   },
   // No GetYourGuide partner ID yet: a plain, unsponsored city search.
   getyourguide: (query) => {

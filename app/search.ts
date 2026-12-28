@@ -97,6 +97,42 @@ const GUIDE_PAGES: {
     href: "/lagos/weekend-budget-calculator",
     keywords: "lagos budget calculator detty december weekend naira cost trip",
   },
+  {
+    title: "Victoria Island, Lagos",
+    subtitle: "Neighbourhood hub",
+    href: "/lagos/victoria-island",
+    keywords: "victoria island lagos vi stays restaurants clubs",
+  },
+  {
+    title: "Ikoyi, Lagos",
+    subtitle: "Neighbourhood hub",
+    href: "/lagos/ikoyi",
+    keywords: "ikoyi lagos stays restaurants",
+  },
+  {
+    title: "Lekki, Lagos",
+    subtitle: "Neighbourhood hub",
+    href: "/lagos/lekki",
+    keywords: "lekki lagos beaches restaurants stays",
+  },
+  {
+    title: "Lagos Mainland",
+    subtitle: "Neighbourhood hub",
+    href: "/lagos/mainland",
+    keywords: "mainland lagos ikeja yaba surulere",
+  },
+  {
+    title: "Accra hub",
+    subtitle: "Stays, food, nightlife and events",
+    href: "/accra",
+    keywords: "accra ghana stays restaurants nightlife events",
+  },
+  {
+    title: "Abuja hub",
+    subtitle: "Stays, food, nightlife and events",
+    href: "/abuja",
+    keywords: "abuja nigeria stays restaurants nightlife events",
+  },
 ];
 
 function fold(value: string) {
@@ -210,6 +246,7 @@ export function searchDirectory(query: string, limit = DEFAULT_LIMIT, listed = e
       place.city,
       place.country,
       place.category,
+      place.area ?? "",
     ].join(" ");
     const score = scoreHaystack(queryTokens, haystack);
     if (score <= 0) continue;

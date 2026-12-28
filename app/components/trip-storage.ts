@@ -10,15 +10,21 @@ const EMPTY = "[]";
 export type TripItem = {
   kind: TripKind;
   id: string;
+  /** Optional itinerary day, 1–7. Older saved rows omit this. */
+  day?: number;
 };
 
 function isTripItem(value: unknown): value is TripItem {
   if (!value || typeof value !== "object") return false;
-  const item = value as { kind?: unknown; id?: unknown };
+  const item = value as { kind?: unknown; id?: unknown; day?: unknown };
+  const dayOk =
+    item.day === undefined ||
+    (typeof item.day === "number" && Number.isInteger(item.day) && item.day >= 1 && item.day <= 7);
   return (
     (item.kind === "event" || item.kind === "place") &&
     typeof item.id === "string" &&
-    item.id.length > 0
+    item.id.length > 0 &&
+    dayOk
   );
 }
 
@@ -76,4 +82,14 @@ export function removeTrip(item: TripItem) {
 
 export function replaceTripItems(items: TripItem[]) {
   write(items.filter((row) => isTripItem(row)));
+}
+
+export function setTripDay(item: TripItem, day: number | undefined) {
+  write(
+    readTripItems().map((row) =>
+      row.kind === item.kind && row.id === item.id
+        ? { ...row, ...(day ? { day } : { day: undefined }) }
+        : row,
+    ),
+  );
 }

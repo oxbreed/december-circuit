@@ -24,14 +24,18 @@ function Mark({ saved }: { saved: boolean }) {
   );
 }
 
-export function SaveTripButton({ kind, id }: TripItem) {
+export function SaveTripButton({
+  kind,
+  id,
+  label = "Save to My Trip",
+}: TripItem & { label?: string }) {
   const saved = useTripItems().some((item) => item.kind === kind && item.id === id);
 
   return (
     <button
       type="button"
       aria-pressed={saved}
-      aria-label={saved ? "Saved. Remove from My Trip" : "Save to My Trip"}
+      aria-label={saved ? "Saved. Remove from My Trip" : label}
       onClick={() => toggleTrip({ kind, id })}
       className={
         saved
@@ -40,7 +44,7 @@ export function SaveTripButton({ kind, id }: TripItem) {
       }
     >
       <Mark saved={saved} />
-      {saved ? "Saved" : "Save to My Trip"}
+      {saved ? "Saved" : label}
     </button>
   );
 }

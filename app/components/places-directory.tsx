@@ -3,50 +3,26 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import type { Place } from "../places";
+import { lagosNeighbourhoods, lagosNeighbourhoodsFor, type LagosNeighbourhoodId } from "../lagos-neighbourhoods";
+import { placeBudgetHint, type BudgetTier } from "../place-budget";
+import type { PlaceRecord } from "../place-catalog";
 import { placeTripId } from "../trip";
 import { SaveTripButton } from "./save-trip-button";
 import { LoadMoreBar, useListPageSize } from "./load-more";
-import { EmptyList, ErrorNote, LoadingLines } from "./states";
-import { useRecords } from "./use-records";
-import { placesFilterCountLine } from "../visitor-categories";
+import { EmptyList } from "./states";
 
-/** Hub cities shown first in the city browse row. */
-const HUB_CITIES = ["Lagos", "Accra", "Calabar", "Abuja", "Kumasi"] as const;
-
-type ShortcutId = "lagos" | "accra" | "nightlife" | "stay" | "leisure";
-
-const SHORTCUTS: {
-  id: ShortcutId;
-  label: string;
-  city?: string;
-  categories?: string[];
-}[] = [
-  { id: "lagos", label: "Popular in Lagos", city: "Lagos" },
-  { id: "accra", label: "Popular in Accra", city: "Accra" },
-  {
-    id: "nightlife",
-    label: "Clubs & nightlife",
-    categories: ["Clubs", "Bars"],
-  },
-  {
-    id: "stay",
-    label: "Hotels & short-stay",
-    categories: ["Hotels", "Short-stay"],
-  },
-  {
-    id: "leisure",
-    label: "Beaches, boats & fun",
-    categories: ["Beach resorts", "Beaches", "Boat clubs", "Cinemas", "Recreation centres"],
-  },
+const CATEGORY_GROUPS: { id: string; label: string; categories: string[] }[] = [
+  { id: "stays", label: "Hotels / Stays", categories: ["Hotels", "Short-stay"] },
+  { id: "restaurants", label: "Restaurants", categories: ["Restaurants"] },
+  { id: "resorts", label: "Beach resorts", categories: ["Beach resorts", "Beaches"] },
+  { id: "nightlife", label: "Nightlife", categories: ["Clubs", "Bars"] },
 ];
+
+const selectClass =
+  "mt-2 min-h-11 w-full border border-ink/15 bg-chart px-3 text-sm text-ink focus:border-oxide focus:outline-none";
 
 function uniqueSorted(values: string[]) {
   return [...new Set(values)].sort((a, b) => a.localeCompare(b));
-}
-
-function placeKey(place: Place) {
-  return `${place.country}\n${place.city}\n${place.category}\n${place.name}`;
 }
 
 function parseCategories(search: URLSearchParams) {
@@ -59,109 +35,60 @@ function parseCategories(search: URLSearchParams) {
   );
 }
 
-function activeShortcut(city: string, categories: string[]): ShortcutId | null {
-  for (const shortcut of SHORTCUTS) {
-    const cityMatch = (shortcut.city ?? "") === city;
-    const cats = shortcut.categories ?? [];
-    const catMatch =
-      cats.length === 0
-        ? categories.length === 0
-        : cats.length === categories.length &&
-          cats.every((name) => categories.includes(name));
-    if (shortcut.city && shortcut.categories) {
-      if (cityMatch && catMatch) return shortcut.id;
-    } else if (shortcut.city) {
-      if (cityMatch && categories.length === 0) return shortcut.id;
-    } else if (shortcut.categories) {
-      if (!city && catMatch) return shortcut.id;
-    }
-  }
-  return null;
-}
+function PlaceCard({ place }: { place: PlaceRecord }) {
+  const hoods = lagosNeighbourhoodsFor(place);
+  const budget = placeBudgetHint(place);
+  const summary = place.detail || place.area || `${place.category} in ${place.city}`;
 
-function PlaceCard({ place }: { place: Place }) {
   return (
-    <article className="flex flex-col border border-ink/15 bg-chart shadow-[4px_4px_0_0_rgba(138,98,50,0.14)]">
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-lagoon">
-            {place.city}
-          </span>
-          <span className="text-muted/50" aria-hidden="true">
-            ·
-          </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-brass">
-            {place.category}
-          </span>
-        </div>
-        <h3 className="font-display text-2xl leading-none tracking-tight md:text-3xl">
-          <a
-            href={place.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-oxide"
-            aria-label={`${place.name}, opens their own page`}
-          >
-            {place.name}
-          </a>
-        </h3>
-        <p className="text-sm leading-6 text-muted">
-          {place.country}
-          <span className="mt-1 block text-[11px] uppercase tracking-[0.14em] text-oxide">
-            Opens their page — leaves this site
-          </span>
+    <article className="flex h-full flex-col border border-ink/15 bg-chart">
+      <Link href={`/place/${place.slug}`} className="flex aspect-[3/2] flex-col justify-start border-b border-ink/10 bg-[linear-gradient(180deg,#efe4d2_0%,#e7dcc8_100%)] px-5 py-6">
+        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-lagoon">
+          {hoods[0] ? lagosNeighbourhoods.find((item) => item.id === hoods[0])?.name : place.city}
         </p>
-      </div>
-      <div className="flex flex-col items-start gap-3 border-t border-ink/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <a
-          href={place.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-sm text-ink underline decoration-ink/30 underline-offset-4 hover:text-oxide"
-        >
-          Organiser page
-        </a>
-        <SaveTripButton kind="place" id={placeTripId(place)} />
+        <h3 className="mt-3 font-display text-3xl leading-none tracking-tight text-ink">{place.name}</h3>
+        <p className="mt-3 font-display text-lg italic text-oxide">{place.category}</p>
+      </Link>
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <p className="text-sm leading-6 text-muted">
+          {place.city}, {place.country}
+          {budget ? ` · ${budget.tier}` : ""}
+        </p>
+        <p className="line-clamp-3 text-sm leading-6 text-ink">{summary}</p>
+        <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
+          <Link
+            href={`/place/${place.slug}`}
+            className="inline-flex bg-ink px-4 py-3 text-[11px] uppercase tracking-[0.16em] text-chart"
+          >
+            View listing
+          </Link>
+          <SaveTripButton
+            kind="place"
+            id={placeTripId(place)}
+            label={place.city === "Lagos" ? "Save to My Lagos Trip" : "Save to My Trip"}
+          />
+        </div>
       </div>
     </article>
   );
 }
 
-export function PlacesDirectory() {
-  const placesState = useRecords<Place[]>("/api/places");
+export function PlacesDirectory({ places }: { places: PlaceRecord[] }) {
   const search = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  const pageSize = useListPageSize(6, 12);
+  const pageSize = useListPageSize(9, 12);
   const [visibleCount, setVisibleCount] = useState(pageSize);
-  const [nameQuery, setNameQuery] = useState("");
 
   const city = search.get("city")?.trim() ?? "";
   const country = search.get("country")?.trim() ?? "";
+  const neighbourhood = (search.get("neighbourhood")?.trim() ?? "") as LagosNeighbourhoodId | "";
+  const budget = (search.get("budget")?.trim() ?? "") as BudgetTier | "";
   const categories = parseCategories(search);
-  const shortcutOn = activeShortcut(city, categories);
+  const vibe = search.get("q")?.trim() ?? "";
 
-  const records = placesState.status === "ready" ? placesState.data : [];
-
-  const categoryOptions = useMemo(
-    () => uniqueSorted(records.map((place) => place.category)),
-    [records],
-  );
-
-  const countryOptions = useMemo(
-    () => uniqueSorted(records.map((place) => place.country)),
-    [records],
-  );
-
-  const cityOptions = useMemo(() => {
-    const scoped = country
-      ? records.filter((place) => place.country.toLowerCase() === country.toLowerCase())
-      : records;
-    const all = uniqueSorted(scoped.map((place) => place.city));
-    const hubs = HUB_CITIES.filter((name) => all.includes(name));
-    const rest = all.filter((name) => !hubs.includes(name as (typeof HUB_CITIES)[number]));
-    return [...hubs, ...rest];
-  }, [records, country]);
+  const cityOptions = useMemo(() => uniqueSorted(places.map((place) => place.city)), [places]);
+  const countryOptions = useMemo(() => uniqueSorted(places.map((place) => place.country)), [places]);
 
   function replaceParams(mutate: (next: URLSearchParams) => void) {
     const next = new URLSearchParams(search.toString());
@@ -170,354 +97,216 @@ export function PlacesDirectory() {
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   }
 
-  function setCity(value: string) {
-    replaceParams((next) => {
-      if (value) next.set("city", value);
-      else next.delete("city");
-    });
-    setVisibleCount(pageSize);
-  }
-
-  function setCountry(value: string) {
-    replaceParams((next) => {
-      if (value) next.set("country", value);
-      else next.delete("country");
-      // City may not belong to the new country — drop it.
-      next.delete("city");
-    });
-    setVisibleCount(pageSize);
-  }
-
-  function setCategory(value: string) {
-    replaceParams((next) => {
-      next.delete("category");
-      if (value) next.append("category", value);
-    });
-    setVisibleCount(pageSize);
-  }
-
-  function applyShortcut(id: ShortcutId) {
-    const shortcut = SHORTCUTS.find((item) => item.id === id);
-    if (!shortcut) return;
-    replaceParams((next) => {
-      next.delete("city");
-      next.delete("country");
-      next.delete("category");
-      if (shortcut.city) next.set("city", shortcut.city);
-      for (const name of shortcut.categories ?? []) {
-        next.append("category", name);
-      }
-    });
-    setVisibleCount(pageSize);
-  }
-
-  function clearFilters() {
-    replaceParams((next) => {
-      next.delete("city");
-      next.delete("country");
-      next.delete("category");
-    });
-    setNameQuery("");
-    setVisibleCount(pageSize);
-  }
-
-  const filtersOn =
-    Boolean(city) || Boolean(country) || categories.length > 0 || nameQuery.trim().length > 0;
-
   const matched = useMemo(() => {
-    const needle = nameQuery.trim().toLowerCase();
-    return records.filter((place) => {
+    const needle = vibe.toLowerCase();
+    const hubRank = (cityName: string) =>
+      cityName === "Lagos" ? 0 : cityName === "Accra" ? 1 : cityName === "Abuja" ? 2 : 3;
+    return places.filter((place) => {
       if (country && place.country.toLowerCase() !== country.toLowerCase()) return false;
       if (city && place.city.toLowerCase() !== city.toLowerCase()) return false;
       if (categories.length > 0 && !categories.includes(place.category)) return false;
+      if (neighbourhood && !lagosNeighbourhoodsFor(place).includes(neighbourhood)) return false;
+      if (budget) {
+        const hint = placeBudgetHint(place);
+        if (!hint || hint.tier !== budget) return false;
+      }
       if (
         needle &&
-        !`${place.name} ${place.city} ${place.country} ${place.category}`
+        !`${place.name} ${place.city} ${place.country} ${place.category} ${place.area ?? ""} ${place.detail ?? ""}`
           .toLowerCase()
           .includes(needle)
       ) {
         return false;
       }
       return true;
-    });
-  }, [records, country, city, categories, nameQuery]);
+    }).sort((a, b) => hubRank(a.city) - hubRank(b.city) || a.name.localeCompare(b.name));
+  }, [places, country, city, categories, neighbourhood, budget, vibe]);
 
   const pageRows = matched.slice(0, visibleCount);
-  const hasMore = matched.length > visibleCount;
-
-  // Reset the page length when a filter changes (adjust state during render).
-  const filterKey = `${country}~${city}~${categories.join("|")}~${pageSize}`;
-  const [seenFilterKey, setSeenFilterKey] = useState(filterKey);
-  if (seenFilterKey !== filterKey) {
-    setSeenFilterKey(filterKey);
-    setVisibleCount(pageSize);
-  }
+  const filtersOn = Boolean(city || country || neighbourhood || budget || categories.length || vibe);
 
   return (
     <div>
       <section className="mx-auto w-full max-w-6xl px-5 pt-8 md:px-8">
-        <p className="text-[11px] uppercase tracking-[0.28em] text-lagoon">
-          dirtydecember.info
-        </p>
+        <p className="text-[11px] uppercase tracking-[0.28em] text-lagoon">Directory</p>
         <h2 className="mt-3 max-w-3xl font-display text-4xl leading-none tracking-tight md:text-6xl">
-          Places & organiser pages
+          Places to stay, eat and go out
         </h2>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">
-          Sourced organiser and business pages across West Africa — Lagos, Accra,
-          Calabar, and cities on file. Browse by category or city, then open their
-          own site. Booking leaves dirtydecember.info; no payment here.
-        </p>
-        <p className="mt-5">
-          <Link
-            href="/list#submit-place"
-            className="inline-flex bg-oxide px-4 py-3 text-[11px] uppercase tracking-[0.18em] text-chart"
-          >
-            List a place
-          </Link>
+          Sourced organiser pages across Lagos, Accra, Abuja and other cities on file. Open a
+          listing for the facts we have checked, then continue on the venue’s own page.
         </p>
       </section>
 
-      <section
-        aria-label="Browse places"
-        className="mx-auto mt-10 w-full max-w-6xl space-y-8 px-5 md:px-8"
-      >
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.22em] text-lagoon">
-            Browse by category
-          </p>
-          <div
-            role="radiogroup"
-            aria-label="Category"
-            className="chip-row -mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
-          >
-            <button
-              type="button"
-              role="radio"
-              aria-checked={categories.length === 0}
-              className="chip"
-              onClick={() => setCategory("")}
-            >
-              All categories
-            </button>
-            {categoryOptions.map((name) => (
-              <button
-                key={name}
-                type="button"
-                role="radio"
-                aria-checked={categories.length === 1 && categories[0] === name}
-                className="chip"
-                onClick={() => setCategory(name)}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.22em] text-lagoon">
-            Browse by country
-          </p>
-          <div
-            role="radiogroup"
-            aria-label="Country"
-            className="chip-row -mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
-          >
-            <button
-              type="button"
-              role="radio"
-              aria-checked={country === ""}
-              className="chip"
-              onClick={() => setCountry("")}
-            >
-              All countries
-            </button>
-            {countryOptions.map((name) => (
-              <button
-                key={name}
-                type="button"
-                role="radio"
-                aria-checked={country.toLowerCase() === name.toLowerCase()}
-                className="chip"
-                onClick={() => setCountry(name)}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.22em] text-lagoon">
-            Browse by city
-          </p>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
-            Start with a Detty December hub, or pick any city already on file
-            {country ? ` in ${country}` : ""}.
-          </p>
-          <div
-            role="radiogroup"
-            aria-label="City"
-            className="chip-row -mx-5 mt-4 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
-          >
-            <button
-              type="button"
-              role="radio"
-              aria-checked={city === ""}
-              className="chip places-city-chip"
-              onClick={() => setCity("")}
-            >
-              All cities
-            </button>
-            {cityOptions.map((name) => {
-              const hub = (HUB_CITIES as readonly string[]).includes(name);
-              return (
-                <button
-                  key={name}
-                  type="button"
-                  role="radio"
-                  aria-checked={city.toLowerCase() === name.toLowerCase()}
-                  className={`chip places-city-chip${hub ? " places-city-chip--hub" : ""}`}
-                  onClick={() => setCity(name)}
-                >
-                  {name}
-                </button>
-              );
-            })}
-          </div>
-          <p className="mt-3 text-sm text-muted">
-            <Link
-              href="/cities"
-              className="text-oxide underline decoration-oxide/40 underline-offset-4"
-            >
-              All cities →
-            </Link>
-            {" · "}
-            <Link
-              href="/west-africa"
-              className="underline decoration-ink/30 underline-offset-4 hover:text-oxide"
-            >
-              West Africa hub
-            </Link>
-          </p>
-        </div>
-
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.22em] text-lagoon">
-            Curated shortcuts
-          </p>
-          <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {SHORTCUTS.map((shortcut) => {
-              const on = shortcutOn === shortcut.id;
-              return (
-                <li key={shortcut.id}>
-                  <button
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => applyShortcut(shortcut.id)}
-                    className={`w-full border px-4 py-4 text-left transition-colors ${
-                      on
-                        ? "border-lagoon bg-lagoon text-chart"
-                        : "border-ink/15 bg-chart hover:border-oxide hover:text-oxide"
-                    }`}
-                  >
-                    <span className="block font-display text-xl leading-none tracking-tight">
-                      {shortcut.label}
-                    </span>
-                    <span
-                      className={`mt-2 block text-[11px] uppercase tracking-[0.14em] ${
-                        on ? "text-chart/80" : "text-muted"
-                      }`}
-                    >
-                      Places on file
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-
-        <div className="flex flex-col gap-3 border-t border-ink/10 pt-6 sm:flex-row sm:items-end sm:justify-between">
-          <label className="block max-w-sm flex-1">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-              Name
-            </span>
-            <input
-              type="search"
-              value={nameQuery}
+      <section aria-label="Filter places" className="mx-auto mt-8 w-full max-w-6xl px-5 md:px-8">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <label className="block">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Neighbourhood</span>
+            <select
+              className={selectClass}
+              value={neighbourhood}
               onChange={(event) => {
-                setNameQuery(event.target.value);
+                replaceParams((next) => {
+                  if (event.target.value) next.set("neighbourhood", event.target.value);
+                  else next.delete("neighbourhood");
+                  if (event.target.value) next.set("city", "Lagos");
+                });
                 setVisibleCount(pageSize);
               }}
-              placeholder="Narrow by name"
-              className="ledger-input mt-2"
-              autoComplete="off"
+            >
+              <option value="">All neighbourhoods</option>
+              {lagosNeighbourhoods.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Category</span>
+            <select
+              className={selectClass}
+              value={categories.length === 1 ? categories[0] : categories.join(",")}
+              onChange={(event) => {
+                const value = event.target.value;
+                const group = CATEGORY_GROUPS.find((item) => item.categories.join(",") === value || item.categories[0] === value);
+                replaceParams((next) => {
+                  next.delete("category");
+                  if (group) {
+                    for (const name of group.categories) next.append("category", name);
+                  } else if (value) {
+                    next.append("category", value);
+                  }
+                });
+                setVisibleCount(pageSize);
+              }}
+            >
+              <option value="">All categories</option>
+              {CATEGORY_GROUPS.map((group) => (
+                <option key={group.id} value={group.categories.join(",")}>
+                  {group.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Budget tier</span>
+            <select
+              className={selectClass}
+              value={budget}
+              onChange={(event) => {
+                replaceParams((next) => {
+                  if (event.target.value) next.set("budget", event.target.value);
+                  else next.delete("budget");
+                });
+                setVisibleCount(pageSize);
+              }}
+            >
+              <option value="">Any tier on file</option>
+              <option value="₦">₦</option>
+              <option value="₦₦">₦₦</option>
+              <option value="₦₦₦">₦₦₦</option>
+            </select>
+          </label>
+          <label className="block">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Vibe / search</span>
+            <input
+              type="search"
+              defaultValue={vibe}
+              placeholder="Name, area or category"
+              className={selectClass}
+              onChange={(event) => {
+                replaceParams((next) => {
+                  if (event.target.value.trim()) next.set("q", event.target.value.trim());
+                  else next.delete("q");
+                });
+                setVisibleCount(pageSize);
+              }}
             />
           </label>
-          {filtersOn ? (
-            <button
-              type="button"
-              onClick={clearFilters}
-              className="text-[11px] uppercase tracking-[0.16em] text-oxide underline decoration-oxide/40 underline-offset-4"
-            >
-              Clear filters
-            </button>
-          ) : null}
         </div>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <label className="block">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">City</span>
+            <select
+              className={selectClass}
+              value={city}
+              onChange={(event) => {
+                replaceParams((next) => {
+                  if (event.target.value) next.set("city", event.target.value);
+                  else next.delete("city");
+                });
+                setVisibleCount(pageSize);
+              }}
+            >
+              <option value="">All cities</option>
+              {cityOptions.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Country</span>
+            <select
+              className={selectClass}
+              value={country}
+              onChange={(event) => {
+                replaceParams((next) => {
+                  if (event.target.value) next.set("country", event.target.value);
+                  else next.delete("country");
+                  next.delete("city");
+                });
+                setVisibleCount(pageSize);
+              }}
+            >
+              <option value="">All countries</option>
+              {countryOptions.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        {filtersOn ? (
+          <button
+            type="button"
+            onClick={() => {
+              router.replace(pathname, { scroll: false });
+              setVisibleCount(pageSize);
+            }}
+            className="mt-4 text-[11px] uppercase tracking-[0.16em] text-oxide underline decoration-oxide/40 underline-offset-4"
+          >
+            Clear filters
+          </button>
+        ) : null}
       </section>
 
-      <section
-        aria-label="Place listings"
-        className="places-directory-results mx-auto mt-10 w-full max-w-6xl px-5 pb-16 md:px-8 md:pb-20"
-      >
-        {placesState.status === "loading" ? (
-          <LoadingLines label="Loading places" />
-        ) : null}
-        {placesState.status === "error" ? (
-          <ErrorNote
-            message="The place list did not load. The directory is still the one on this site."
-            onRetry={placesState.retry}
-          />
-        ) : null}
-
-        {placesState.status === "ready" ? (
-          <div>
-            {matched.length === 0 ? (
-              <EmptyList href="/list#submit-place" cta="List a place">
-                Nothing matches this browse. Clear filters or try another city or category.
-              </EmptyList>
-            ) : (
-              <>
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brass">
-                  {placesFilterCountLine(matched.length, categories)}
-                </p>
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                  {pageRows.map((place) => (
-                    <PlaceCard key={placeKey(place)} place={place} />
-                  ))}
-                </div>
-                <LoadMoreBar
-                  shown={visibleCount}
-                  total={matched.length}
-                  hasMore={hasMore}
-                  onMore={() => setVisibleCount((count) => count + pageSize)}
-                />
-              </>
-            )}
-          </div>
-        ) : null}
-
-        <p className="mt-12 max-w-2xl border-t border-ink/10 pt-8 text-sm leading-7 text-muted">
-          For unreviewed map points, try{" "}
-          <Link
-            href="/explore"
-            className="underline decoration-ink/30 underline-offset-4 hover:text-oxide"
-          >
-            Explore map search
-          </Link>
-          . Organiser booking links leave dirtydecember.info.
-        </p>
+      <section aria-label="Place listings" className="mx-auto mt-10 w-full max-w-6xl px-5 pb-8 md:px-8">
+        {matched.length === 0 ? (
+          <EmptyList href="/list#submit-place" cta="List a place">
+            Nothing matches this browse. Clear filters or try another city or category.
+          </EmptyList>
+        ) : (
+          <>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brass">
+              {matched.length} {matched.length === 1 ? "place" : "places"}
+            </p>
+            <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {pageRows.map((place) => (
+                <PlaceCard key={place.slug} place={place} />
+              ))}
+            </div>
+            <LoadMoreBar
+              shown={visibleCount}
+              total={matched.length}
+              hasMore={matched.length > visibleCount}
+              onMore={() => setVisibleCount((count) => count + pageSize)}
+            />
+          </>
+        )}
       </section>
     </div>
   );

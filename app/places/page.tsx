@@ -4,16 +4,11 @@ import { Breadcrumbs } from "../components/breadcrumbs";
 import { JsonLd } from "../components/json-ld";
 import { StayPartners } from "../components/partner-modules";
 import { PlacesDirectory } from "../components/places-directory";
-import {
-  CarHireVisitorBlock,
-  EventsVisitorEntry,
-  FindAStayOutbound,
-  VisitorCategoryHub,
-} from "../components/visitor-category-entry";
-import { VisitorNextActions } from "../components/visitor-next-actions";
+import { CarHireVisitorBlock, EventsVisitorEntry } from "../components/visitor-category-entry";
 import { LoadingLines } from "../components/states";
 import { breadcrumbJsonLd } from "../jsonld";
 import { livePlacesOnFile } from "../live-directory";
+import { quietDisclosure } from "../quiet-disclosure";
 import { pageMetadata } from "../site";
 
 export const metadata = pageMetadata({
@@ -59,13 +54,8 @@ async function PlacesPageBody() {
         />
       </div>
 
-      {/* Crawlable index — always in HTML for search and answer engines */}
-      <section
-        aria-label="Organiser pages on file"
-        className="mx-auto w-full max-w-6xl px-5 pb-2 md:px-8"
-      >
-<h1 className="sr-only">Hotels, restaurants, clubs and places in Lagos, Accra, Abuja, Abidjan and West Africa</h1>
-        <h2 className="sr-only">Organiser pages on file</h2>
+      <section aria-label="Organiser pages on file" className="mx-auto w-full max-w-6xl px-5 pb-2 md:px-8">
+        <h1 className="sr-only">Hotels, restaurants, clubs and places in Lagos, Accra, Abuja, Abidjan and West Africa</h1>
         <ul className="sr-only">
           {crawlPlaces.map((place) => (
             <li key={place.slug}>
@@ -77,25 +67,7 @@ async function PlacesPageBody() {
             </li>
           ))}
         </ul>
-        <p className="sr-only">
-          <Link href="/cities">Cities</Link>
-          {" · "}
-          <Link href="/west-africa">West Africa</Link>
-          {" · "}
-          <Link href="/explore">Explore map search</Link>
-          {" · "}
-          <Link href="/list">List a place</Link>
-        </p>
       </section>
-
-      <div className="mx-auto w-full max-w-6xl space-y-10 px-5 md:px-8">
-        <VisitorNextActions className="mt-8" heading="Plan next" />
-        <VisitorCategoryHub />
-        <StayPartners placement="places-hub" />
-        <FindAStayOutbound />
-        <CarHireVisitorBlock />
-        <EventsVisitorEntry />
-      </div>
 
       <Suspense
         fallback={
@@ -104,8 +76,20 @@ async function PlacesPageBody() {
           </div>
         }
       >
-        <PlacesDirectory />
+        <PlacesDirectory places={crawlPlaces} />
       </Suspense>
+
+      <div className="mx-auto w-full max-w-6xl space-y-8 px-5 pb-16 md:px-8">
+        <StayPartners placement="places-hub" />
+        <CarHireVisitorBlock />
+        <EventsVisitorEntry />
+        <p className="max-w-xl text-sm leading-7 text-muted">
+          {quietDisclosure}{" "}
+          <Link href="/disclosure" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+            Disclosure
+          </Link>
+        </p>
+      </div>
     </main>
   );
 }
