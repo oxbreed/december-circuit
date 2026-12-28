@@ -28,14 +28,29 @@ const VIATOR_PID_DEFAULT = "P00333160";
 const VIATOR_MCID_DEFAULT = "66722";
 
 /**
- * Public CJ deep-link params from the CJ dashboard (27 Nov 2026): website PID
- * 101934385 (Dirty December, Active) and text-link 11916287 ('Secret Deals',
- * dest http://www.booking.com/index.html) for advertiser 4347392 Booking.com
- * MEA, with deep linking enabled. Env vars override; an explicitly empty env
- * var blanks the default.
+ * Public CJ deep-link params for Booking.com MEA: website PID 101934385
+ * (Dirty December, Active) and text-link 15734197. Env vars override; an
+ * explicitly empty env var blanks the default.
+ *
+ * Lagos stay CTAs use the verified MEA deep links below. Other cities keep a
+ * first-party-built Booking.com search wrapped in the same CJ click IDs.
  */
 const BOOKING_CJ_PID_DEFAULT = "101934385";
-const BOOKING_CJ_LINK_ID_DEFAULT = "11916287";
+const BOOKING_CJ_LINK_ID_DEFAULT = "15734197";
+
+/** Exact verified CJ Booking.com MEA Lagos deep links (PID 101934385, link 15734197). */
+const BOOKING_LAGOS_DEEP_LINKS = {
+  lagos:
+    "https://www.kqzyfj.com/click-101934385-15734197?url=https%3A%2F%2Fwww.booking.com%2Fcity%2Fng%2Flagos.html",
+  victoriaIsland:
+    "https://www.anrdoezrs.net/click-101934385-15734197?url=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DVictoria%2BIsland%252C%2BLagos%252C%2BNigeria",
+  lekki:
+    "https://www.dpbolvw.net/click-101934385-15734197?url=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DLekki%252C%2BLagos%252C%2BNigeria",
+  ikoyi:
+    "https://www.jdoqocy.com/click-101934385-15734197?url=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DIkoyi%252C%2BLagos%252C%2BNigeria",
+  beach:
+    "https://www.dpbolvw.net/click-101934385-15734197?url=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DLagos%2BBeach%2BResort%252C%2BNigeria",
+} as const;
 
 function env(name: string) {
   const value = process.env[name]?.trim();
@@ -109,6 +124,73 @@ function bookingSearch(query: GoQuery) {
   return url;
 }
 
+function bookingContext(query: GoQuery) {
+  return [query.placement, query.category, query.name, query.area, query.city, query.country]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+}
+
+function isLagosBookingQuery(query: GoQuery, context: string) {
+  const city = (query.city ?? "").trim().toLowerCase();
+  if (city && city !== "lagos") return false;
+  if (city === "lagos") return true;
+  return !context || /\blagos\b/.test(context);
+}
+
+/** Pick a verified Lagos MEA deep link from placement, stay name, area, or city. */
+function lagosBookingDeepLink(query: GoQuery) {
+  const context = bookingContext(query);
+  if (!isLagosBookingQuery(query, context)) return null;
+
+  const placement = (query.placement ?? "").toLowerCase();
+  const category = (query.category ?? "").toLowerCase();
+  if (
+    placement.includes("lagos-resorts") ||
+    category.includes("beach resort") ||
+    /\bbeach resorts?\b/.test(context)
+  ) {
+    return BOOKING_LAGOS_DEEP_LINKS.beach;
+  }
+
+  const victoriaIsland = /\bvictoria island\b/.test(context);
+  const lekki = /\blekki\b/.test(context);
+  const ikoyi = /\bikoyi\b/.test(context);
+  const neighborhoodHits = Number(victoriaIsland) + Number(lekki) + Number(ikoyi);
+  if (neighborhoodHits === 1) {
+    if (victoriaIsland) return BOOKING_LAGOS_DEEP_LINKS.victoriaIsland;
+    if (lekki) return BOOKING_LAGOS_DEEP_LINKS.lekki;
+    return BOOKING_LAGOS_DEEP_LINKS.ikoyi;
+  }
+
+  return BOOKING_LAGOS_DEEP_LINKS.lagos;
+}
+
+function bookingCjClick(pid: string, linkId: string, query: GoQuery) {
+  const verified = lagosBookingDeepLink(query);
+  let click: URL;
+  if (verified) {
+    click = new URL(verified);
+    if (pid !== BOOKING_CJ_PID_DEFAULT || linkId !== BOOKING_CJ_LINK_ID_DEFAULT) {
+      click.pathname = `/click-${pid}-${linkId}`;
+    }
+  } else {
+    const dest = bookingSearch(query);
+    click = new URL(`https://www.dpbolvw.net/click-${pid}-${linkId}`);
+    click.searchParams.set("url", dest.toString());
+  }
+  const sid = cjSid(query.placement);
+  if (sid) click.searchParams.set("sid", sid);
+  return click;
+}
+
+function bookingAidDestination(query: GoQuery) {
+  const verified = lagosBookingDeepLink(query);
+  if (!verified) return bookingSearch(query);
+  const dest = new URL(verified).searchParams.get("url");
+  return dest ? new URL(dest) : bookingSearch(query);
+}
+
 const builders: Record<PartnerSlug, (query: GoQuery) => Built> = {
   "tripcom-hotels": (query) => tripCom("https://www.trip.com/hotels/list", query, true),
   "tripcom-flights": (query) => tripCom("https://www.trip.com/flights/", query, false),
@@ -121,16 +203,12 @@ const builders: Record<PartnerSlug, (query: GoQuery) => Built> = {
     return { url, earning: Boolean(cid) };
   },
   booking: (query) => {
-    const dest = bookingSearch(query);
     const pid = cjNumericId(envOrDefault("BOOKING_CJ_PID", BOOKING_CJ_PID_DEFAULT));
     const linkId = cjNumericId(envOrDefault("BOOKING_CJ_LINK_ID", BOOKING_CJ_LINK_ID_DEFAULT));
     if (pid && linkId) {
-      const click = new URL(`https://www.dpbolvw.net/click-${pid}-${linkId}`);
-      click.searchParams.set("url", dest.toString());
-      const sid = cjSid(query.placement);
-      if (sid) click.searchParams.set("sid", sid);
-      return { url: click, earning: true };
+      return { url: bookingCjClick(pid, linkId, query), earning: true };
     }
+    const dest = bookingAidDestination(query);
     const aid = env("BOOKING_AID");
     if (aid) dest.searchParams.set("aid", aid);
     return { url: dest, earning: Boolean(aid) };

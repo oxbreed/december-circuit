@@ -11,9 +11,9 @@ import {
 } from "../../outbound-clicks";
 
 /**
- * First-party affiliate redirect: /go/<partner>?city=&country=&name=&from=
+ * First-party affiliate redirect: /go/<partner>?city=&country=&name=&area=&category=&from=
  * 302s to the partner's search page. Affiliate IDs are added server-side from
- * env vars only. The destination host is fixed per partner (no open redirect).
+ * env vars only. Destinations are built from first-party query fields (no open redirect).
  */
 export async function GET(
   request: NextRequest,
@@ -33,6 +33,8 @@ export async function GET(
     city: clip(search.get("city"), 80) ?? undefined,
     country: clip(search.get("country"), 80) ?? undefined,
     name: clip(search.get("name"), 120) ?? undefined,
+    area: clip(search.get("area"), 80) ?? undefined,
+    category: clip(search.get("category"), 40) ?? undefined,
     placement: placement ?? undefined,
   };
   const { url, earning } = partnerDestination(partner, query);

@@ -57,6 +57,10 @@ export type GoQuery = {
   country?: string;
   /** A listed stay name, for a hotel-specific search. */
   name?: string;
+  /** Neighbourhood or street on a listed stay, used to pick a Lagos Booking.com deep link. */
+  area?: string;
+  /** Listed stay category, e.g. "Beach resorts". */
+  category?: string;
   /** Where on the site the link sits (logged with the click), e.g. "guide-stay". */
   placement?: string;
 };
@@ -67,6 +71,8 @@ export function goHref(slug: PartnerSlug, query: GoQuery = {}) {
   if (query.city) params.set("city", query.city);
   if (query.country) params.set("country", query.country);
   if (query.name) params.set("name", query.name);
+  if (query.area) params.set("area", query.area);
+  if (query.category) params.set("category", query.category);
   if (query.placement) params.set("from", query.placement);
   const qs = params.toString();
   return qs ? `/go/${slug}?${qs}` : `/go/${slug}`;
