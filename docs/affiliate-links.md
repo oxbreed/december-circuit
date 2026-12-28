@@ -29,10 +29,10 @@
 - `/guide#on` — Viator tours for Lagos, Accra, Calabar.
 - `/places` — stays module in the hub.
 - `/place/<slug>` — for Hotels and Short-stay: partner searches for that stay's name.
-- `/guide#arrive` — Saily eSIM and Wise travel-money cards after the airport searches.
+- `/guide#arrive` — bilingual Saily eSIM and Wise showcase after the airport searches, using the official partner banners and Saily device images.
 - `/flights#book` — Trip.com and Expedia flights next to the Google Flights board, then Saily and Wise, then a stays module.
 - Plan your trip on `/` — Expedia flights plus Saily and Wise pills, then the travel essentials cards.
-- Travel Partners strip on `/` — Expedia, Booking.com, Wise, and Saily cards after Plan your trip.
+- Travel Partners strip on `/` — Expedia, Booking.com, Wise, and Saily cards after Plan your trip, with the official Saily wordmark and an English | Français switcher.
 - `/visa` — Saily and Wise after the visa notes.
 - `/events/<slug>` — for Lagos, Accra, Calabar events: hotels and tours in that city.
 - `/guides/where-to-stay-lagos-december` — new guide page.
