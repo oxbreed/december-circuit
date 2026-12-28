@@ -56,20 +56,20 @@ function paymentLink(value: string | undefined, hosts: readonly string[]) {
 
 const offers = [
   {
-    title: "Featured slot",
-    body: "Your event or business shown in the featured spot on the events hub, and a Featured badge on your event card and event page. Labelled “Featured · Paid placement”.",
+    title: "Verified Claim (Free)",
+    body: "Ask us to check or correct a sourced listing already on file. Claiming a venue does not buy ranking, reviews or a badge. Use List an event or place, or write to partners@dirtydecember.info.",
   },
   {
-    title: "Sponsored story",
-    body: "A short labelled story about your event or venue, written from the facts you supply and checked before it goes live.",
+    title: "Featured Venue",
+    body: "Introductory labelled placement for a restaurant, hotel, beach resort or hangout. Shown as a paid placement after a written quote. Listing a sourced place stays free.",
   },
   {
-    title: "Monthly Lagos featured slot",
-    body: "A labelled monthly slot for a Lagos restaurant, beach resort or hangout on the year-round Lagos guides. Quoted by email. Listing a sourced place stays free.",
+    title: "Category / Neighbourhood Sponsor",
+    body: "Introductory sponsor line on a category or Lagos neighbourhood hub. The directory stays independent: a sponsor cannot invent reviews, prices or venue facts.",
   },
   {
-    title: "Tracked ticket link",
-    body: "Your ticket button counts clicks from this site so you can see what it sends you. If your ticket platform supports a partner or referral code, we can use it.",
+    title: "Featured event slot",
+    body: "Your event in the featured spot on the events hub, with a Featured badge. Labelled “Featured · Paid placement”.",
   },
 ] as const;
 
@@ -103,17 +103,12 @@ async function GetFeaturedPageBody() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Get featured", path: "/get-featured" }])} />
       <p className="text-[11px] uppercase tracking-[0.28em] text-lagoon">For organisers &amp; businesses</p>
       <h1 className="mt-2 max-w-3xl font-display text-[2.15rem] leading-[0.95] tracking-tight sm:text-5xl md:text-6xl">
-        Get featured
+        Claim or feature your venue
       </h1>
       <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">
-        dirtydecember.info is a free directory of sourced December events, places, and travel
-        searches for visitors to Lagos, Accra, Calabar, and West Africa. Organisers and
-        businesses can pay for a labelled placement. Listing a sourced event or place stays free
-        at{" "}
-        <Link href="/list" className={link}>
-          List an event or place
-        </Link>
-        .
+        dirtydecember.info is an independent Lagos and West Africa directory. A sourced listing
+        stays free. Paid placements are labelled, quoted by email, and never change the facts on
+        a venue page. These introductory packages are enquiry-only.
       </p>
 
       <section className="mt-10">
@@ -143,7 +138,7 @@ async function GetFeaturedPageBody() {
           </li>
         </ol>
         <p className="mt-4 text-sm leading-7 text-muted">
-          There is no public rate card yet; every quote is written for your dates. Paid placements
+          Introductory packages are quoted by email; there is no checkout on this page. Paid placements
           never change an event’s sourced dates, venue, or facts. See the{" "}
           <Link href="/disclosure" className={link}>
             disclosure

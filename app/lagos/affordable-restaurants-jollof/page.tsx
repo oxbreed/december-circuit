@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { disclaimer } from "../../brand";
 import { JsonLd } from "../../components/json-ld";
 import {
   ComparisonTable,
@@ -89,7 +88,7 @@ export default function LagosRestaurantsPage() {
         lede={
           <>
             Filter Victoria Island, Lekki, Ikeja, Yaba and Surulere. Named rooms are restaurants
-            already listed on this directory. {disclaimer}
+            already listed on this directory.
           </>
         }
         currentPath={lagosRestaurantsPath}

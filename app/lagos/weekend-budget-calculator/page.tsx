@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { disclaimer } from "../../brand";
 import { JsonLd } from "../../components/json-ld";
 import { LagosBudgetCalculator } from "../../components/lagos-budget-calculator";
 import {
@@ -68,8 +67,7 @@ export default function LagosBudgetCalculatorPage() {
         lede={
           <>
             Choose 1–14 days, Mainland, Island or both, a vibe tier, and the activities you
-            actually want. The total is a planning estimate in naira, pounds and dollars.{" "}
-            {disclaimer}
+            actually want. The total is a planning estimate in naira, pounds and dollars.
           </>
         }
         currentPath={lagosCalculatorPath}

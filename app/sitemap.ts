@@ -69,6 +69,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/lagos/beach-resorts-weekend-getaways", changeFrequency: "weekly", priority: 0.91 },
     { path: "/lagos/birthday-date-night-hangouts", changeFrequency: "weekly", priority: 0.9 },
     { path: "/lagos/weekend-budget-calculator", changeFrequency: "weekly", priority: 0.92 },
+    { path: "/lagos/victoria-island", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/lagos/ikoyi", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/lagos/lekki", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/lagos/mainland", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/accra", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/abuja", changeFrequency: "weekly", priority: 0.88 },
     ...bilingualGuidePaths.map((path) => ({ path })),
     { path: "/visa", changeFrequency: "monthly", priority: 0.88 },
     ...visaCheck().nationalityPages.map((page) => ({
@@ -114,13 +120,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     // Thin cities (fewer than 3 verified records) stay noindex and out of the sitemap.
     ...citiesOnFile(events)
-      .filter((city) => !cityIsThin(city))
+      .filter((city) => !cityIsThin(city) && city.slug !== "lagos" && city.slug !== "accra" && city.slug !== "abuja")
       .map((city) => ({
         path: `/cities/${city.slug}`,
         changeFrequency: "weekly" as const,
         priority: 0.8,
       })),
-    // Thin places (no area, detail or coordinates) are noindex, so they stay out of the sitemap.
+    // Thin stubs stay noindex and out of the sitemap. Hub-city listings with a sourced URL are included.
     ...places
       .filter((place) => !placeIsThin(place))
       .map((place) => ({

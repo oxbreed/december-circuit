@@ -45,6 +45,12 @@ test("year-round Lagos snippets stay in the fitted title and description range",
     "/lagos/beach-resorts-weekend-getaways",
     "/lagos/birthday-date-night-hangouts",
     "/lagos/weekend-budget-calculator",
+    "/lagos/victoria-island",
+    "/lagos/ikoyi",
+    "/lagos/lekki",
+    "/lagos/mainland",
+    "/accra",
+    "/abuja",
   ]) {
     const snippet = staticSeo[path];
     assert.ok(snippet, path);

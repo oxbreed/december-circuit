@@ -1,42 +1,41 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { disclaimer } from "../brand";
 import {
   lagosCalculatorPath,
   lagosGuideIndex,
   lagosHubPath,
   PRICE_BANDS_CHECKED,
 } from "../lagos-guides";
+import { lagosNeighbourhoods } from "../lagos-neighbourhoods";
+import { quietDisclosure } from "../quiet-disclosure";
 import { Breadcrumbs } from "./breadcrumbs";
 
 export const lagosLink =
   "underline decoration-ink/30 underline-offset-4 hover:text-oxide";
 
 export function LagosGuideNav({ currentPath }: { currentPath?: string }) {
+  const pills = [
+    { href: lagosHubPath, label: "Lagos hub" },
+    ...lagosNeighbourhoods.map((item) => ({ href: item.path, label: item.name })),
+    ...lagosGuideIndex.map((guide) => ({ href: guide.path, label: guide.kicker })),
+    { href: "/guides/lagos-december-2026", label: "December" },
+    { href: "/events?city=Lagos", label: "Events" },
+  ];
   return (
     <nav
       aria-label="Year-round Lagos guides"
-      className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm leading-6"
+      className="chip-row -mx-5 mt-6 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
     >
-      <Link href={lagosHubPath} className={lagosLink} aria-current={currentPath === lagosHubPath ? "page" : undefined}>
-        Lagos year-round hub
-      </Link>
-      {lagosGuideIndex.map((guide) => (
+      {pills.map((item) => (
         <Link
-          key={guide.path}
-          href={guide.path}
-          aria-current={currentPath === guide.path ? "page" : undefined}
-          className={lagosLink}
+          key={item.href}
+          href={item.href}
+          aria-current={currentPath === item.href ? "page" : undefined}
+          className="chip shrink-0"
         >
-          {guide.title}
+          {item.label}
         </Link>
       ))}
-      <Link href="/guides/lagos-december-2026" className={lagosLink}>
-        Lagos December 2026
-      </Link>
-      <Link href="/events?city=Lagos" className={lagosLink}>
-        Lagos events
-      </Link>
     </nav>
   );
 }
@@ -69,7 +68,12 @@ export function LagosGuideShell({
       <p className="mt-5 max-w-2xl text-base leading-7 text-muted">{lede}</p>
       <LagosGuideNav currentPath={currentPath} />
       {children}
-      <p className="mt-12 max-w-2xl text-sm leading-7 text-muted">{disclaimer}</p>
+      <p className="mt-12 max-w-2xl text-sm leading-7 text-muted">
+        {quietDisclosure}{" "}
+        <Link href="/disclosure" className={lagosLink}>
+          Disclosure
+        </Link>
+      </p>
     </main>
   );
 }

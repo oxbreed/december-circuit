@@ -14,7 +14,8 @@ function rideAppLinks() {
   for (const market of rideHailMarkets) {
     for (const app of market.apps) {
       if (!hubApps.includes(app.name as (typeof hubApps)[number])) continue;
-      if (seen.has(app.url)) continue;
+      if (seen.has(app.name) || seen.has(app.url)) continue;
+      seen.add(app.name);
       seen.add(app.url);
       links.push({ name: app.name, url: app.url });
     }

@@ -57,6 +57,8 @@ export function heritageItineraryFor(slug: string) {
 }
 
 export function heritageItineraryHref(itinerary: HeritageItinerary) {
+  if (itinerary.citySlug === "lagos") return "/lagos#heritage-itinerary";
+  if (itinerary.citySlug === "accra") return "/accra#heritage-itinerary";
   return `/cities/${itinerary.citySlug}#heritage-itinerary`;
 }
 

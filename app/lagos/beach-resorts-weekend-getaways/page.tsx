@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { disclaimer } from "../../brand";
 import { JsonLd } from "../../components/json-ld";
 import {
   ComparisonTable,
@@ -89,7 +88,7 @@ export default function LagosResortsPage() {
         lede={
           <>
             Listed Lagos beaches and resorts, day-pass planning bands, and labelled hotel
-            searches. Landmark Beach is closed and is not offered as a day out. {disclaimer}
+            searches. Landmark Beach is closed and is not offered as a day out.
           </>
         }
         currentPath={lagosResortsPath}

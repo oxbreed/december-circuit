@@ -5,6 +5,7 @@ import {
   commissionLabel,
   goHref,
   partners,
+  optionalStayPartnerSlugs,
   stayPartnerSlugs,
   type PartnerSlug,
 } from "../affiliate-partners";
@@ -32,6 +33,13 @@ export const seasonCities: readonly CityRef[] = [
 
 function anyEarning(slugs: readonly PartnerSlug[]) {
   return slugs.some((slug) => partnerEarning(slug));
+}
+
+function liveStayPartnerSlugs() {
+  return [
+    ...stayPartnerSlugs,
+    ...optionalStayPartnerSlugs.filter((slug) => partnerEarning(slug)),
+  ];
 }
 
 export function PartnerDisclosure({ earning, className = "mt-4" }: { earning: boolean; className?: string }) {
@@ -99,14 +107,15 @@ export function StayPartners({
   heading?: string;
   className?: string;
 }) {
-  const earning = anyEarning(stayPartnerSlugs);
+  const slugs = liveStayPartnerSlugs();
+  const earning = anyEarning(slugs);
   return (
     <aside aria-label="Hotel search on partner sites" className={`${className} border border-ink/15 bg-chart px-5 py-6 md:px-6`}>
       <p className="text-[11px] uppercase tracking-[0.22em] text-lagoon">{earning ? "Partner links" : "Outbound search"}</p>
       <h3 className="mt-2 font-display text-2xl leading-none tracking-tight md:text-3xl">{heading}</h3>
       <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-        Each link opens that site’s own hotel search for the city. Prices, availability, and
-        booking are on their site, not here.
+        Compare live partner searches for the city. Prices, availability, and booking are on
+        their site, not here. Extra partners appear only when a verified campaign id is set.
       </p>
       <div className="mt-2 grid gap-5">
         {cities.map((item) => (
@@ -114,7 +123,7 @@ export function StayPartners({
             <p className="mt-3 font-display text-xl leading-none tracking-tight">
               {item.city}, {item.country}
             </p>
-            <PartnerRow slugs={stayPartnerSlugs} city={item.city} country={item.country} placement={placement} />
+            <PartnerRow slugs={slugs} city={item.city} country={item.country} placement={placement} />
           </div>
         ))}
       </div>
@@ -139,16 +148,19 @@ export function ListedStayPartners({
   category?: string;
   placement: string;
 }) {
-  const earning = anyEarning(stayPartnerSlugs);
+  const slugs = liveStayPartnerSlugs();
+  const earning = anyEarning(slugs);
   return (
-    <section aria-label="Check this stay on partner sites" className="mt-10 border border-ink/15 bg-chart px-5 py-6">
-      <h2 className="font-display text-2xl tracking-tight">Check dates on partner sites</h2>
+    <section aria-label="Compare this stay on partner sites" className="mt-10 border border-ink/15 bg-chart px-5 py-6">
+      <p className="text-[11px] uppercase tracking-[0.22em] text-lagoon">Booking comparison</p>
+      <h2 className="mt-2 font-display text-2xl tracking-tight">Compare dates on partner sites</h2>
       <p className="mt-2 text-sm leading-7 text-muted">
-        Searches for “{name}” in {city}. The stay may or may not be listed there; prices and
-        availability are on their site, not here.
+        Searches for “{name}” in {city}. Booking.com uses the verified MEA deep link. Other
+        partners appear only when their campaign is live. The stay may or may not be listed
+        there; prices and availability are on their site, not here.
       </p>
       <PartnerRow
-        slugs={stayPartnerSlugs}
+        slugs={slugs}
         name={name}
         city={city}
         country={country}

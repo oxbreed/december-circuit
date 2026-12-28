@@ -14,6 +14,9 @@ export async function VisitorReviews({ kind, slug, open = true }: { kind: Listin
     user ? db.from("listing_reviews").select("body,score,status,revision").eq("subject_kind", kind)
       .eq("subject_slug", slug).eq("author_id", user.id).maybeSingle() : Promise.resolve(null),
   ]) : [null, null];
+  const publishedCount = published?.data?.length ?? 0;
+  // Hide the empty review box. Keep this component so published reviews still render.
+  if (!publishedCount) return null;
   return <section id="visitor-reviews" className="mt-9 scroll-mt-28 border-t border-ink/10 py-7" aria-labelledby="visitor-reviews-title">
     <h2 id="visitor-reviews-title" className="font-display text-3xl">Visitor reviews</h2>
     {published?.data?.length ? <ul className="mt-4 space-y-3">

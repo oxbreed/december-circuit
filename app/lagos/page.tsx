@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { disclaimer } from "../brand";
 import { JsonLd } from "../components/json-ld";
 import {
   ComparisonTable,
@@ -21,6 +20,9 @@ import {
   lagosGuideIndex,
   lagosHubPath,
 } from "../lagos-guides";
+import { lagosNeighbourhoods } from "../lagos-neighbourhoods";
+import { HeritageItinerary } from "../components/heritage-itinerary";
+import { heritageItineraryFor } from "../city-itineraries";
 import { pageMetadata } from "../site";
 
 export const metadata = pageMetadata({
@@ -64,7 +66,7 @@ export default function LagosYearRoundHubPage() {
         lede={
           <>
             Affordable restaurants and jollof spots, beach resorts, birthday hangouts, and a
-            shareable budget calculator. December events stay on the season pages. {disclaimer}
+            shareable budget calculator. December events stay on the season pages.
           </>
         }
         currentPath={lagosHubPath}
@@ -82,6 +84,27 @@ export default function LagosYearRoundHubPage() {
             Ikoyi and the lagoon — photo supplied for this site.
           </figcaption>
         </figure>
+
+        <section className="mt-12">
+          <h2 className="font-display text-3xl tracking-tight">Neighbourhood hubs</h2>
+          <ul className="mt-6 grid gap-4 md:grid-cols-2">
+            {lagosNeighbourhoods.map((hood) => (
+              <li key={hood.id}>
+                <Link
+                  href={hood.path}
+                  className="flex h-full flex-col border border-ink/15 bg-chart px-5 py-6 hover:border-oxide/40"
+                >
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-oxide">{hood.kicker}</span>
+                  <span className="mt-2 font-display text-3xl leading-none tracking-tight">{hood.name}</span>
+                  <span className="mt-3 flex-1 text-sm leading-7 text-muted">{hood.overview}</span>
+                  <span className="mt-4 text-[11px] uppercase tracking-[0.16em] text-oxide">Open hub →</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {heritageItineraryFor("lagos") ? <HeritageItinerary itinerary={heritageItineraryFor("lagos")!} /> : null}
 
         <section className="mt-12">
           <h2 className="font-display text-3xl tracking-tight">Start with a guide</h2>

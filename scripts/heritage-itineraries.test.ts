@@ -4,8 +4,8 @@ import { dakarHeritageGuide, heritageItineraries, heritageItineraryFor, heritage
 
 test("only Lagos and Accra feature authored itineraries with stable in-page links", () => {
   assert.deepEqual(heritageItineraries.map(heritageItineraryHref), [
-    "/cities/lagos#heritage-itinerary",
-    "/cities/accra#heritage-itinerary",
+    "/lagos#heritage-itinerary",
+    "/accra#heritage-itinerary",
   ]);
   assert.equal(heritageItineraryFor("lagos")?.citySlug, "lagos");
   assert.equal(heritageItineraryFor("accra")?.citySlug, "accra");

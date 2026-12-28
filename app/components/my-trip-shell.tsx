@@ -17,7 +17,7 @@ async function MyTripAccount() {
 export function MyTripShell() {
   return (
     <div className="min-w-0">
-      <h3 className="font-display text-2xl leading-none tracking-tight">Your saved trip</h3>
+      <h3 className="font-display text-2xl leading-none tracking-tight">My Lagos trip</h3>
       <article className={`mt-4 ${homeCard}`}>
         <div className="min-w-0 px-5 py-5">
           <p className="text-base leading-7 text-ink">Guest trip planning works in this browser.</p>

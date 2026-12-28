@@ -35,7 +35,13 @@ const nextConfig: NextConfig = {
     },
   },
   async redirects() {
-    return [...retiredEventRedirects, ...eventSlugRedirects];
+    return [
+      { source: "/cities/lagos", destination: "/lagos", permanent: true },
+      { source: "/cities/accra", destination: "/accra", permanent: true },
+      { source: "/cities/abuja", destination: "/abuja", permanent: true },
+      ...retiredEventRedirects,
+      ...eventSlugRedirects,
+    ];
   },
 };
 
