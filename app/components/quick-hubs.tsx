@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { partnerEarning } from "../affiliate-config";
+import { goHref } from "../affiliate-partners";
 import { homeCard } from "./home-section";
+import { PartnerLink } from "./tracked-link";
 
 const tripTools = [
   ["Visa and entry", "/visa"],
@@ -52,6 +55,16 @@ export function QuickHubs() {
             {label}
           </Link>
         ))}
+        <PartnerLink
+          href={goHref("expedia-flights", { city: "Lagos", country: "Nigeria", placement: "plan-your-trip" })}
+          partner="expedia-flights"
+          placement="plan-your-trip"
+          event="outbound_go"
+          earning={partnerEarning("expedia-flights")}
+          className="inline-flex min-h-11 items-center border border-ink/15 bg-chart px-4 text-sm font-medium hover:text-oxide"
+        >
+          Flights to Lagos on Expedia
+        </PartnerLink>
       </nav>
     </div>
   );

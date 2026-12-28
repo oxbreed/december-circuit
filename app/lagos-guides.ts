@@ -212,7 +212,7 @@ export const resortFaqs = [
   {
     question: "Do hotel links on this page earn a commission?",
     answer:
-      "Some hotel searches go through labelled partner links on Trip.com, Agoda and Booking.com. If a booking follows, this site may earn a commission. Prices and availability stay on the partner site. See the disclosure page.",
+      "Some hotel searches go through labelled partner links on Trip.com, Agoda, Booking.com and Expedia. If a booking follows, this site may earn a commission. Prices and availability stay on the partner site. See the disclosure page.",
   },
 ];
 

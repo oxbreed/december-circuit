@@ -13,7 +13,8 @@ import {
 /**
  * First-party affiliate redirect: /go/<partner>?city=&country=&name=&area=&category=&from=
  * 302s to the partner's search page. Affiliate IDs are added server-side from
- * env vars only. Destinations are built from first-party query fields (no open redirect).
+ * env vars or verified in-code defaults. Destinations are built from first-party
+ * query fields (no open redirect).
  */
 export async function GET(
   request: NextRequest,

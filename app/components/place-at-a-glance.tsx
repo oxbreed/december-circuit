@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { partnerEarning } from "../affiliate-config";
-import { goHref } from "../affiliate-partners";
+import { expediaStayAvailable, goHref } from "../affiliate-partners";
 import { cityHubPathForName } from "../city-hub-path";
 import { pinForName } from "../geo";
 import { lagosNeighbourhoods, lagosNeighbourhoodsFor } from "../lagos-neighbourhoods";
@@ -104,7 +104,27 @@ export function PlaceAtAGlance({ place }: { place: PlaceRecord }) {
           >
             Search Booking.com
           </PartnerLink>
-        ) : (
+        ) : null}
+        {stay && expediaStayAvailable(place.city) ? (
+          <PartnerLink
+            href={goHref("expedia", {
+              name: place.name,
+              city: place.city,
+              country: place.country,
+              area: place.area,
+              category: place.category,
+              placement: "place-glance",
+            })}
+            partner="expedia"
+            placement="place-glance"
+            event="stay_click"
+            earning={partnerEarning("expedia")}
+            className="inline-flex border border-ink/25 px-4 py-3 text-[11px] uppercase tracking-[0.16em] text-ink hover:border-oxide hover:text-oxide"
+          >
+            Search Expedia
+          </PartnerLink>
+        ) : null}
+        {stay ? null : (
           <a
             href={place.url}
             target="_blank"

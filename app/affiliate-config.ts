@@ -3,10 +3,10 @@ import { partners, type GoQuery, type PartnerSlug } from "./affiliate-partners";
 
 /**
  * Server-only partner destinations. Affiliate IDs come from env vars, with
- * in-code defaults for Trip.com, Viator, and Booking.com CJ (public deep-link
- * params). With no ID and no default, the redirect opens the partner's normal
- * public page and the click is logged as not earning — the site never claims a
- * commission it is not set up to receive.
+ * in-code defaults for Trip.com, Viator, Booking.com CJ, and Expedia Group
+ * (public deep-link params). With no ID and no default, the redirect opens the
+ * partner's normal public page and the click is logged as not earning — the
+ * site never claims a commission it is not set up to receive.
  *
  * Env vars (all optional, names only in .env.example):
  * - TRIPCOM_ALLIANCE_ID + TRIPCOM_SID — override the Trip.com defaults below
@@ -17,8 +17,8 @@ import { partners, type GoQuery, type PartnerSlug } from "./affiliate-partners";
  * - BOOKING_AID — Booking.com direct affiliate id (used only when CJ IDs are
  *   not present)
  * - VIATOR_PID + VIATOR_MCID — override the Viator defaults below
- * - EXPEDIA_CAMREF or EXPEDIA_AFFILIATE_ID — Expedia / Impact campaign id.
- *   No default. Stay comparison slots hide Expedia until one of these is set.
+ * - Expedia Group Travel Creator Hub links are the verified defaults below.
+ *   `/go/expedia` and `/go/expedia-flights` redirect to those URLs verbatim.
  */
 
 /** Public Trip.com params for the Oxbreed Management Ltd site. Env vars override. */
@@ -52,6 +52,27 @@ const BOOKING_LAGOS_DEEP_LINKS = {
     "https://www.jdoqocy.com/click-101934385-15734197?url=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DIkoyi%252C%2BLagos%252C%2BNigeria",
   beach:
     "https://www.dpbolvw.net/click-101934385-15734197?url=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DLagos%2BBeach%2BResort%252C%2BNigeria",
+} as const;
+
+/**
+ * Exact verified Expedia Group Travel Creator Hub affiliate URLs.
+ * Do not alter camref, creativeref, or adref, and do not append extra params.
+ */
+const EXPEDIA_VERIFIED_LINKS = {
+  lagos:
+    "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FLagos-Hotels.d2115.Travel-Guide-Hotels&camref=1110lTANM&creativeref=1100l68075&adref=PZXnRdXdg1",
+  victoriaIsland:
+    "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FVictoria-Island-Hotels.d6354406.Travel-Guide-Hotels&camref=1110lTANM&creativeref=1100l68075&adref=PZue9RliJ5",
+  lekki:
+    "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FLekki-Hotels.d6354403.Travel-Guide-Hotels&camref=1110lTANM&creativeref=1100l68075&adref=PZdByxoQm_",
+  ikoyi:
+    "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FIkoyi-Lagos-Hotels.0-n6354407-0.Travel-Guide-Filter-Hotels&camref=1110lTANM&creativeref=1100l68075&adref=PZz2P2e2cv",
+  flightsLos:
+    "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FCheap-Flights-To-Lagos.d2115.Travel-Guide-Flights&camref=1110lTANM&creativeref=1100l68075&adref=PZou0XwteM",
+  accra:
+    "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FAccra-Hotels.d280.Travel-Guide-Hotels&camref=1110lTANM&creativeref=1100l68075&adref=PZaPDwpnbP",
+  abuja:
+    "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FAbuja-Hotels.d275.Travel-Guide-Hotels&camref=1110lTANM&creativeref=1100l68075&adref=PZJrJXGGel",
 } as const;
 
 function env(name: string) {
@@ -140,6 +161,38 @@ function bookingContext(query: GoQuery) {
     .toLowerCase();
 }
 
+function lagosNeighbourhoodExpediaLink(context: string) {
+  const victoriaIsland = /\bvictoria island\b|\bvictoria-island\b/.test(context);
+  const lekki = /\blekki\b/.test(context);
+  const ikoyi = /\bikoyi\b/.test(context);
+  const neighborhoodHits = Number(victoriaIsland) + Number(lekki) + Number(ikoyi);
+  if (neighborhoodHits === 1) {
+    if (victoriaIsland) return EXPEDIA_VERIFIED_LINKS.victoriaIsland;
+    if (lekki) return EXPEDIA_VERIFIED_LINKS.lekki;
+    return EXPEDIA_VERIFIED_LINKS.ikoyi;
+  }
+  return EXPEDIA_VERIFIED_LINKS.lagos;
+}
+
+/** Pick a verified Expedia hotel deep link from city, area, stay name, or placement. */
+function expediaStayDeepLink(query: GoQuery) {
+  const city = (query.city ?? "").trim().toLowerCase();
+  const context = bookingContext(query);
+
+  if (city === "accra") return EXPEDIA_VERIFIED_LINKS.accra;
+  if (city === "abuja") return EXPEDIA_VERIFIED_LINKS.abuja;
+  if (city === "lagos") return lagosNeighbourhoodExpediaLink(context);
+  if (city) return null;
+
+  if (/\baccra\b/.test(context) && !/\blagos\b/.test(context)) {
+    return EXPEDIA_VERIFIED_LINKS.accra;
+  }
+  if (/\babuja\b/.test(context) && !/\blagos\b/.test(context)) {
+    return EXPEDIA_VERIFIED_LINKS.abuja;
+  }
+  return lagosNeighbourhoodExpediaLink(context);
+}
+
 function isLagosBookingQuery(query: GoQuery, context: string) {
   const city = (query.city ?? "").trim().toLowerCase();
   if (city && city !== "lagos") return false;
@@ -224,15 +277,18 @@ const builders: Record<PartnerSlug, (query: GoQuery) => Built> = {
     if (aid) dest.searchParams.set("aid", aid);
     return { url: dest, earning: Boolean(aid) };
   },
-  // Shown only when a verified Expedia / Impact campaign id is set. No default ID.
   expedia: (query) => {
+    const verified = expediaStayDeepLink(query);
+    if (verified) return { url: new URL(verified), earning: true };
     const url = new URL("https://www.expedia.com/Hotel-Search");
     const text = hotelSearchText(query);
     if (text) url.searchParams.set("destination", text);
-    const camref = env("EXPEDIA_CAMREF") ?? env("EXPEDIA_AFFILIATE_ID");
-    if (camref) url.searchParams.set("camref", camref);
-    return { url, earning: Boolean(camref) };
+    return { url, earning: false };
   },
+  "expedia-flights": () => ({
+    url: new URL(EXPEDIA_VERIFIED_LINKS.flightsLos),
+    earning: true,
+  }),
   // No GetYourGuide partner ID yet: a plain, unsponsored city search.
   getyourguide: (query) => {
     const url = new URL("https://www.getyourguide.com/s/");

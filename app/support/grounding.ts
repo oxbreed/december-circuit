@@ -43,7 +43,7 @@ About and privacy (one-liners)
 ${disclaimer}
 This site is an independent directory. A listing appears only when an organiser page or a named report confirms it.
 This site takes no payment from visitors and holds no bookings. A ticket link leaves this site. A flight row opens a search, not a fare or a seat.
-Some hotel, flight, and tour links (Trip.com, Agoda, Booking.com, Viator) are labelled partner links through /go/; if a visitor books through one, the site may earn a commission. Airbnb links are plain links. Details: /disclosure.
+Some hotel, flight, and tour links (Trip.com, Agoda, Booking.com, Expedia, Viator) are labelled partner links through /go/; if a visitor books through one, the site may earn a commission. Airbnb links are plain links. Details: /disclosure.
 Organisers and businesses can ask about a labelled paid placement (featured slot, sponsored story, tracked ticket link) at /get-featured or partners@dirtydecember.info. Quotes are by email; there is no public rate card.
 Outbound third-party ride apps are grouped by country for cities on file: Bolt and inDrive (Nigeria); Bolt, inDrive, Uber, and Yango (Ghana); Yango and Heetch (Côte d’Ivoire); Yango and Gozem (Cameroon); Gozem (Benin, Togo). Uber is not linked for Nigeria after its 2026 exit. Burkina Faso and Niger have no verified ride-app link yet. This site does not book rides or quote fares or ETAs.
 A newsletter is not offered yet, and no fare, ticket, or room is sold on this site.

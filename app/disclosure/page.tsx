@@ -34,7 +34,7 @@ export default function DisclosurePage() {
         <h2 className="pt-8 font-display text-3xl leading-none tracking-tight">Affiliate links</h2>
         <p>
           Partner links for hotel, flight, and tour searches (for example Trip.com, Agoda,
-          Booking.com, and Viator) go through a short first-party address that starts with{" "}
+          Booking.com, Expedia, and Viator) go through a short first-party address that starts with{" "}
           <code>/go/</code> and then open the partner’s own site. When this site has an affiliate
           account with that partner, the link carries our partner code and is labelled “We may
           earn a commission”. When it does not, the link is a plain search and is labelled as an
