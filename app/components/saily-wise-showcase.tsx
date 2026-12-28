@@ -15,6 +15,7 @@ const copy = {
     sailyCopy:
       "Travel eSIM data for Nigeria, Ghana, and West Africa. Skip the airport SIM queue and land with a working connection.",
     sailyCta: "Get Saily",
+    lagosSupport: "Lagos arrival notes",
     devices: "Saily on your device",
     ios: "iOS",
     android: "Android",
@@ -23,6 +24,7 @@ const copy = {
     wiseCopy:
       "A travel card and international transfers for USD, GBP, EUR, and NGN trips. Wise shows the exchange rate and fees on its own site before you send.",
     wiseCta: "Open Wise",
+    wiseSupport: "Victoria Island evening",
   },
   fr: {
     kicker: "Liens partenaires",
@@ -32,6 +34,7 @@ const copy = {
     sailyCopy:
       "Données eSIM pour le Nigeria, le Ghana et l’Afrique de l’Ouest. Évitez la file SIM à l’aéroport et arrivez déjà connecté.",
     sailyCta: "Obtenez Saily",
+    lagosSupport: "Notes d’arrivée à Lagos",
     devices: "Saily sur votre appareil",
     ios: "iOS",
     android: "Android",
@@ -40,6 +43,7 @@ const copy = {
     wiseCopy:
       "Une carte de voyage et des virements internationaux pour les trajets en USD, GBP, EUR et NGN. Wise affiche le taux et les frais sur son site avant l’envoi.",
     wiseCta: "Ouvrir Wise",
+    wiseSupport: "Soirée à Victoria Island",
   },
 } as const;
 
@@ -194,6 +198,29 @@ export function SailyWiseShowcase({
           </PartnerLink>
         </div>
         <div className="border-t border-ink/10 px-5 py-5 md:px-6">
+          <p className="text-[11px] uppercase tracking-[0.16em] text-muted">{text.lagosSupport}</p>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+            <li className="relative aspect-[16/9] overflow-hidden bg-ink">
+              <Image
+                src="/images/partners/saily-lagos-waterfront.jpg"
+                alt="Traveller on a Lagos waterfront balcony holding a phone"
+                fill
+                sizes="(max-width: 640px) 100vw, 480px"
+                className="object-cover object-center"
+              />
+            </li>
+            <li className="relative aspect-[16/9] overflow-hidden bg-ink">
+              <Image
+                src="/images/partners/saily-lagos-arrivals.jpg"
+                alt="Traveller leaving Lagos airport arrivals with a suitcase and phone"
+                fill
+                sizes="(max-width: 640px) 100vw, 480px"
+                className="object-cover object-center"
+              />
+            </li>
+          </ul>
+        </div>
+        <div className="border-t border-ink/10 px-5 py-5 md:px-6">
           <p className="text-[11px] uppercase tracking-[0.16em] text-lagoon">{text.devices}</p>
           <ul className="mt-4 grid gap-4 md:grid-cols-3">
             {devices.map((device) => (
@@ -234,6 +261,20 @@ export function SailyWiseShowcase({
             {text.wiseTitle}
           </h4>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">{text.wiseCopy}</p>
+          <figure className="mt-4">
+            <span className="relative block aspect-[21/9] overflow-hidden bg-ink">
+              <Image
+                src="/images/partners/wise-lagos-rooftop.jpg"
+                alt="Friends at a Victoria Island rooftop table at night"
+                fill
+                sizes="(max-width: 768px) 100vw, 1100px"
+                className="object-cover object-center"
+              />
+            </span>
+            <figcaption className="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted">
+              {text.wiseSupport}
+            </figcaption>
+          </figure>
         </div>
         <ul className="grid gap-4 px-5 pb-5 md:px-6">
           {wise.map((banner) => (
