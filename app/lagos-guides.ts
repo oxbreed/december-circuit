@@ -12,6 +12,34 @@ export const lagosCalculatorPath = "/lagos/weekend-budget-calculator";
 
 export const PRICE_BANDS_CHECKED = "27 December 2026";
 
+export const lagosHubPages = [
+  {
+    path: lagosHubPath,
+    kicker: "Hub",
+    title: "Lagos year-round hub",
+  },
+  {
+    path: lagosRestaurantsPath,
+    kicker: "Food",
+    title: "Affordable restaurants and jollof spots",
+  },
+  {
+    path: lagosResortsPath,
+    kicker: "Beaches",
+    title: "Beach resorts and weekend getaways",
+  },
+  {
+    path: lagosHangoutsPath,
+    kicker: "Nights out",
+    title: "Birthday, date night and group hangouts",
+  },
+  {
+    path: lagosCalculatorPath,
+    kicker: "Budget",
+    title: "Weekend and Detty December budget calculator",
+  },
+] as const;
+
 export const lagosGuideIndex = [
   {
     path: lagosRestaurantsPath,

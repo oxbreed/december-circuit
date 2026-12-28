@@ -16,6 +16,7 @@ const known: AdminSection[] = [
   "featured",
   "landmarks",
   "affiliates",
+  "traffic",
   "dashboard",
   "audit",
   "reviews",
@@ -30,6 +31,7 @@ export function parseAdminSection(
   const raw = Array.isArray(value) ? value[0] : value;
   if (raw && (known as string[]).includes(raw)) return raw as AdminSection;
   if (raw === "analytics" || raw === "insights") return "dashboard";
+  if (raw === "monetization" || raw === "seo" || raw === "search-console") return "traffic";
   if (raw === "wp-probes" || raw === "wp_probes") return "probes";
   if (raw === "outbound" || raw === "outbound-clicks" || raw === "clicks") return "affiliates";
   if (raw === "featured-submissions" || raw === "placement" || raw === "placements" || raw === "get-featured") {

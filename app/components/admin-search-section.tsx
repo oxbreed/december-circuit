@@ -61,6 +61,11 @@ export async function AdminSearchSection({ q }: { q?: string | string[] }) {
               </Link>
             </li>
             <li>
+              <Link href={hrefForSection("traffic")} className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+                Open Traffic and monetization
+              </Link>
+            </li>
+            <li>
               <Link href={hrefForSection("dashboard")} className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
                 Open Insights
               </Link>
