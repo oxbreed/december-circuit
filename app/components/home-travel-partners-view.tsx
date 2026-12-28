@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { goHref, type PartnerSlug } from "../affiliate-partners";
 import { homeCard } from "./home-section";
@@ -135,33 +136,76 @@ export function HomeTravelPartnersView({
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4 lg:mt-8">
           {cards.map((partner) => {
             const details = text.partners[partner.slug as keyof typeof text.partners];
+            const banner =
+              partner.slug === "wise"
+                ? lang === "fr"
+                  ? {
+                      src: "/images/partners/wise_1011l171315.png",
+                      alt: "Wise : rapide, juste. Taux de change moyen du marché et faibles frais.",
+                    }
+                  : {
+                      src: "/images/partners/wise_1101l164982.png",
+                      alt: "Wise: real fast, real fair. Mid-market exchange rate and fair fees.",
+                    }
+                : partner.slug === "saily"
+                  ? lang === "fr"
+                    ? {
+                        src: "/images/partners/saily-banners-affordable-esim-1200x628-fr.png",
+                        alt: "Saily : toujours connecté, toujours en mouvement. Forfaits eSIM data abordables.",
+                      }
+                    : {
+                        src: "/images/partners/saily-banners-affordable-esim-1200x628.png",
+                        alt: "Saily: always connected, always on course. Affordable eSIM data plans.",
+                      }
+                  : null;
             return (
               <li key={partner.slug}>
-                <article className={`flex h-full flex-col ${homeCard} px-5 py-6`}>
-                  {partner.slug === "saily" ? (
-                    <SailyWordmark tone="black" className="h-10 w-auto" />
-                  ) : (
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-lagoon">
-                      {details.role}
-                    </p>
-                  )}
-                  {partner.slug === "saily" ? (
-                    <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-lagoon">
-                      {details.role}
-                    </p>
+                <article className={`flex h-full flex-col overflow-hidden ${homeCard}`}>
+                  {banner ? (
+                    <PartnerLink
+                      href={goHref(partner.slug, partner.query)}
+                      partner={partner.slug}
+                      placement={partner.query.placement}
+                      event={partner.event}
+                      earning={earning[partner.slug as keyof typeof earning]}
+                      className="block overflow-hidden"
+                    >
+                      <Image
+                        src={banner.src}
+                        alt={banner.alt}
+                        width={1200}
+                        height={628}
+                        className="block h-auto w-full"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 280px"
+                      />
+                    </PartnerLink>
                   ) : null}
-                  <h3 className="mt-3 font-display text-3xl leading-none tracking-tight">{partner.name}</h3>
-                  <p className="mt-4 flex-1 text-sm leading-7 text-muted">{details.blurb}</p>
-                  <PartnerLink
-                    href={goHref(partner.slug, partner.query)}
-                    partner={partner.slug}
-                    placement={partner.query.placement}
-                    event={partner.event}
-                    earning={earning[partner.slug as keyof typeof earning]}
-                    className="mt-5 inline-flex min-h-11 items-center self-start border border-ink/20 bg-paper px-3 py-2 text-[11px] uppercase tracking-[0.14em] text-ink hover:border-oxide hover:text-oxide"
-                  >
-                    {details.cta}
-                  </PartnerLink>
+                  <div className="flex flex-1 flex-col px-5 py-6">
+                    {partner.slug === "saily" ? (
+                      <SailyWordmark tone="black" className="h-10 w-auto" />
+                    ) : (
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-lagoon">
+                        {details.role}
+                      </p>
+                    )}
+                    {partner.slug === "saily" ? (
+                      <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-lagoon">
+                        {details.role}
+                      </p>
+                    ) : null}
+                    <h3 className="mt-3 font-display text-3xl leading-none tracking-tight">{partner.name}</h3>
+                    <p className="mt-4 flex-1 text-sm leading-7 text-muted">{details.blurb}</p>
+                    <PartnerLink
+                      href={goHref(partner.slug, partner.query)}
+                      partner={partner.slug}
+                      placement={partner.query.placement}
+                      event={partner.event}
+                      earning={earning[partner.slug as keyof typeof earning]}
+                      className="mt-5 inline-flex min-h-11 items-center self-start border border-ink/20 bg-paper px-3 py-2 text-[11px] uppercase tracking-[0.14em] text-ink hover:border-oxide hover:text-oxide"
+                    >
+                      {details.cta}
+                    </PartnerLink>
+                  </div>
                 </article>
               </li>
             );

@@ -79,10 +79,10 @@ const wiseBanners = {
   ],
   fr: [
     {
-      src: "/images/partners/wise_1011l171316.png",
+      src: "/images/partners/wise_1011l171315.png",
       alt: "Wise : rapide, juste. Taux de change moyen du marché et faibles frais.",
-      width: 728,
-      height: 90,
+      width: 1200,
+      height: 628,
     },
     {
       src: "/images/partners/wise_1101l170887.png",
@@ -158,7 +158,7 @@ export function SailyWiseShowcase({
             alt={saily.wideAlt}
             width={1500}
             height={300}
-            className="h-auto w-full"
+            className="block h-auto w-full"
             sizes="(max-width: 768px) 100vw, 1100px"
           />
         </PartnerLink>
@@ -192,7 +192,7 @@ export function SailyWiseShowcase({
               alt={saily.cardAlt}
               width={1200}
               height={628}
-              className="h-auto w-full"
+              className="block h-auto w-full"
               sizes="(max-width: 768px) 100vw, 480px"
             />
           </PartnerLink>
@@ -252,42 +252,14 @@ export function SailyWiseShowcase({
         </div>
       </section>
 
-      <section className="mt-6 border border-ink/15 bg-paper" aria-labelledby={`${placement}-wise`}>
-        <div className="px-5 py-5 md:px-6">
-          <p className="text-[10px] uppercase tracking-[0.16em] text-brass">
+      <section className="mt-6 overflow-hidden border border-ink/15 bg-paper" aria-labelledby={`${placement}-wise`}>
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-[#163300] px-5 py-4">
+          <p className="font-display text-3xl leading-none tracking-tight text-[#9fe870]">Wise</p>
+          <p className="text-[10px] uppercase tracking-[0.16em] text-chart">
             {lang === "fr" ? "Argent de voyage" : "Travel money"}
           </p>
-          <h4 id={`${placement}-wise`} className="mt-2 font-display text-2xl leading-none tracking-tight">
-            {text.wiseTitle}
-          </h4>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">{text.wiseCopy}</p>
-          <figure className="mt-4">
-            <ul className="grid gap-3 sm:grid-cols-2">
-              <li className="relative aspect-[16/9] overflow-hidden bg-ink">
-                <Image
-                  src="/images/partners/wise-lagos-rooftop.jpg"
-                  alt="Friends at a Victoria Island rooftop table at night"
-                  fill
-                  sizes="(max-width: 640px) 100vw, 480px"
-                  className="object-cover object-center"
-                />
-              </li>
-              <li className="relative aspect-[16/9] overflow-hidden bg-ink">
-                <Image
-                  src="/images/partners/wise-lagos-couple.jpg"
-                  alt="Couple at a Lagos waterfront table looking at a phone and a green travel card"
-                  fill
-                  sizes="(max-width: 640px) 100vw, 480px"
-                  className="object-cover object-center"
-                />
-              </li>
-            </ul>
-            <figcaption className="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted">
-              {text.wiseSupport}
-            </figcaption>
-          </figure>
         </div>
-        <ul className="grid gap-4 px-5 pb-5 md:px-6">
+        <ul className="grid gap-4 px-5 py-5 md:grid-cols-2 md:px-6">
           {wise.map((banner) => (
             <li key={banner.src}>
               <PartnerLink
@@ -303,21 +275,50 @@ export function SailyWiseShowcase({
                   alt={banner.alt}
                   width={banner.width}
                   height={banner.height}
-                  className="h-auto w-full"
-                  sizes="(max-width: 768px) 100vw, 1100px"
+                  className="block h-auto w-full"
+                  sizes="(max-width: 768px) 100vw, 520px"
                 />
               </PartnerLink>
             </li>
           ))}
         </ul>
-        <div className="px-5 pb-5 md:px-6">
+        <div className="border-t border-ink/10 px-5 py-5 md:px-6">
+          <h4 id={`${placement}-wise`} className="font-display text-2xl leading-none tracking-tight">
+            {text.wiseTitle}
+          </h4>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">{text.wiseCopy}</p>
+          <figure className="mt-4">
+            <ul className="grid gap-3 sm:grid-cols-2">
+              <li className="relative aspect-[16/9] overflow-hidden bg-ink">
+                <Image
+                  src="/images/partners/wise-lagos-couple.jpg"
+                  alt="Couple at a Lagos waterfront table looking at a phone and a green travel card"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 480px"
+                  className="object-cover object-center"
+                />
+              </li>
+              <li className="relative aspect-[16/9] overflow-hidden bg-ink">
+                <Image
+                  src="/images/partners/wise-lagos-rooftop.jpg"
+                  alt="Friends at a Victoria Island rooftop table at night"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 480px"
+                  className="object-cover object-center"
+                />
+              </li>
+            </ul>
+            <figcaption className="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted">
+              {text.wiseSupport}
+            </figcaption>
+          </figure>
           <PartnerLink
             href={goHref("wise", { placement })}
             partner="wise"
             placement={placement}
             event="outbound_go"
             earning={wiseEarning}
-            className="inline-flex min-h-11 items-center border border-ink/20 bg-chart px-3 py-2 text-[11px] uppercase tracking-[0.14em] text-ink hover:border-oxide hover:text-oxide"
+            className="mt-5 inline-flex min-h-11 items-center border border-ink/20 bg-chart px-3 py-2 text-[11px] uppercase tracking-[0.14em] text-ink hover:border-oxide hover:text-oxide"
           >
             {text.wiseCta}
           </PartnerLink>
