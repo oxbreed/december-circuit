@@ -3,27 +3,38 @@ import Link from "next/link";
 import { liveEvents, livePlacesOnFile } from "../live-directory";
 import { eventSlug, presentEvent } from "../event-view";
 import { fullEventDateLabel } from "../event-dates";
+import {
+  faqPageJsonLdFor,
+  listedPlacesItemListJsonLd,
+  touristDestinationJsonLd,
+} from "../jsonld";
 import { StayPartners } from "./partner-modules";
 import { quietDisclosure } from "../quiet-disclosure";
+import { HubEditorial, HubFaqList, type HubEditorialCopy } from "./hub-editorial";
+import { JsonLd } from "./json-ld";
 
 export async function CityDiscoveryHub({
   city,
   country,
+  path,
   kicker,
   title,
   lede,
   image,
   guideHref,
   guideLabel,
+  editorial,
 }: {
   city: string;
   country: string;
+  path: string;
   kicker: string;
   title: string;
   lede: string;
   image: { src: string; alt: string; caption: string };
   guideHref: string;
   guideLabel: string;
+  editorial: HubEditorialCopy;
 }) {
   const [places, events] = await Promise.all([livePlacesOnFile(), liveEvents()]);
   const cityPlaces = places.filter((place) => place.city === city && place.country === country);
@@ -33,9 +44,25 @@ export async function CityDiscoveryHub({
   );
   const restaurants = cityPlaces.filter((place) => place.category === "Restaurants");
   const nightlife = cityPlaces.filter((place) => ["Clubs", "Bars"].includes(place.category));
+  const listedOnHub = [...stays, ...restaurants, ...nightlife];
+  const itemList = listedPlacesItemListJsonLd({
+    name: `Listed places in ${city}`,
+    places: listedOnHub,
+  });
 
   return (
     <main id="top" className="mx-auto w-full max-w-6xl px-5 pb-28 pt-28 md:px-8 md:pt-36 lg:pb-16">
+      <JsonLd
+        data={touristDestinationJsonLd({
+          path,
+          name: `${city}, ${country}`,
+          description: lede,
+          locality: city,
+          country,
+        })}
+      />
+      {itemList ? <JsonLd data={itemList} /> : null}
+      <JsonLd data={faqPageJsonLdFor(path, editorial.faqs)} />
       <p className="text-[11px] uppercase tracking-[0.28em] text-lagoon">{kicker}</p>
       <h1 className="mt-3 max-w-4xl font-display text-5xl leading-none tracking-tight md:text-6xl">{title}</h1>
       <p className="mt-5 max-w-2xl text-base leading-7 text-muted">{lede}</p>
@@ -43,6 +70,8 @@ export async function CityDiscoveryHub({
         <Image src={image.src} alt={image.alt} width={1600} height={1000} className="h-auto w-full object-cover" priority />
         <figcaption className="mt-2 text-xs leading-5 text-muted">{image.caption}</figcaption>
       </figure>
+
+      <HubEditorial copy={editorial} />
 
       <VenueGroup title="Stays on file" places={stays} />
       <VenueGroup title="Restaurants on file" places={restaurants} />
@@ -79,6 +108,7 @@ export async function CityDiscoveryHub({
       </p>
 
       <StayPartners cities={[{ city, country }]} placement={`${city.toLowerCase()}-hub-stay`} heading={`Search ${city} hotels`} />
+      <HubFaqList items={editorial.faqs} />
       <p className="mt-10 max-w-xl text-sm leading-7 text-muted">
         {quietDisclosure}{" "}
         <Link href="/disclosure" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">

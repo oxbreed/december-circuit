@@ -14,7 +14,7 @@ export async function FeaturedSeason() {
   return (
     <HomeSection
       id="featured"
-      number="02"
+      number="03"
       kicker="December 2026"
       title="Featured this season"
       titleId="featured-heading"
@@ -48,7 +48,7 @@ export function FeaturedSeasonFallback() {
   return (
     <HomeSection
       id="featured"
-      number="02"
+      number="03"
       kicker="December 2026"
       title="Featured this season"
       titleId="featured-heading"

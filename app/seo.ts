@@ -268,33 +268,32 @@ export const staticSeo: Record<string, { title: string; description: string }> =
   "/lagos/victoria-island": {
     title: "Victoria Island Lagos: Stays, Food and Nightlife Guide",
     description:
-      "Victoria Island on dirtydecember.info: sourced hotels, restaurants and clubs already on file, plus Lagos guides and a neighbourhood hotel search.",
+      "Victoria Island, Lagos: hotels, restaurants and nightlife by the lagoon, plus listed venues, stay searches and year-round guides for visitors.",
   },
   "/lagos/ikoyi": {
     title: "Ikoyi Lagos Guide: Hotels, Restaurants and Stays 2026",
     description:
-      "Ikoyi on dirtydecember.info: sourced hotels and restaurants already on file, with Lagos guides, the budget calculator and a neighbourhood stay search.",
+      "Ikoyi, Lagos: quieter island stays, lagoon restaurants and short hops to Victoria Island, with listed hotels, guides and a neighbourhood hotel search.",
   },
   "/lagos/lekki": {
     title: "Lekki Lagos Guide: Beaches, Food and Weekend Stays",
     description:
-      "Lekki on dirtydecember.info: sourced restaurants, beaches and stays already on file, with Lagos guides and a neighbourhood hotel search for the axis.",
+      "Lekki, Lagos: Phase 1 restaurants, beaches and weekend stays along the Lekki–Epe axis, with listed venues, guides and a neighbourhood hotel search.",
   },
   "/lagos/mainland": {
     title: "Lagos Mainland Guide: Ikeja, Yaba and Surulere Stays",
     description:
-      "Lagos Mainland on dirtydecember.info: sourced Ikeja, Yaba and Surulere listings already on file, with food bands, guides and a Lagos hotel search.",
+      "Lagos Mainland: Ikeja, Yaba and Surulere for airport-side stays, casual food and listed venues, with year-round guides and a Lagos hotel search.",
   },
   "/accra": {
     title: "Accra City Hub: Stays, Food, Nightlife and Events 2026",
     description:
-      "Accra on dirtydecember.info: sourced hotels, restaurants, nightlife and confirmed events already on file, with the Accra December 2026 guide.",
+      "Accra, Ghana: hotels, restaurants, nightlife and confirmed events, plus the December city guide, heritage stops and labelled stay searches for visitors.",
   },
   "/abuja": {
     title: "Abuja City Hub: Stays, Food, Nightlife and Events 2026",
     description:
-      "Abuja on dirtydecember.info: sourced hotels, restaurants, nightlife and confirmed events already on file for visitors planning a city stay here.",
-
+      "Abuja, Nigeria: hotels, restaurants, nightlife and confirmed events around the capital, with listed venues, stay searches and practical city notes.",
   },
   "/feedback": {
     title: "Send Feedback or Report a Correction | Dirty December",
