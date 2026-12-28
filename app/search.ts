@@ -1,6 +1,7 @@
 import { eventNameAndVenue, eventSlug } from "./event-view";
 import { events } from "./events";
 import { placesOnFile } from "./place-catalog";
+import { africaSeoGuides } from "./africa-seo-guides";
 import {
   guidesHubPath,
   seasonGuideIndex,
@@ -179,6 +180,15 @@ function guideCatalog() {
       subtitle: guide.description,
       href: guide.path,
       keywords: `${guide.title} ${guide.description} ${guide.slug}`,
+    });
+  }
+  for (const guide of africaSeoGuides) {
+    if (seasonGuideIndex.some((item) => item.path === guide.path)) continue;
+    pages.push({
+      title: guide.title,
+      subtitle: guide.description,
+      href: guide.path,
+      keywords: `${guide.title} ${guide.description} ${guide.slug} esim wise abidjan french`,
     });
   }
   const visas = visaCheck();

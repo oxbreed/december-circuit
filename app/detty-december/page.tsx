@@ -20,7 +20,7 @@ export const metadata = pageMetadata({
   path: "/detty-december",
 });
 
-const hubCities = ["lagos", "accra", "calabar"] as const;
+const hubCities = ["lagos", "accra", "abidjan", "calabar"] as const;
 
 /** Season regions already used as /events city filter chips. */
 const allEventsHref =
@@ -89,6 +89,12 @@ export default async function DettyDecemberPage() {
         <Link href="/guides/accra-ghana-2026" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
           Accra / Ghana
         </Link>
+        <Link href="/guides/abidjan-december-2026" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+          Abidjan
+        </Link>
+        <Link href="/guides/africa-december-travel-2026" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+          Africa December travel
+        </Link>
         <Link href="/visa" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
           Visa and entry
         </Link>
@@ -147,7 +153,7 @@ export default async function DettyDecemberPage() {
 
       <section className="mt-14">
         <h2 className="font-display text-3xl tracking-tight">Season cities</h2>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {spotlight.map((city) => (
             <li key={city.slug}>
               <Link

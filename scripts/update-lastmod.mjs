@@ -64,7 +64,7 @@ walk("app");
 // shared data it renders) changes. Without this a regenerated build could push a hub's
 // date back behind its newest child, e.g. /guides behind a freshly added guide.
 const hubSharedFiles = {
-  "/guides": ["app/season-guides.ts", "app/seo-article-drafts.ts", "app/components/season-guide-chrome.tsx"],
+  "/guides": ["app/season-guides.ts", "app/seo-article-drafts.ts", "app/africa-seo-guides.ts", "app/components/season-guide-chrome.tsx"],
   "/lagos": ["app/lagos-guides.ts", "app/lagos-budget.ts", "app/components/lagos-guide-chrome.tsx"],
 };
 for (const route of Object.keys(staticPaths)) {

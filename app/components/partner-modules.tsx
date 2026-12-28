@@ -39,7 +39,8 @@ function anyEarning(slugs: readonly PartnerSlug[]) {
 
 function liveStayPartnerSlugs(city?: string) {
   return [
-    ...stayPartnerSlugs,
+    // Agoda has no in-code affiliate default. Hide it until AGODA_CID is set.
+    ...stayPartnerSlugs.filter((slug) => slug !== "agoda" || partnerEarning("agoda")),
     ...optionalStayPartnerSlugs.filter((slug) => {
       if (!partnerEarning(slug)) return false;
       if (slug === "expedia") return expediaStayAvailable(city);
@@ -109,7 +110,7 @@ function PartnerRow({
   );
 }
 
-/** Hotel search on Trip.com, Agoda, Booking.com, and Expedia for one or more cities. */
+/** Hotel search on Trip.com, Booking.com, Expedia, and Agoda when AGODA_CID is set. */
 export function StayPartners({
   cities = seasonCities,
   placement,
