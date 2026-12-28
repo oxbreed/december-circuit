@@ -11,14 +11,16 @@
 | `tripcom-flights` | Trip.com flights | Same Trip.com defaults / env overrides as hotels | `/flights#book` |
 | `expedia-flights` | Expedia Group flights to Lagos | Verified Travel Creator Hub flights-to-Lagos (LOS) URL in `affiliate-config.ts`. `/go/expedia-flights` redirects to that URL verbatim. | `/flights#book`, Lagos hub, budget calculator, Plan your trip |
 | `viator` | Viator | Defaults in `affiliate-config.ts` (`pid` `P00333160`, `mcid` `66722`). `VIATOR_PID` and `VIATOR_MCID` override if set. Redirects append `pid`, `mcid`, and `medium=link` on the Viator search URL, which is Viator's documented deep-link format. | `/guide#on`, event pages, Lagos stay guide |
+| `saily` | Saily eSIM | Verified affiliate URL in `affiliate-config.ts` (`offer_id` `101`, `aff_id` `18924`). `/go/saily` redirects to that URL verbatim. | Plan your trip, `/guide#arrive`, `/flights`, `/lagos`, `/accra`, `/abuja`, budget calculator, `/visa` |
+| `wise` | Wise | Verified affiliate URL in `affiliate-config.ts` (`camref` `1110l3wJZG`). `/go/wise` redirects to that URL verbatim. | Plan your trip, `/guide#arrive`, `/flights`, `/lagos`, `/accra`, `/abuja`, budget calculator, `/visa` |
 
 - Code: `app/affiliate-partners.ts` (slugs, `goHref`), `app/affiliate-config.ts` (server-only destinations + IDs), `app/go/[partner]/route.ts`, `app/components/partner-modules.tsx`.
-- Trip.com, Viator, Booking.com CJ, and Expedia Group links earn with the in-code defaults even when the env vars are unset. The Trip.com deep-link creator also offers an optional `trip_sub3` param; `/go/` does not add it. Viator links use `pid`, `mcid`, and `medium=link` on `https://www.viator.com/searchResults/all` (optional `campaign` is not added). Booking.com uses a CJ deep link; Lagos CTAs use the verified MEA destinations in `affiliate-config.ts`, and other cities use a first-party-built `www.booking.com/searchresults.html` address (plus `ss` when a search was passed). Expedia uses the verified Creator Hub URLs verbatim and does not append extra query params. The `url` param is never a visitor-supplied URL.
+- Trip.com, Viator, Booking.com CJ, Expedia Group, Saily, and Wise links earn with the in-code defaults even when the env vars are unset. The Trip.com deep-link creator also offers an optional `trip_sub3` param; `/go/` does not add it. Viator links use `pid`, `mcid`, and `medium=link` on `https://www.viator.com/searchResults/all` (optional `campaign` is not added). Booking.com uses a CJ deep link; Lagos CTAs use the verified MEA destinations in `affiliate-config.ts`, and other cities use a first-party-built `www.booking.com/searchresults.html` address (plus `ss` when a search was passed). Expedia uses the verified Creator Hub URLs verbatim and does not append extra query params. Saily and Wise use their verified affiliate URLs verbatim and do not append extra query params. The `url` param is never a visitor-supplied URL.
 - No ID and no default → the redirect opens the partner's normal public search, that partner's link stays unsponsored, and the click row has `earning = false`.
-- ID present (from env, or a Trip.com, Viator, Booking.com CJ, or Expedia Group default) → the ID is appended server-side, that partner's link gets `rel="sponsored nofollow"`, and a module that lists an earning partner shows "We may earn a commission". Other partners in the same module stay unsponsored until their own IDs are set.
+- ID present (from env, or a Trip.com, Viator, Booking.com CJ, Expedia Group, Saily, or Wise default) → the ID is appended server-side, that partner's link gets `rel="sponsored noopener noreferrer"`, and a module that lists an earning partner shows "We may earn a commission". Other partners in the same module stay unsponsored until their own IDs are set.
 - Labels are decided at build time. Redeploy after adding or changing an ID or a default.
 - If a partner gives you a different deep-link format after approval, change only the builder for that slug in `app/affiliate-config.ts`.
-- Never paste an affiliate ID into a template, and never invent one. Public Trip.com, Viator, Booking.com CJ, and Expedia Group defaults belong only in `app/affiliate-config.ts`.
+- Never paste an affiliate ID into a template, and never invent one. Public Trip.com, Viator, Booking.com CJ, Expedia Group, Saily, and Wise defaults belong only in `app/affiliate-config.ts`.
 - Airbnb links stay plain links (its open Associates programme closed in 2021).
 
 ## Placements
@@ -27,12 +29,16 @@
 - `/guide#on` — Viator tours for Lagos, Accra, Calabar.
 - `/places` — stays module in the hub.
 - `/place/<slug>` — for Hotels and Short-stay: partner searches for that stay's name.
-- `/flights#book` — Trip.com and Expedia flights next to the Google Flights board, then a stays module.
+- `/guide#arrive` — Saily eSIM and Wise travel-money cards after the airport searches.
+- `/flights#book` — Trip.com and Expedia flights next to the Google Flights board, then Saily and Wise, then a stays module.
+- Plan your trip on `/` — Expedia flights plus Saily and Wise pills, then the travel essentials cards.
+- Travel Partners strip on `/` — Expedia, Booking.com, Wise, and Saily cards after Plan your trip.
+- `/visa` — Saily and Wise after the visa notes.
 - `/events/<slug>` — for Lagos, Accra, Calabar events: hotels and tours in that city.
 - `/guides/where-to-stay-lagos-december` — new guide page.
-- `/lagos`, `/lagos/beach-resorts-weekend-getaways`, `/lagos/weekend-budget-calculator` — year-round Lagos stays and tour modules.
+- `/lagos`, `/lagos/beach-resorts-weekend-getaways`, `/lagos/weekend-budget-calculator` — year-round Lagos stays and tour modules. `/lagos` and the budget calculator also show Saily and Wise.
 - `/lagos/victoria-island`, `/lagos/lekki`, `/lagos/ikoyi`, `/lagos/mainland` — neighbourhood stay CTAs on Booking.com and Expedia.
-- `/accra`, `/abuja` — city stay modules, including the verified Expedia hotel links.
+- `/accra`, `/abuja` — city stay modules, including the verified Expedia hotel links, plus Saily and Wise.
 
 ## Paid placements
 

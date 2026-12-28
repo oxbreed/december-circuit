@@ -7,7 +7,7 @@
  * partner URL with an ID pasted in.
  */
 
-export type PartnerKind = "stays" | "flights" | "experiences";
+export type PartnerKind = "stays" | "flights" | "experiences" | "connectivity" | "money";
 
 export type PartnerSlug =
   | "tripcom-hotels"
@@ -17,7 +17,9 @@ export type PartnerSlug =
   | "tripcom-flights"
   | "expedia-flights"
   | "viator"
-  | "getyourguide";
+  | "getyourguide"
+  | "saily"
+  | "wise";
 
 export type PartnerMeta = {
   slug: PartnerSlug;
@@ -50,6 +52,18 @@ export const partners: Record<PartnerSlug, PartnerMeta> = {
     name: "GetYourGuide",
     kind: "experiences",
     label: "Tours on GetYourGuide",
+  },
+  saily: {
+    slug: "saily",
+    name: "Saily",
+    kind: "connectivity",
+    label: "Saily eSIM",
+  },
+  wise: {
+    slug: "wise",
+    name: "Wise",
+    kind: "money",
+    label: "Wise travel card",
   },
 };
 

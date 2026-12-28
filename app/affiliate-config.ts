@@ -3,8 +3,8 @@ import { partners, type GoQuery, type PartnerSlug } from "./affiliate-partners";
 
 /**
  * Server-only partner destinations. Affiliate IDs come from env vars, with
- * in-code defaults for Trip.com, Viator, Booking.com CJ, and Expedia Group
- * (public deep-link params). With no ID and no default, the redirect opens the
+ * in-code defaults for Trip.com, Viator, Booking.com CJ, Expedia Group, Saily,
+ * and Wise (public deep-link params). With no ID and no default, the redirect opens the
  * partner's normal public page and the click is logged as not earning — the
  * site never claims a commission it is not set up to receive.
  *
@@ -19,6 +19,8 @@ import { partners, type GoQuery, type PartnerSlug } from "./affiliate-partners";
  * - VIATOR_PID + VIATOR_MCID — override the Viator defaults below
  * - Expedia Group Travel Creator Hub links are the verified defaults below.
  *   `/go/expedia` and `/go/expedia-flights` redirect to those URLs verbatim.
+ * - Saily eSIM and Wise use the verified affiliate URLs below.
+ *   `/go/saily` and `/go/wise` redirect to those URLs verbatim.
  */
 
 /** Public Trip.com params for the Oxbreed Management Ltd site. Env vars override. */
@@ -74,6 +76,14 @@ const EXPEDIA_VERIFIED_LINKS = {
   abuja:
     "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FAbuja-Hotels.d275.Travel-Guide-Hotels&camref=1110lTANM&creativeref=1100l68075&adref=PZJrJXGGel",
 } as const;
+
+/**
+ * Exact verified Saily eSIM and Wise affiliate URLs.
+ * Do not alter offer_id, aff_id, or camref, and do not append extra params.
+ */
+const SAILY_VERIFIED_LINK =
+  "https://go.saily.site/aff_c?offer_id=101&aff_id=18924";
+const WISE_VERIFIED_LINK = "https://wise.prf.hn/click/camref:1110l3wJZG";
 
 function env(name: string) {
   const value = process.env[name]?.trim();
@@ -310,6 +320,14 @@ const builders: Record<PartnerSlug, (query: GoQuery) => Built> = {
     }
     return { url, earning };
   },
+  saily: () => ({
+    url: new URL(SAILY_VERIFIED_LINK),
+    earning: true,
+  }),
+  wise: () => ({
+    url: new URL(WISE_VERIFIED_LINK),
+    earning: true,
+  }),
 };
 
 export function partnerDestination(slug: PartnerSlug, query: GoQuery): Built {

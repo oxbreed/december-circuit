@@ -10,7 +10,7 @@ import {
 import { GuideArriveLoadMore } from "../components/guide-arrive-load-more";
 import { GuideTabs } from "../components/guide-tabs";
 import { JsonLd } from "../components/json-ld";
-import { ExperiencePartners, StayPartners } from "../components/partner-modules";
+import { ExperiencePartners, StayPartners, TravelEssentials } from "../components/partner-modules";
 import {
   CarHireVisitorBlock,
   EventsVisitorEntry,
@@ -111,6 +111,7 @@ export default async function GuidePage() {
           The link opens that search. It is not a fare or a seat. {seasonSearchNote}
         </p>
         <GuideArriveLoadMore airports={airports} />
+        <TravelEssentials placement="guide-arrive" heading="Data and money for arrival" />
       </section>
 
       <section id="stay" className="mt-14 scroll-mt-36 border-t border-ink/10 pt-10">

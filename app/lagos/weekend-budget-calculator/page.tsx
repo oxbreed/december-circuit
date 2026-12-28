@@ -11,7 +11,7 @@ import {
   ConciergeCta,
   FeatureVenueCta,
 } from "../../components/lagos-monetization";
-import { FlightPartners, StayPartners } from "../../components/partner-modules";
+import { FlightPartners, StayPartners, TravelEssentials } from "../../components/partner-modules";
 import {
   articleJsonLd,
   breadcrumbJsonLd,
@@ -85,6 +85,10 @@ export default function LagosBudgetCalculatorPage() {
         <LagosBudgetCalculator />
         <CalculatorSponsorSlot />
         <FlightPartners placement="lagos-calculator-flights" />
+        <TravelEssentials
+          placement="lagos-calculator-essentials"
+          heading="Cover data and FX for this budget"
+        />
         <StayPartners
           cities={[lagos]}
           placement="lagos-calculator-stay"

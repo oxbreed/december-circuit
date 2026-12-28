@@ -47,10 +47,18 @@ function liveStayPartnerSlugs(city?: string) {
   ];
 }
 
-export function PartnerDisclosure({ earning, className = "mt-4" }: { earning: boolean; className?: string }) {
+export function PartnerDisclosure({
+  earning,
+  className = "mt-4",
+  earningHint = "if you book through these links",
+}: {
+  earning: boolean;
+  className?: string;
+  earningHint?: string;
+}) {
   return (
     <p className={`${className} text-[11px] leading-5 uppercase tracking-[0.12em] text-muted`}>
-      {earning ? `${commissionLabel} if you book through these links · ` : "Partner search links · leaves this site · "}
+      {earning ? `${commissionLabel} ${earningHint} · ` : "Partner search links · leaves this site · "}
       <Link href="/disclosure" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
         How links are labelled
       </Link>
@@ -245,6 +253,81 @@ export function ExperiencePartners({
         ))}
       </ul>
       <PartnerDisclosure earning={earning} />
+    </aside>
+  );
+}
+
+const essentialCard =
+  "flex h-full flex-col border border-ink/15 bg-paper px-5 py-5 shadow-[4px_4px_0_0_rgba(184,67,47,0.12)]";
+
+/** Saily eSIM and Wise travel-money links for trip planning. */
+export function TravelEssentials({
+  placement,
+  heading = "Data and money before you land",
+  className = "mt-8",
+}: {
+  placement: string;
+  heading?: string;
+  className?: string;
+}) {
+  const slugs: PartnerSlug[] = ["saily", "wise"];
+  const earning = anyEarning(slugs);
+  return (
+    <aside
+      aria-label="Travel eSIM and money on partner sites"
+      className={`${className} border border-ink/15 bg-chart px-5 py-6 md:px-6`}
+    >
+      <p className="text-[11px] uppercase tracking-[0.22em] text-lagoon">
+        {earning ? "Partner links" : "Outbound search"}
+      </p>
+      <h3 className="mt-2 font-display text-2xl leading-none tracking-tight md:text-3xl">{heading}</h3>
+      <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
+        Set up a travel eSIM and a multi-currency card before the flight. Plans, rates, and
+        signup stay on Saily and Wise, not here.
+      </p>
+      <ul className="mt-5 grid gap-4 md:grid-cols-2">
+        <li className={essentialCard}>
+          <span className="self-start border border-lagoon/30 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-lagoon">
+            Travel eSIM
+          </span>
+          <p className="mt-4 font-display text-2xl leading-none tracking-tight">Saily eSIM</p>
+          <p className="mt-3 flex-1 text-sm leading-7 text-muted">
+            Data for Nigeria, Ghana, and West Africa. Skip the airport SIM queue and land
+            with a working connection.
+          </p>
+          <PartnerLink
+            href={goHref("saily", { placement })}
+            partner="saily"
+            placement={placement}
+            event="outbound_go"
+            earning={partnerEarning("saily")}
+            className={`${pillClass} mt-5 self-start`}
+          >
+            Get a Saily eSIM
+          </PartnerLink>
+        </li>
+        <li className={essentialCard}>
+          <span className="self-start border border-brass/30 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-brass">
+            Travel money
+          </span>
+          <p className="mt-4 font-display text-2xl leading-none tracking-tight">Wise</p>
+          <p className="mt-3 flex-1 text-sm leading-7 text-muted">
+            Hold and spend USD, GBP, EUR, and NGN with the real exchange rate, plus
+            international transfers for the trip.
+          </p>
+          <PartnerLink
+            href={goHref("wise", { placement })}
+            partner="wise"
+            placement={placement}
+            event="outbound_go"
+            earning={partnerEarning("wise")}
+            className={`${pillClass} mt-5 self-start`}
+          >
+            Open Wise
+          </PartnerLink>
+        </li>
+      </ul>
+      <PartnerDisclosure earning={earning} earningHint="if you use these links" />
     </aside>
   );
 }

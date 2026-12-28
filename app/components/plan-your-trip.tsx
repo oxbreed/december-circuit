@@ -1,5 +1,6 @@
 import { HomeSection } from "./home-section";
 import { MyTripAccountSlot, MyTripShell } from "./my-trip-shell";
+import { TravelEssentials } from "./partner-modules";
 import { QuickHubs } from "./quick-hubs";
 
 /** One Plan your trip section: travel guides beside the visitor's saved trip. */
@@ -16,6 +17,7 @@ export function PlanYourTrip() {
         <QuickHubs />
         <MyTripShell />
       </div>
+      <TravelEssentials placement="plan-your-trip-essentials" className="mt-8" />
       <MyTripAccountSlot />
     </HomeSection>
   );
