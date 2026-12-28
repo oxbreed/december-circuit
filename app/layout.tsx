@@ -109,7 +109,7 @@ export default function RootLayout({
         <meta
           name="impact-site-verification"
           {...({
-            value: "a59c0ba8-532b-4068-9ffa-4d30dff4eb45",
+            value: "2287d18e-391a-481c-89fd-f9d2bc917613",
           } as Record<string, string>)}
         />
       </head>
