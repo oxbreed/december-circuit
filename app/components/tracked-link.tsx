@@ -10,21 +10,28 @@ import { hasAnalyticsConsent } from "../analytics-consent";
  * Navigation is never blocked.
  */
 
-type EventName = "outbound_go" | "stay_click" | "ticket_click" | "featured_enquiry" | "sponsor_click";
+type EventName =
+  | "outbound_go"
+  | "stay_click"
+  | "ticket_click"
+  | "featured_enquiry"
+  | "sponsor_click"
+  | "budget_copy"
+  | "budget_share";
 type Props = Record<string, string | number | boolean | null>;
 
 export function trackClick(name: EventName, props: Props) {
-  if (!hasAnalyticsConsent()) return;
-  try {
-    track(name, props);
-  } catch {
-    // Analytics is best-effort.
-  }
   try {
     const w = window as Window & { gtag?: (...args: unknown[]) => void };
     if (typeof w.gtag === "function") w.gtag("event", name, props);
   } catch {
     // GA is optional.
+  }
+  if (!hasAnalyticsConsent()) return;
+  try {
+    track(name, props);
+  } catch {
+    // Analytics is best-effort.
   }
 }
 

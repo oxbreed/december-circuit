@@ -20,7 +20,7 @@ export function UpcomingHome() {
   return (
     <HomeSection
       id="upcoming"
-      number="04"
+      number="05"
       kicker="Event calendar"
       title="Next on the calendar"
       lede="The next three events, by date."

@@ -14,11 +14,12 @@ const explore: Item[] = [
 ];
 
 const plan: Item[] = [
-  { n: "04", label: "Guides", href: "/guides", hint: "Season city guides" },
-  { n: "05", label: "Travel guide", href: "/guide", hint: "Visa, arrival, getting around" },
-  { n: "06", label: "My trip", href: "/#trip", hint: "Saved events and places" },
-  { n: "07", label: "Visa", href: "/visa", hint: "Entry notes" },
-  { n: "08", label: "Flights", href: "/flights", hint: "Outbound search" },
+  { n: "04", label: "Lagos", href: "/lagos", hint: "Year-round food, beaches, budget" },
+  { n: "05", label: "Guides", href: "/guides", hint: "Season city guides" },
+  { n: "06", label: "Travel guide", href: "/guide", hint: "Visa, arrival, getting around" },
+  { n: "07", label: "My trip", href: "/#trip", hint: "Saved events and places" },
+  { n: "08", label: "Visa", href: "/visa", hint: "Entry notes" },
+  { n: "09", label: "Flights", href: "/flights", hint: "Outbound search" },
 ];
 
 const more: Item[] = [

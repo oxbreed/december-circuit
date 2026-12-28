@@ -88,35 +88,55 @@ function WebVitalsBeacon() {
   return null;
 }
 
-function GoogleAnalytics({ measurementId }: { measurementId: string }) {
+export function GoogleAnalytics({ measurementId }: { measurementId: string }) {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const ready = useRef(false);
+
   useEffect(() => {
     if (!measurementId || typeof window === "undefined") return;
-    const existing = document.querySelector(`script[data-ga-id="${measurementId}"]`);
-    if (existing) return;
-
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
-    script.dataset.gaId = measurementId;
-    document.head.appendChild(script);
-
+    if (pathname?.startsWith("/admin") || pathname?.startsWith("/preview") || pathname?.startsWith("/auth/")) {
+      return;
+    }
     const w = window as Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
     w.dataLayer = w.dataLayer || [];
-    w.gtag = function gtag(...args: unknown[]) {
-      w.dataLayer?.push(args);
-    };
-    w.gtag("js", new Date());
-    w.gtag("config", measurementId, { anonymize_ip: true });
-  }, [measurementId]);
+    if (typeof w.gtag !== "function") {
+      w.gtag = function gtag(...args: unknown[]) {
+        w.dataLayer?.push(args);
+      };
+    }
+
+    const existing = document.querySelector(`script[data-ga-id="${measurementId}"]`);
+    if (!existing) {
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+      script.dataset.gaId = measurementId;
+      document.head.appendChild(script);
+      w.gtag("js", new Date());
+      w.gtag("config", measurementId, { anonymize_ip: true, send_page_view: true });
+      ready.current = true;
+      return;
+    }
+
+    if (!ready.current) {
+      ready.current = true;
+      return;
+    }
+
+    const query = searchParams?.toString() ?? "";
+    const pagePath = query ? `${pathname}?${query}` : pathname;
+    w.gtag("event", "page_view", {
+      page_path: pagePath,
+      page_location: window.location.href,
+      page_title: document.title,
+    });
+  }, [measurementId, pathname, searchParams]);
 
   return null;
 }
 
-export function SiteAnalytics({
-  gaMeasurementId,
-}: {
-  gaMeasurementId?: string | null;
-}) {
+export function SiteAnalytics() {
   return (
     <>
       <Analytics />
@@ -125,7 +145,6 @@ export function SiteAnalytics({
         <PageviewBeacon />
         <WebVitalsBeacon />
       </Suspense>
-      {gaMeasurementId ? <GoogleAnalytics measurementId={gaMeasurementId} /> : null}
     </>
   );
 }

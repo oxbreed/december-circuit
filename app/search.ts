@@ -66,6 +66,37 @@ const GUIDE_PAGES: {
     href: guidesHubPath,
     keywords: "season guides hub december flytime carnival lagos accra visa",
   },
+  {
+    title: "Lagos year-round guides",
+    subtitle: "Restaurants, beaches, hangouts and budget calculator",
+    href: "/lagos",
+    keywords:
+      "lagos year round jollof restaurants beaches resorts birthday date night hangout budget calculator weekend detty december",
+  },
+  {
+    title: "Affordable restaurants and jollof in Lagos",
+    subtitle: "VI, Lekki, Ikeja, Yaba, Surulere",
+    href: "/lagos/affordable-restaurants-jollof",
+    keywords: "jollof restaurants lagos vi lekki ikeja yaba surulere affordable food",
+  },
+  {
+    title: "Lagos beach resorts and weekend getaways",
+    subtitle: "Day passes, Ilashe, Lekki, La Campagne",
+    href: "/lagos/beach-resorts-weekend-getaways",
+    keywords: "lagos beach resorts weekend getaway day pass ilashe lekki elegushi tarkwa",
+  },
+  {
+    title: "Lagos birthday, date night and hangouts",
+    subtitle: "Restaurants, clubs, cinemas and beaches",
+    href: "/lagos/birthday-date-night-hangouts",
+    keywords: "lagos birthday date night hangout group clubs restaurants",
+  },
+  {
+    title: "Lagos weekend budget calculator",
+    subtitle: "Naira, pounds and dollars",
+    href: "/lagos/weekend-budget-calculator",
+    keywords: "lagos budget calculator detty december weekend naira cost trip",
+  },
 ];
 
 function fold(value: string) {

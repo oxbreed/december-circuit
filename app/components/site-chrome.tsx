@@ -17,7 +17,7 @@ function current(pathname: string, href: string) {
 }
 
 function NavLinks({ pathname, dock = false }: { pathname: string; dock?: boolean }) {
-  return navPrimary.filter(([, href]) => !dock || href !== "/visa").map(([label, href]) => {
+  return navPrimary.filter(([, href]) => !dock || (href !== "/visa" && href !== "/lagos")).map(([label, href]) => {
     const active = current(pathname, href);
     return (
       <Link key={href} href={href} aria-current={active ? "page" : undefined}

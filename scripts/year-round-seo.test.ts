@@ -10,9 +10,10 @@ test("December calendar accepts cross-year festivals and excludes the rest of 20
 });
 test("city descriptions are year-round and do not claim missing events", () => {
   const lagos = cityBySlug("lagos")!;
-  assert.match(cityDescription(lagos), /Plan a trip to Lagos, Nigeria/);
-  assert.doesNotMatch(cityDescription(lagos), /2026|Detty December/);
+  assert.match(cityDescription(lagos), /Lagos, Nigeria/);
+  assert.match(cityDescription(lagos), /Detty December 2026/);
   assert.match(cityDescription({ ...lagos, events: [] }), /No upcoming events are confirmed/);
+  assert.doesNotMatch(cityDescription({ ...lagos, events: [] }), /2026|Detty December/);
 });
 
 import { staticSeo, TITLE_MIN, TITLE_MAX, DESC_MIN, DESC_MAX } from "../app/seo";
@@ -21,11 +22,12 @@ import { defaultDescription, pageMetadata } from "../app/site";
 test("home and season snippets serve distinct evergreen and December intents", () => {
   const home = staticSeo["/"];
   const season = staticSeo["/detty-december"];
-  assert.match(home.title, /^Dirty December \|/);
-  assert.match(home.title, /Detty December.*West Africa Travel/);
-  assert.match(home.description, /year-round city guides/);
+  assert.match(home.title, /^Dirty December 2026/);
+  assert.match(home.title, /Detty December Lagos & Accra/);
+  assert.match(home.description, /Lagos, Accra and Ghana/);
+  assert.match(home.description, /budget calculator/);
   assert.match(season.title, /^Detty December 2026:/);
-  assert.match(season.description, /dates, confirmed events in Nigeria and Ghana/);
+  assert.match(season.description, /Nigeria and Ghana/);
   assert.notEqual(home.title, season.title);
   for (const snippet of [home, season]) {
     assert.ok(snippet.title.length >= TITLE_MIN && snippet.title.length <= TITLE_MAX);
@@ -34,4 +36,22 @@ test("home and season snippets serve distinct evergreen and December intents", (
   assert.equal(defaultDescription, home.description);
   assert.deepEqual(pageMetadata({ title: "fallback", description: "fallback", path: "/" }).title, { absolute: home.title });
   assert.deepEqual(pageMetadata({ title: "fallback", description: "fallback", path: "/detty-december" }).alternates, { canonical: "/detty-december" });
+});
+
+test("year-round Lagos snippets stay in the fitted title and description range", () => {
+  for (const path of [
+    "/lagos",
+    "/lagos/affordable-restaurants-jollof",
+    "/lagos/beach-resorts-weekend-getaways",
+    "/lagos/birthday-date-night-hangouts",
+    "/lagos/weekend-budget-calculator",
+  ]) {
+    const snippet = staticSeo[path];
+    assert.ok(snippet, path);
+    assert.ok(snippet.title.length >= TITLE_MIN && snippet.title.length <= TITLE_MAX, snippet.title);
+    assert.ok(
+      snippet.description.length >= DESC_MIN && snippet.description.length <= DESC_MAX,
+      `${path} ${snippet.description.length}`,
+    );
+  }
 });

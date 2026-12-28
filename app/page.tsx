@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { FeaturedSeason, FeaturedSeasonFallback } from "./components/featured-season";
 import { HomeDirectory } from "./components/home-directory";
 import { HomeHero } from "./components/home-hero";
+import { HomeLagosYearRound } from "./components/home-lagos-year-round";
 import { HomeNewsCard, HomeNewsFallback } from "./components/home-news-card";
 import { HomeStartNav } from "./components/home-start-nav";
 import { PlanYourTrip } from "./components/plan-your-trip";
@@ -23,6 +24,7 @@ export default function Home() {
       <Suspense fallback={<FeaturedSeasonFallback />}>
         <FeaturedSeason />
       </Suspense>
+      <HomeLagosYearRound />
       <HomeStartNav />
       <UpcomingHome />
       <PlanYourTrip />

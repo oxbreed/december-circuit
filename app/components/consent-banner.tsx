@@ -83,7 +83,7 @@ export function ConsentBanner() {
           Cookies
         </p>
         <p id={textId} className="consent-banner-copy">
-          We use analytics only if you accept.{" "}
+          Google Analytics 4 measures visits on public pages. Optional first-party analytics run only if you accept.{" "}
           <Link href="/cookies" className={linkClass}>
             Cookie notice
           </Link>

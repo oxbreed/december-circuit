@@ -240,8 +240,8 @@ export function eventSeoDescription(event: CircuitEvent) {
   const note = view.note ? ` ${view.note}` : "";
   const lead = `${view.name}: ${date} in ${view.region}${venue}.${note}`;
   return fitDescription(lead, [
-    "Check the date, venue and official link before you go.",
-    "Part of the Detty December 2026 calendar.",
+    "Check the date, venue and official ticket link before you go.",
+    "Part of the Detty December 2026 calendar for Lagos and Accra.",
     "Dates, venues and official links on Dirty December.",
   ]);
 }

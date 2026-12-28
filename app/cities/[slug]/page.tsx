@@ -47,12 +47,24 @@ export async function generateMetadata({
   if (!city) return { title: "City" };
   const thin = cityIsThin(city);
   return pageMetadata({
-    title: fitTitleFrom([
-      `${city.city} Travel Guide: Events, Food & Places to Stay`,
-      `${city.city}, ${city.country}: Things to Do & Where to Stay`,
-      `${city.city} City Guide: What to See, Eat and Do`,
-      `${city.city}, ${city.country}: Travel, Events & Places`,
-    ]),
+    title: fitTitleFrom(
+      city.city === "Lagos"
+        ? [
+            "Lagos 2026: Detty December Events, Food and Beaches",
+            "Lagos Travel Guide: Events, Food & Places to Stay",
+          ]
+        : city.city === "Accra"
+          ? [
+              "Accra 2026 | Detty December Events, Food and Stays",
+              "Accra Travel Guide: Events, Food & Places to Stay",
+            ]
+          : [
+              `${city.city} Travel Guide: Events, Food & Places to Stay`,
+              `${city.city}, ${city.country}: Things to Do & Where to Stay`,
+              `${city.city} City Guide: What to See, Eat and Do`,
+              `${city.city}, ${city.country}: Travel, Events & Places`,
+            ],
+    ),
     description: cityDescription(city),
     path: `/cities/${city.slug}`,
     image: shareImageForCity(city.city),
@@ -175,6 +187,10 @@ export default async function CityPage({
         ) : null}
         {city.slug === "lagos" ? (
           <>
+            {" · "}
+            <Link href="/lagos" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+              Lagos year-round guides
+            </Link>
             {" · "}
             <Link href="/guides/things-to-do-in-lagos-in-december-2026" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
               Things to do in Lagos
