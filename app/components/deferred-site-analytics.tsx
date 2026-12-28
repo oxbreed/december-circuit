@@ -8,6 +8,9 @@ import {
 } from "../analytics-consent";
 
 const SiteAnalytics = lazy(() => import("./site-analytics").then((module) => ({ default: module.SiteAnalytics })));
+const GoogleAnalytics = lazy(() =>
+  import("./site-analytics").then((module) => ({ default: module.GoogleAnalytics })),
+);
 
 function subscribe(onStoreChange: () => void) {
   expireAnalyticsConsentIfStale();
@@ -45,10 +48,18 @@ export function DeferredSiteAnalytics({ gaMeasurementId }: { gaMeasurementId?: s
     return () => window.removeEventListener("load", start);
   }, []);
 
-  if (!allowed || !pageReady) return null;
   return (
-    <Suspense fallback={null}>
-      <SiteAnalytics gaMeasurementId={gaMeasurementId} />
-    </Suspense>
+    <>
+      {gaMeasurementId ? (
+        <Suspense fallback={null}>
+          <GoogleAnalytics measurementId={gaMeasurementId} />
+        </Suspense>
+      ) : null}
+      {allowed && pageReady ? (
+        <Suspense fallback={null}>
+          <SiteAnalytics />
+        </Suspense>
+      ) : null}
+    </>
   );
 }

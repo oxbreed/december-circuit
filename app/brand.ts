@@ -5,6 +5,7 @@ export const disclaimer =
 export const navPrimary = [
   ["Events", "/events"],
   ["Places", "/places"],
+  ["Lagos", "/lagos"],
   ["Guides", "/guides"],
   ["Visa", "/visa"],
 ] as const;

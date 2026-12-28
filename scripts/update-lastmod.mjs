@@ -65,6 +65,7 @@ walk("app");
 // date back behind its newest child, e.g. /guides behind a freshly added guide.
 const hubSharedFiles = {
   "/guides": ["app/season-guides.ts", "app/seo-article-drafts.ts", "app/components/season-guide-chrome.tsx"],
+  "/lagos": ["app/lagos-guides.ts", "app/lagos-budget.ts", "app/components/lagos-guide-chrome.tsx"],
 };
 for (const route of Object.keys(staticPaths)) {
   if (route === "/") continue; // home has its own rule below

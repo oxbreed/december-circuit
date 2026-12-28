@@ -55,6 +55,16 @@ export default function GuidesHubPage() {
       </p>
       <SeasonGuideNav currentPath={guidesHubPath} />
 
+      <section aria-labelledby="lagos-year-round" className="mt-12 border-y border-ink/15 py-6">
+        <h2 id="lagos-year-round" className="font-display text-3xl tracking-tight">Lagos year-round</h2>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
+          Affordable restaurants and jollof, beach resorts, birthday hangouts, and a weekend budget calculator.
+        </p>
+        <Link href="/lagos" className="mt-3 inline-block text-sm underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+          Open the Lagos year-round hub
+        </Link>
+      </section>
+
       <section aria-labelledby="west-africa-year-round" className="mt-12 border-y border-ink/15 py-6">
         <h2 id="west-africa-year-round" className="font-display text-3xl tracking-tight">West Africa Year-Round</h2>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">

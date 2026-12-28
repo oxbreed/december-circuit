@@ -64,6 +64,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/west-africa", changeFrequency: "weekly", priority: 0.96 },
     { path: "/guide", changeFrequency: "weekly", priority: 0.9 },
     { path: "/guides", changeFrequency: "weekly", priority: 0.92 },
+    { path: "/lagos", changeFrequency: "weekly", priority: 0.94 },
+    { path: "/lagos/affordable-restaurants-jollof", changeFrequency: "weekly", priority: 0.91 },
+    { path: "/lagos/beach-resorts-weekend-getaways", changeFrequency: "weekly", priority: 0.91 },
+    { path: "/lagos/birthday-date-night-hangouts", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/lagos/weekend-budget-calculator", changeFrequency: "weekly", priority: 0.92 },
     ...bilingualGuidePaths.map((path) => ({ path })),
     { path: "/visa", changeFrequency: "monthly", priority: 0.88 },
     ...visaCheck().nationalityPages.map((page) => ({

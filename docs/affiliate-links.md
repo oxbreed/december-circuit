@@ -28,6 +28,7 @@
 - `/flights#book` — Trip.com flights next to the Google Flights board, then a stays module.
 - `/events/<slug>` — for Lagos, Accra, Calabar events: hotels and tours in that city.
 - `/guides/where-to-stay-lagos-december` — new guide page.
+- `/lagos`, `/lagos/beach-resorts-weekend-getaways`, `/lagos/weekend-budget-calculator` — year-round Lagos stays and tour modules.
 
 ## Paid placements
 

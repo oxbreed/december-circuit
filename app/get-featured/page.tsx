@@ -64,6 +64,10 @@ const offers = [
     body: "A short labelled story about your event or venue, written from the facts you supply and checked before it goes live.",
   },
   {
+    title: "Monthly Lagos featured slot",
+    body: "A labelled monthly slot for a Lagos restaurant, beach resort or hangout on the year-round Lagos guides. Quoted by email. Listing a sourced place stays free.",
+  },
+  {
     title: "Tracked ticket link",
     body: "Your ticket button counts clicks from this site so you can see what it sends you. If your ticket platform supports a partner or referral code, we can use it.",
   },

@@ -81,19 +81,19 @@ export function fitDescription(input: string, fillers: string[] = descFillers) {
  */
 export const staticSeo: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "Dirty December | Detty December & West Africa Travel",
+    title: "Dirty December 2026 | Detty December Lagos & Accra",
     description:
-      "Plan your trip with Dirty December, an independent West Africa travel directory for Detty December events, hotels, restaurants and year-round city guides.",
+      "Detty December 2026 events in Lagos, Accra and Ghana, with ticket links, restaurant and beach guides, and a Lagos weekend budget calculator.",
   },
   "/events": {
-    title: "West Africa Events Calendar: Concerts, Festivals & Parties",
+    title: "Detty December Events 2026: Lagos, Accra and Ghana",
     description:
-      "Find upcoming concerts, festivals and parties across West Africa by date and city. Check venues and follow official ticket or organiser links where available.",
+      "Find Detty December 2026 events in Lagos, Accra and Ghana by date. Check venues and follow official ticket or organiser links where available.",
   },
   "/detty-december": {
-    title: "Detty December 2026: Events, Dates, Cities & Travel Guide",
+    title: "Detty December 2026: Nigeria, Ghana Events & Tickets",
     description:
-      "Find Detty December 2026 dates, confirmed events in Nigeria and Ghana, city guides, where to stay and official ticket links. Plan your homecoming.",
+      "Detty December 2026 dates and confirmed events in Nigeria and Ghana, with Lagos and Accra guides, ticket links, stays and a trip budget calculator.",
   },
   "/west-africa": {
     title: "West Africa Travel Guides: Year-Round, in English & French",
@@ -101,9 +101,9 @@ export const staticSeo: Record<string, { title: string; description: string }> =
       "Explore West Africa year-round: city guides in English and French, heritage routes, hotels, restaurants, nightlife and Detty December events.",
   },
   "/cities": {
-    title: "West Africa City Guides: Lagos, Accra, Abuja, Abidjan & More",
+    title: "Lagos, Accra & West Africa City Guides for 2026 Trips",
     description:
-      "City guides for Lagos, Accra, Abuja, Abidjan, Calabar and more: what is on in December, where to stay and the places worth knowing before you travel.",
+      "City guides for Lagos, Accra, Abuja, Abidjan and Calabar: Detty December 2026 events, where to stay, restaurants, beaches and places worth knowing.",
   },
   "/places": {
     title: "Hotels, Restaurants & Clubs in Lagos, Accra & West Africa",
@@ -239,6 +239,31 @@ export const staticSeo: Record<string, { title: string; description: string }> =
     title: "Detty December 2026 First-Timer's Guide: Lagos Tips",
     description:
       "A first-timer's Detty December 2026 guide for Lagos: transport, budgeting, what to wear, tickets and safety, with links to official pages and listings on file.",
+  },
+  "/lagos": {
+    title: "Lagos Year-Round Guides: Food, Beaches and Weekends",
+    description:
+      "Year-round Lagos guides for affordable jollof, beach resorts, birthday hangouts and a weekend budget calculator in naira, pounds and dollars.",
+  },
+  "/lagos/affordable-restaurants-jollof": {
+    title: "Best Affordable Restaurants and Jollof Spots in Lagos",
+    description:
+      "Affordable restaurants and jollof spots in Lagos by neighbourhood: VI, Lekki, Ikeja, Yaba and Surulere, with naira price bands and listed venues.",
+  },
+  "/lagos/beach-resorts-weekend-getaways": {
+    title: "Lagos Beach Resorts and Weekend Getaways: Day Passes",
+    description:
+      "Lagos beach resorts and weekend getaways with day-pass price bands, listed Ilashe and Lekki stays, and labelled hotel searches on partner sites.",
+  },
+  "/lagos/birthday-date-night-hangouts": {
+    title: "Lagos Birthday, Date Night and Group Hangout Guide",
+    description:
+      "Plan a Lagos birthday, date night or group hangout with listed restaurants, clubs, cinemas and beaches, plus naira planning bands for two or a group.",
+  },
+  "/lagos/weekend-budget-calculator": {
+    title: "Lagos Weekend and Detty December Budget Calculator",
+    description:
+      "Estimate a Lagos weekend or Detty December trip in naira, pounds and dollars. Pick days, Mainland or Island, vibe and activities, then share the total.",
   },
   "/feedback": {
     title: "Send Feedback or Report a Correction | Dirty December",

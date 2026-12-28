@@ -207,9 +207,9 @@ export function AdminSettingsView({
           />
           <SettingsRow
             label="Google Analytics"
-            env={["NEXT_PUBLIC_GA_MEASUREMENT_ID"]}
+            env={["NEXT_PUBLIC_GA_MEASUREMENT_ID", "NEXT_PUBLIC_GA_ID"]}
             badge={gaOn ? { tone: "on", text: "On" } : { tone: "off", text: "Off" }}
-            detail="On in production with the built-in Dirty December measurement ID. Set NEXT_PUBLIC_GA_MEASUREMENT_ID to override, or to off to disable."
+            detail="On with the built-in Dirty December measurement ID G-WHF2P9X0Y6. Set NEXT_PUBLIC_GA_MEASUREMENT_ID or NEXT_PUBLIC_GA_ID to override, or to off to disable."
           />
           <p className="border-t border-ink/10 pt-3 text-sm leading-6 text-muted">
             Change these with Vercel env vars and redeploy. There is no in-panel writer for them.

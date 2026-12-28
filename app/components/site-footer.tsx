@@ -27,6 +27,8 @@ const footerGroups = [
     number: "02",
     title: "Plan",
     links: [
+      ["Lagos year-round", "/lagos"],
+      ["Lagos budget calculator", "/lagos/weekend-budget-calculator"],
       ["Season guides", "/guides"],
       ["2026 calendar", "/detty-december/calendar"],
       ["Things to do in Lagos", "/guides/things-to-do-in-lagos-in-december-2026"],

@@ -10,7 +10,7 @@ export function HomeStartNav() {
   return (
     <HomeSection
       id="explore-places"
-      number="03"
+      number="04"
       kicker="Where to go"
       title="Explore places"
       titleId="explore-places-heading"
