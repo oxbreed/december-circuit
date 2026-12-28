@@ -196,6 +196,8 @@ export default async function PlacePage({
           name={place.name}
           city={place.city}
           country={place.country}
+          area={place.area}
+          category={place.category}
           placement="place-page"
         />
       ) : null}

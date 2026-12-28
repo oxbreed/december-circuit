@@ -50,6 +50,8 @@ function PartnerRow({
   city,
   country,
   name,
+  area,
+  category,
   placement,
   variant = "pill",
 }: {
@@ -57,6 +59,8 @@ function PartnerRow({
   city?: string;
   country?: string;
   name?: string;
+  area?: string;
+  category?: string;
   placement: string;
   variant?: "pill" | "link";
 }) {
@@ -67,7 +71,7 @@ function PartnerRow({
         return (
           <li key={slug}>
             <PartnerLink
-              href={goHref(slug, { city, country, name, placement })}
+              href={goHref(slug, { city, country, name, area, category, placement })}
               partner={slug}
               placement={placement}
               event={clickEventFor(meta.kind)}
@@ -124,11 +128,15 @@ export function ListedStayPartners({
   name,
   city,
   country,
+  area,
+  category,
   placement,
 }: {
   name: string;
   city: string;
   country: string;
+  area?: string;
+  category?: string;
   placement: string;
 }) {
   const earning = anyEarning(stayPartnerSlugs);
@@ -139,7 +147,15 @@ export function ListedStayPartners({
         Searches for “{name}” in {city}. The stay may or may not be listed there; prices and
         availability are on their site, not here.
       </p>
-      <PartnerRow slugs={stayPartnerSlugs} name={name} city={city} country={country} placement={placement} />
+      <PartnerRow
+        slugs={stayPartnerSlugs}
+        name={name}
+        city={city}
+        country={country}
+        area={area}
+        category={category}
+        placement={placement}
+      />
       <PartnerDisclosure earning={earning} />
     </section>
   );
