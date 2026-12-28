@@ -3,10 +3,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { partnerEarning } from "../../affiliate-config";
 import { goHref } from "../../affiliate-partners";
+import { HubEditorial, HubFaqList } from "../../components/hub-editorial";
 import { JsonLd } from "../../components/json-ld";
 import { LagosGuideShell, lagosLink } from "../../components/lagos-guide-chrome";
 import { PartnerLink } from "../../components/tracked-link";
-import { breadcrumbJsonLd, webPageJsonLd } from "../../jsonld";
+import {
+  breadcrumbJsonLd,
+  faqPageJsonLdFor,
+  listedPlacesItemListJsonLd,
+  touristDestinationJsonLd,
+  webPageJsonLd,
+} from "../../jsonld";
 import {
   lagosCalculatorPath,
   lagosGuideIndex,
@@ -34,7 +41,7 @@ export async function generateMetadata({
   if (!hood) return { title: "Lagos neighbourhood" };
   return pageMetadata({
     title: `${hood.name} Lagos: stays, food and nights`,
-    description: `${hood.name} on dirtydecember.info: sourced hotels, restaurants and venues already on file, plus Lagos guides and a neighbourhood hotel search.`,
+    description: `${hood.name}, Lagos: ${hood.overview}`,
     path: hood.path,
   });
 }
@@ -57,6 +64,10 @@ export default async function LagosNeighbourhoodPage({
   };
   const bookingHref = goHref("booking", stayQuery);
   const expediaHref = goHref("expedia", stayQuery);
+  const itemList = listedPlacesItemListJsonLd({
+    name: `Listed places in ${hood.name}, Lagos`,
+    places,
+  });
 
   return (
     <>
@@ -74,6 +85,17 @@ export default async function LagosNeighbourhoodPage({
           { name: hood.name, path: hood.path },
         ])}
       />
+      <JsonLd
+        data={touristDestinationJsonLd({
+          path: hood.path,
+          name: `${hood.name}, Lagos`,
+          description: hood.overview,
+          locality: hood.name === "Mainland" ? "Lagos" : hood.name,
+          country: "Nigeria",
+        })}
+      />
+      {itemList ? <JsonLd data={itemList} /> : null}
+      <JsonLd data={faqPageJsonLdFor(hood.path, hood.faqs)} />
       <LagosGuideShell
         breadcrumbs={[
           { name: "Home", href: "/" },
@@ -100,6 +122,8 @@ export default async function LagosNeighbourhoodPage({
           />
           <figcaption className="mt-2 text-xs leading-5 text-muted">{hood.image.caption}</figcaption>
         </figure>
+
+        <HubEditorial copy={hood} />
 
         <p className="mt-8 flex flex-wrap gap-3">
           <PartnerLink
@@ -163,6 +187,8 @@ export default async function LagosNeighbourhoodPage({
             </Link>
           </p>
         </section>
+
+        <HubFaqList items={hood.faqs} />
       </LagosGuideShell>
     </>
   );

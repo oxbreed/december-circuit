@@ -64,6 +64,29 @@ export function HomeHero() {
             Guides
           </Link>
         </nav>
+        <nav aria-label="City and neighbourhood hubs" className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink">
+          <Link href="/lagos" className="inline-flex min-h-10 items-center underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+            Lagos
+          </Link>
+          <Link href="/lagos/victoria-island" className="inline-flex min-h-10 items-center underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+            Victoria Island
+          </Link>
+          <Link href="/lagos/ikoyi" className="inline-flex min-h-10 items-center underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+            Ikoyi
+          </Link>
+          <Link href="/lagos/lekki" className="inline-flex min-h-10 items-center underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+            Lekki
+          </Link>
+          <Link href="/lagos/mainland" className="inline-flex min-h-10 items-center underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+            Mainland
+          </Link>
+          <Link href="/accra" className="inline-flex min-h-10 items-center underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+            Accra
+          </Link>
+          <Link href="/abuja" className="inline-flex min-h-10 items-center underline decoration-ink/30 underline-offset-4 hover:text-oxide">
+            Abuja
+          </Link>
+        </nav>
       </div>
     </section>
   );

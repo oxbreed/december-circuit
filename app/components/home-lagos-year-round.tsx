@@ -7,7 +7,7 @@ export function HomeLagosYearRound() {
   return (
     <HomeSection
       id="lagos-year-round"
-      number="03"
+      number="04"
       kicker="Year-round Lagos"
       title="Eat, beach, hang out, budget"
       titleId="lagos-year-round-heading"

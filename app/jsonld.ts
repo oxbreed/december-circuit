@@ -335,6 +335,56 @@ export function categoryPlacesItemListJsonLd(
   };
 }
 
+export function touristDestinationJsonLd({
+  path,
+  name,
+  description,
+  locality,
+  country,
+}: {
+  path: string;
+  name: string;
+  description: string;
+  locality: string;
+  country: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "TouristDestination",
+    "@id": `${absoluteUrl(path)}#destination`,
+    name,
+    url: absoluteUrl(path),
+    description,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: locality,
+      addressCountry: country,
+    },
+  };
+}
+
+export function listedPlacesItemListJsonLd({
+  name,
+  places,
+}: {
+  name: string;
+  places: { name: string; slug: string }[];
+}) {
+  if (places.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: places.length,
+    itemListElement: places.map((place, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: place.name,
+      url: absoluteUrl(`/place/${place.slug}`),
+    })),
+  };
+}
+
 export function webPageJsonLd({
   path,
   name,
