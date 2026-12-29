@@ -60,3 +60,9 @@ test("invalid or timezone-free exact ends fall back to calendar expiry", () => {
     assert.equal(isEventExpired({ ...row("31 December"), endsAt }, asDate("2026-12-31T23:01:00Z")), true);
   }
 });
+
+test("Uli overnight event stays available until 7 am WAT on 31 December", () => {
+  const uli = { ...row("30 December 2026", "Uli, Nigeria"), timeZone: "Africa/Lagos", endsAt: "2026-12-31T07:00:00+01:00" };
+  assert.equal(isEventExpired(uli, asDate("2026-12-31T05:59:59Z")), false);
+  assert.equal(isEventExpired(uli, asDate("2026-12-31T06:00:00Z")), true);
+});

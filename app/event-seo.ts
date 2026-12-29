@@ -11,6 +11,7 @@ import type { CircuitEvent } from "./events";
 
 /** Performers named in each sourced summary, keyed by sourceId then name. */
 const performersBySource: Record<string, string[]> = {
+  "uli-music-fest-2026": ["Timaya", "Phyno"],
   "timaya-day-5-2027": ["Timaya", "Tiwa Savage", "Awilo Longomba", "Fola", "Mr P"],
   "oriade-residency": ["Davido"],
   "detty-december-fest": [

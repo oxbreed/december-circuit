@@ -151,3 +151,15 @@ test("SWAGUU updates the existing event and uses the corrected overnight origina
   assert.equal(matches[0].href, "/events/lagos-29-december-2026-seyi-vibez-swaguu-live-concert");
   assert.equal(featuredRailFrom(events, new Date("2026-12-30T03:00:00Z")).top.some((card) => card.id === "swaguu-live"), false);
 });
+
+test("Uli Music Festival is featured once with original poster and verified date", () => {
+  const { top } = featuredRailFrom(events, new Date("2026-12-29T17:00:00Z"));
+  const cards = top.filter(card => card.id === "uli-music-fest");
+  assert.equal(cards.length, 1);
+  assert.equal(cards[0].artist, "Timaya & Phyno");
+  assert.equal(cards[0].date, "30 December 2026");
+  assert.equal(cards[0].poster?.src, "/events/uli-music-fest-2026.webp");
+  assert.ok(cards[0].href.includes("uli-30-december-2026-uli-music-festival-2-kings-concert"));
+  assert.ok(railIsDateOrdered(top));
+  assert.equal(featuredRailFrom(events, new Date("2026-12-31T06:00:00Z")).top.some(card => card.id === "uli-music-fest"), false);
+});
