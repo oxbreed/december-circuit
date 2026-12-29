@@ -35,6 +35,21 @@ type AddedSpec = {
  */
 const addedWithImages: readonly AddedSpec[] = [
   {
+    id: "uli-music-fest",
+    sourceId: "uli-music-fest-2026",
+    when: "30 December 2026",
+    artist: "Timaya & Phyno",
+    title: "Uli Music Festival, 2 Kings Concert",
+    poster: {
+      src: "/events/uli-music-fest-2026.webp",
+      alt: "Official Uli Music Festival 2026 concert flyer, Timaya and Phyno",
+      name: "Uli Music Festival 2026",
+      city: "Uli, Anambra",
+      credit: "Five Star Music / Kcee, supplied official promotional flyer.",
+      creditUrl: "https://www.instagram.com/iam_kcee/",
+    },
+  },
+  {
     id: "timaya-day-5",
     sourceId: "timaya-day-5-2027",
     when: "1 January 2027",
