@@ -72,3 +72,15 @@ test("Vector Cue-Rated exposes verified date and ticket source without inventing
   assert.deepEqual(schema.performer, [{"@type":"PerformingGroup",name:"Vector"}]);
   assert.deepEqual(schema.offers, {"@type":"Offer",url:"https://www.ariiyatickets.com/event/cue-rated/"});
 });
+
+test("DayBreeze New Year listing uses its single-date organiser source and free entry", () => {
+  const rows = seedEvents.filter(row => /daybreeze/i.test(row.sourceId ?? ""));
+  assert.equal(rows.length, 1);
+  const event = rows[0];
+  const schema = eventJsonLd(event);
+  assert.equal(schema.startDate, "2027-01-03T14:00:00+01:00");
+  assert.equal(schema.endDate, "2027-01-04T00:00:00+01:00");
+  assert.equal((schema.location as {name:string}).name, "Haven 11 Rooftop");
+  assert.deepEqual(schema.performer, [{"@type":"PerformingGroup",name:"Crowd Kontroller"}]);
+  assert.deepEqual(schema.offers, {"@type":"Offer",url:"https://ourdaybreeze.pv.pro/events/daybreeze-27",price:0,priceCurrency:"NGN"});
+});

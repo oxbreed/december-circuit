@@ -35,6 +35,21 @@ type AddedSpec = {
  */
 const addedWithImages: readonly AddedSpec[] = [
   {
+    id: "daybreeze-all-white",
+    sourceId: "daybreeze-all-white-2027",
+    when: "3 January 2027",
+    artist: "DayBreeze",
+    title: "All-White New Year Party, Haven 11",
+    poster: {
+      src: "/events/daybreeze-all-white-2027.webp",
+      alt: "Official DayBreeze and Naija Nation All-White New Year Party flyer, 3 January 2027, Haven 11",
+      name: "DayBreeze: All-White New Year Party",
+      city: "Lagos",
+      credit: "DayBreeze / Naija Nation, official 3 January promotional artwork.",
+      creditUrl: "https://ourdaybreeze.pv.pro/events/daybreeze-27",
+    },
+  },
+  {
     id: "vector-cue-rated",
     sourceId: "vector-cue-rated-2027",
     when: "1 January 2027",
