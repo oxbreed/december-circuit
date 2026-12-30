@@ -53,7 +53,6 @@ export const metadata: Metadata = {
   applicationName: siteName,
   authors: [{ name: publisherName }],
   publisher: publisherName,
-  alternates: { canonical: "/" },
   openGraph: {
     title: staticSeo["/"].title,
     description: staticSeo["/"].description,
@@ -76,7 +75,6 @@ export const metadata: Metadata = {
     description: staticSeo["/"].description,
     images: [defaultShareImage.url],
   },
-  robots: { index: true, follow: true },
   category: "travel",
   // Search-engine ownership tags. The env vars override these defaults when set in Vercel.
   // Google also verifies through /googlee04c5399f26464ef.html.

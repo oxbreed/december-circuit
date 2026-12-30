@@ -1,4 +1,6 @@
-import { liveEvents } from "../live-directory";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { liveEvents, livePlacesOnFile } from "../live-directory";
 import Link from "next/link";
 import { disclaimer } from "../brand";
 import { Breadcrumbs } from "../components/breadcrumbs";
@@ -16,10 +18,15 @@ export const metadata = pageMetadata({
   path: "/cities",
 });
 
-export default async function CitiesIndexPage() {
-  const events = await liveEvents();
-  const cities = citiesOnFile(events);
-  const countries = countriesOnFile(events);
+export default function CitiesIndexPage() {
+  return <Suspense fallback={<main id="top" className="mx-auto max-w-6xl px-5 pt-28">Loading directory…</main>}><CitiesIndexBody /></Suspense>;
+}
+
+async function CitiesIndexBody() {
+  await connection();
+  const [events, places] = await Promise.all([liveEvents(), livePlacesOnFile()]);
+  const cities = citiesOnFile(events, places);
+  const countries = countriesOnFile(events, places);
   const byCountry = new Map<string, typeof cities>();
   for (const city of cities) {
     const list = byCountry.get(city.country) ?? [];

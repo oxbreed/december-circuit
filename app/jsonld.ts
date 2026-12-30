@@ -301,7 +301,6 @@ export function listedPlaceJsonLd(place: PlaceRecord) {
     description: placeDescription(place),
     address: {
       "@type": "PostalAddress",
-      ...(place.area ? { streetAddress: place.area } : {}),
       addressLocality: place.city,
       addressCountry: place.country,
     },

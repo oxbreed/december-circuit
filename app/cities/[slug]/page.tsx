@@ -1,9 +1,11 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { bilingualGuides } from "../../bilingual-travel-guides";
 import { GuideLanguageLinks } from "../../components/guide-language-links";
 import { DestinationDirectoryLinks } from "../../components/destination-directory-links";
 import { heritageItineraryFor } from "../../city-itineraries";
 import { HeritageItinerary } from "../../components/heritage-itinerary";
-import { liveEvents } from "../../live-directory";
+import { liveEvents, livePlacesOnFile } from "../../live-directory";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -42,9 +44,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const events = await liveEvents();
-  const city = cityBySlug(slug, events);
-  if (!city) return { title: "City" };
+  const [events, places] = await Promise.all([liveEvents(), livePlacesOnFile()]);
+  const city = cityBySlug(slug, events, places);
+  if (!city) return { title: "City not found", robots: { index: false, follow: false }, alternates: { canonical: null } };
   const thin = cityIsThin(city);
   return pageMetadata({
     title: fitTitleFrom(
@@ -80,20 +82,21 @@ export async function generateMetadata({
   });
 }
 
-export default async function CityPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default function CityPage({ params }: { params: Promise<{ slug: string }> }) {
+  return <Suspense fallback={<main id="top" className="mx-auto max-w-6xl px-5 pt-28">Loading directory…</main>}><CityBody params={params} /></Suspense>;
+}
+
+async function CityBody({ params }: { params: Promise<{ slug: string }> }) {
+  await connection();
   const { slug } = await params;
-  const events = await liveEvents();
-  const city = cityBySlug(slug, events);
+  const [events, places] = await Promise.all([liveEvents(), livePlacesOnFile()]);
+  const city = cityBySlug(slug, events, places);
   if (!city) notFound();
   const description = cityDescription(city);
   const heritageItinerary = heritageItineraryFor(city.slug);
   const bilingualGuide = bilingualGuides.find((guide) => guide.citySlug === city.slug);
   const path = `/cities/${city.slug}`;
-  const country = countriesOnFile(events).find((item) => item.country === city.country);
+  const country = countriesOnFile(events, places).find((item) => item.country === city.country);
   const placesWithPins = cityPlacesItemListJsonLd(city);
   const thin = cityIsThin(city);
   const verified = cityVerifiedCount(city);

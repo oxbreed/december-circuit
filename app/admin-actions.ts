@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { isSupportStatus } from "./support/topics";
 import { setSupportRequestStatus } from "./support/requests";
 import { decideApprovals } from "./admin-approvals";
@@ -25,6 +25,7 @@ function idsFromForm(formData: FormData) {
 }
 
 function revalidatePublic() {
+  updateTag("public-directory");
   revalidatePath("/admin");
   revalidatePath("/events");
   revalidatePath("/places");

@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Breadcrumbs } from "../components/breadcrumbs";
@@ -34,6 +35,7 @@ export default function EventsPage() {
 }
 
 async function EventsPageBody() {
+  await connection();
   const events = await liveEvents();
   const listed = events.map((event) => {
     const view = presentEvent(event);

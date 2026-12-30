@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -17,7 +18,7 @@ import { pinForName } from "../../geo";
 import { lagosNeighbourhoods, lagosNeighbourhoodsFor } from "../../lagos-neighbourhoods";
 import { quietDisclosure } from "../../quiet-disclosure";
 import { breadcrumbJsonLd, listedPlaceJsonLd } from "../../jsonld";
-import { categorySlug, placeBySlug, placeDescription, placesOnFile } from "../../place-catalog";
+import { categorySlug, placeDescription, placesOnFile } from "../../place-catalog";
 import { liveEvents, livePlaceBySlug, livePlacesOnFile } from "../../live-directory";
 import { pageMetadata } from "../../site";
 import { categorySingular, fitTitleFrom } from "../../seo";
@@ -47,8 +48,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const place = (await livePlaceBySlug(slug)) ?? placeBySlug(slug);
-  if (!place) return { title: "Place" };
+  const place = await livePlaceBySlug(slug);
+  if (!place) return { title: "Place not found", robots: { index: false, follow: false }, alternates: { canonical: null } };
   return pageMetadata({
     title: fitTitleFrom([
       `${place.name}: ${categorySingular(place.category)} in ${place.city}, ${place.country}`,
@@ -65,19 +66,21 @@ export async function generateMetadata({
   });
 }
 
-export default async function PlacePage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default function PlacePage({ params }: { params: Promise<{ slug: string }> }) {
+  return <Suspense fallback={<main id="top" className="mx-auto max-w-6xl px-5 pt-28">Loading directory…</main>}><PlaceBody params={params} /></Suspense>;
+}
+
+async function PlaceBody({ params }: { params: Promise<{ slug: string }> }) {
+  await connection();
   const { slug } = await params;
-  const place = (await livePlaceBySlug(slug)) ?? placeBySlug(slug);
+  const place = await livePlaceBySlug(slug);
   if (!place) notFound();
 
-  const city = cityRecordFor(place.city, place.country);
-  const country = countriesOnFile().find((item) => item.country === place.country);
+  const livePlaces = await livePlacesOnFile();
+  const city = cityRecordFor(place.city, place.country, livePlaces);
+  const country = countriesOnFile([], livePlaces).find((item) => item.country === place.country);
   const pin = pinForName(place.city, place.name);
-  const related = (await livePlacesOnFile()).filter(
+  const related = livePlaces.filter(
     (item) =>
       item.slug !== place.slug &&
       item.city === place.city &&

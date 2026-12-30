@@ -1,5 +1,5 @@
 import "server-only";
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { cache } from "react";
 import { isMissingRelationError, requireAdminService } from "./admin-guard";
 import { recordAdminAudit } from "./admin-audit";
@@ -131,6 +131,7 @@ export const listDirectoryEntries = cache(async (kind?: DirectoryKind): Promise<
 
 async function loadPublicDirectoryEntries(): Promise<DirectoryEntry[]> {
   "use cache";
+  cacheTag("public-directory");
   cacheLife({ stale: 60, revalidate: 60, expire: 300 });
   try {
     const { createServiceClient } = await import("./supabase/server");

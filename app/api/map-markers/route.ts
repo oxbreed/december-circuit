@@ -1,6 +1,7 @@
-import { liveEvents } from "../../live-directory";
+import { liveEvents, livePlacesOnFile } from "../../live-directory";
 import { mapMarkersOnFile } from "../../map-markers";
 
 export async function GET() {
-  return Response.json(mapMarkersOnFile(await liveEvents()));
+  const [events, places] = await Promise.all([liveEvents(), livePlacesOnFile()]);
+  return Response.json(mapMarkersOnFile(events, places));
 }

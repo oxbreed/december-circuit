@@ -43,7 +43,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const resolved = await reviewEventBySlug(slug);
-  if (!resolved) return { title: "Event" };
+  if (!resolved) return { title: "Event not found", robots: { index: false, follow: false }, alternates: { canonical: null } };
   const { event } = resolved;
   const view = presentEvent(event);
   const francophone = /abidjan|cotonou|conakry|dakar|lome|lomé|douala/i.test(event.region);

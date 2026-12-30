@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import Link from "next/link";
 import { disclaimer } from "../../brand";
 import { citiesOnFile } from "../../cities";
@@ -32,7 +34,12 @@ const festiveDates = [
   { id: "new-year-events", title: "New Year’s Eve and New Year’s Day events", start: "2026-12-31", end: "2027-01-01" },
 ] as const;
 
-export default async function DettyDecemberCalendarPage() {
+export default function DettyDecemberCalendarPage() {
+  return <Suspense fallback={<main id="top" className="mx-auto max-w-6xl px-5 pt-28">Loading calendar…</main>}><CalendarBody /></Suspense>;
+}
+
+async function CalendarBody() {
+  await connection();
   const events = (await liveEvents()).filter((event) => inDettyDecember2026(event.when));
   const sorted = sortByStart(events);
   const festiveListings = festiveDates.map((window) => ({

@@ -1,5 +1,7 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { DestinationDirectoryLinks } from "../../components/destination-directory-links";
-import { liveEvents } from "../../live-directory";
+import { liveEvents, livePlacesOnFile } from "../../live-directory";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -35,8 +37,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const country = countryBySlug(slug, await liveEvents());
-  if (!country) return { title: "Country" };
+  const [events, places] = await Promise.all([liveEvents(), livePlacesOnFile()]);
+  const country = countryBySlug(slug, events, places);
+  if (!country) return { title: "Country not found", robots: { index: false, follow: false }, alternates: { canonical: null } };
   return pageMetadata({
     title: fitTitleFrom(
       country.slug === "cote-d-ivoire"
@@ -45,7 +48,7 @@ export async function generateMetadata({
             "Côte d’Ivoire Travel Guide: Abidjan Cities & Events",
           ]
         : [
-            `${country.country} Travel Guide: Cities & December 2026 Events`,
+            `${country.country} Travel Guide: Cities, Places & Events`,
             `${country.country} Detty December 2026: Cities & Events`,
             `${country.country} Travel Guide: Cities, Places & Events`,
           ],
@@ -55,13 +58,15 @@ export async function generateMetadata({
   });
 }
 
-export default async function CountryPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default function CountryPage({ params }: { params: Promise<{ slug: string }> }) {
+  return <Suspense fallback={<main id="top" className="mx-auto max-w-6xl px-5 pt-28">Loading directory…</main>}><CountryBody params={params} /></Suspense>;
+}
+
+async function CountryBody({ params }: { params: Promise<{ slug: string }> }) {
+  await connection();
   const { slug } = await params;
-  const country = countryBySlug(slug, await liveEvents());
+  const [events, places] = await Promise.all([liveEvents(), livePlacesOnFile()]);
+  const country = countryBySlug(slug, events, places);
   if (!country) notFound();
   const description = countryDescription(country);
   const path = `/countries/${country.slug}`;

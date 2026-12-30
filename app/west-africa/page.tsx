@@ -1,7 +1,9 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { bilingualGuides } from "../bilingual-travel-guides";
 import { GuideLanguageLinks } from "../components/guide-language-links";
 import { heritageItineraries, heritageItineraryHref } from "../city-itineraries";
-import { liveEvents } from "../live-directory";
+import { liveEvents, livePlacesOnFile } from "../live-directory";
 import Link from "next/link";
 import { disclaimer } from "../brand";
 import { Breadcrumbs } from "../components/breadcrumbs";
@@ -30,13 +32,18 @@ export const metadata = pageMetadata({
   image: shareImageForCity("Lagos"),
 });
 
-export default async function WestAfricaPage() {
-  const events = await liveEvents();
-  const listedCountries = countriesOnFile(events).filter((country) => country.placeCount > 0);
+export default function WestAfricaPage() {
+  return <Suspense fallback={<main id="top" className="mx-auto max-w-6xl px-5 pt-28">Loading directory…</main>}><WestAfricaBody /></Suspense>;
+}
+
+async function WestAfricaBody() {
+  await connection();
+  const [events, places] = await Promise.all([liveEvents(), livePlacesOnFile()]);
+  const listedCountries = countriesOnFile(events, places).filter((country) => country.placeCount > 0);
   const countries = listedCountries.filter((country) => country.slug !== "cameroon");
   const nearby = listedCountries.filter((country) => country.slug === "cameroon");
-  const categories = categoryIndex();
-  const cities = citiesOnFile(events);
+  const categories = categoryIndex(places);
+  const cities = citiesOnFile(events, places);
 
   return (
     <main id="top" className="mx-auto w-full max-w-6xl px-5 pb-28 pt-28 md:px-8 md:pt-36 lg:pb-16">

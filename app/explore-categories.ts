@@ -4,6 +4,7 @@
  * so Shopping / Car shops / Landmarks are crawlable without inventing directory pins.
  */
 
+import { places, type Place } from "./places";
 import { slugify } from "./cities";
 import { poiKindFilters, type PoiKind } from "./poi-client";
 import { categoriesOnFile as curatedCategoriesOnFile } from "./place-catalog";
@@ -111,8 +112,8 @@ export type CategoryIndexItem = {
  * Union of curated place categories and Explore hubs for /west-africa, sitemap, and
  * generateStaticParams. Curated counts win when a slug already exists in places.ts.
  */
-export function categoryIndex(): CategoryIndexItem[] {
-  const curated = curatedCategoriesOnFile();
+export function categoryIndex(listedPlaces: readonly Place[] = places): CategoryIndexItem[] {
+  const curated = curatedCategoriesOnFile(listedPlaces);
   const bySlug = new Map<string, CategoryIndexItem>();
 
   for (const item of curated) {
@@ -149,8 +150,8 @@ export function categoryIndex(): CategoryIndexItem[] {
   );
 }
 
-export function categoryIndexBySlug(slug: string): CategoryIndexItem | null {
-  return categoryIndex().find((item) => item.slug === slug) ?? null;
+export function categoryIndexBySlug(slug: string, listedPlaces: readonly Place[] = places): CategoryIndexItem | null {
+  return categoryIndex(listedPlaces).find((item) => item.slug === slug) ?? null;
 }
 
 /** Stable slug helper for tests / callers that only have a category label. */

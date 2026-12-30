@@ -16,7 +16,8 @@ import {
 } from "../../jsonld";
 import { lagosResortsPath, resortFaqs } from "../../lagos-guides";
 import { placeIsThin } from "../../place-seo";
-import { placesOnFile } from "../../place-catalog";
+import type { PlaceRecord } from "../../place-catalog";
+import { livePlacesOnFile } from "../../live-directory";
 import { pageMetadata } from "../../site";
 
 export const metadata = pageMetadata({
@@ -39,8 +40,7 @@ const resortNames = [
 
 const beachNames = ["Elegushi Beach", "Eleko Beach", "Tarkwa Bay Beach"];
 
-function listed(names: string[]) {
-  const catalog = placesOnFile();
+function listed(names: string[], catalog: readonly PlaceRecord[]) {
   return names.flatMap((name) => {
     const place = catalog.find((item) => item.city === "Lagos" && item.name === name);
     if (!place) return [];
@@ -49,9 +49,10 @@ function listed(names: string[]) {
   });
 }
 
-export default function LagosResortsPage() {
-  const resorts = listed(resortNames);
-  const beaches = listed(beachNames);
+export default async function LagosResortsPage() {
+  const catalog = await livePlacesOnFile();
+  const resorts = listed(resortNames, catalog);
+  const beaches = listed(beachNames, catalog);
 
   return (
     <>

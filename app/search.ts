@@ -1,6 +1,8 @@
-import { eventNameAndVenue, eventSlug } from "./event-view";
+import { presentEvent, eventSlug } from "./event-view";
 import { events } from "./events";
-import { placesOnFile } from "./place-catalog";
+import { placesOnFile, type PlaceRecord } from "./place-catalog";
+import { bilingualGuides, guidePath } from "./bilingual-travel-guides";
+import { heritageItineraries, heritageItineraryHref } from "./city-itineraries";
 import { africaSeoGuides } from "./africa-seo-guides";
 import {
   guidesHubPath,
@@ -191,6 +193,15 @@ function guideCatalog() {
       keywords: `${guide.title} ${guide.description} ${guide.slug} esim wise abidjan french`,
     });
   }
+  for (const pair of bilingualGuides) {
+    for (const lang of ["en", "fr"] as const) {
+      const copy = pair.copy[lang];
+      pages.push({title: copy.title, subtitle: copy.description, href: guidePath(pair, lang), keywords: [pair.city, pair.country, pair[lang], ...copy.stops.map(stop=>stop.title)].join(" ")});
+    }
+  }
+  for (const item of heritageItineraries) {
+    pages.push({title: item.title, subtitle: item.summary, href: heritageItineraryHref(item), keywords:[item.citySlug, "heritage history itinerary", ...item.stops.map(stop=>stop.name)].join(" ")});
+  }
   const visas = visaCheck();
   const destinationWords = visas.destinations
     .map(
@@ -218,7 +229,7 @@ function guideCatalog() {
 const DEFAULT_LIMIT = 12;
 const MAX_LIMIT = 40;
 
-export function searchDirectory(query: string, limit = DEFAULT_LIMIT, listed = events): SearchHit[] {
+export function searchDirectory(query: string, limit = DEFAULT_LIMIT, listed = events, listedPlaces: readonly PlaceRecord[] = placesOnFile()): SearchHit[] {
   const trimmed = query.trim();
   if (!trimmed) return [];
 
@@ -229,7 +240,7 @@ export function searchDirectory(query: string, limit = DEFAULT_LIMIT, listed = e
   const hits: SearchHit[] = [];
 
   for (const event of listed) {
-    const { name, venue } = eventNameAndVenue(event.summary);
+    const { name, venue } = presentEvent(event);
     const haystack = [
       name,
       venue ?? "",
@@ -250,13 +261,14 @@ export function searchDirectory(query: string, limit = DEFAULT_LIMIT, listed = e
     });
   }
 
-  for (const place of placesOnFile()) {
+  for (const place of listedPlaces) {
     const haystack = [
       place.name,
       place.city,
       place.country,
       place.category,
       place.area ?? "",
+      place.detail ?? "",
     ].join(" ");
     const score = scoreHaystack(queryTokens, haystack);
     if (score <= 0) continue;

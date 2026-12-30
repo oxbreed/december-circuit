@@ -111,12 +111,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/get-featured", changeFrequency: "monthly", priority: 0.4 },
     { path: "/disclosure", changeFrequency: "yearly", priority: 0.2 },
     { path: "/cookies", changeFrequency: "yearly", priority: 0.2 },
-    ...countriesOnFile(events).map((country) => ({
+    ...countriesOnFile(events, places).map((country) => ({
       path: `/countries/${country.slug}`,
       changeFrequency: "weekly" as const,
       priority: 0.86,
     })),
-    ...categoryIndex().map((cat) => ({
+    ...categoryIndex(places).filter(cat => cat.count > 0).map((cat) => ({
       path: `/categories/${cat.slug}`,
       changeFrequency: "weekly" as const,
       priority: 0.82,
@@ -127,7 +127,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     })),
     // Thin cities (fewer than 3 verified records) stay noindex and out of the sitemap.
-    ...citiesOnFile(events)
+    ...citiesOnFile(events, places)
       .filter((city) => !cityIsThin(city) && city.slug !== "lagos" && city.slug !== "accra" && city.slug !== "abuja")
       .map((city) => ({
         path: `/cities/${city.slug}`,

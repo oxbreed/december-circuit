@@ -21,7 +21,8 @@ import {
   restaurantFaqs,
 } from "../../lagos-guides";
 import { placeIsThin } from "../../place-seo";
-import { placesOnFile } from "../../place-catalog";
+import type { PlaceRecord } from "../../place-catalog";
+import { livePlacesOnFile } from "../../live-directory";
 import { pageMetadata } from "../../site";
 
 export const metadata = pageMetadata({
@@ -32,8 +33,7 @@ export const metadata = pageMetadata({
   type: "article",
 });
 
-function listedSpots() {
-  const catalog = placesOnFile();
+function listedSpots(catalog: readonly PlaceRecord[]) {
   return listedLagosFoodSpots.flatMap((spot) => {
     const place = catalog.find(
       (item) => item.city === "Lagos" && item.name === spot.name,
@@ -50,8 +50,9 @@ function listedSpots() {
   });
 }
 
-export default function LagosRestaurantsPage() {
-  const spots = listedSpots();
+export default async function LagosRestaurantsPage() {
+  const catalog = await livePlacesOnFile();
+  const spots = listedSpots(catalog);
 
   return (
     <>

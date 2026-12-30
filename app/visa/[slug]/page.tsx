@@ -21,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const page = visaNationality(slug);
-  if (!page) return { title: "Visa" };
+  if (!page) return { title: "Visa not found", robots: { index: false, follow: false }, alternates: { canonical: null } };
   const check = visaCheck();
   return pageMetadata({
     title: fitTitleFrom([
