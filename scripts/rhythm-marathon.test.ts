@@ -1,0 +1,50 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { events } from "../app/events";
+import { eventDateSpan, inDettyDecember2026 } from "../app/event-dates";
+import { presentEvent, eventSlug } from "../app/event-view";
+import { eventJsonLd } from "../app/jsonld";
+import { eventSeoDescription, eventSeoTitle } from "../app/event-seo";
+import { posterForEvent } from "../app/home-featured";
+import { eventKind } from "../app/event-kind";
+import { upcomingEventsFrom } from "../app/upcoming-events";
+import { isEventExpired } from "../app/event-expiry";
+
+test("Rhythm & Roots is a single invite-only announcement with original artwork, not a public Google Event", () => {
+ const matches = events.filter(e => e.sourceId === "rhythm-roots-lagos-2027");
+ assert.equal(matches.length,1); const e = matches[0];
+ assert.deepEqual(eventDateSpan(e.when), {start:"2027-01-02",end:"2027-01-02"});
+ assert.equal(presentEvent(e).category,"Invitation only");
+ assert.equal(e.url,"https://www.instagram.com/p/DhkvArxBNqZ/");
+ assert.match(e.summary,/6 pm WAT/); assert.match(e.summary,/Davido, Yemi Alade and Lojay/);
+ assert.equal(e.ticketsUrl,undefined); assert.equal(e.venue,undefined); assert.equal(e.endsAt,undefined);
+ assert.equal(eventJsonLd(e)["@type"],"WebPage"); assert.equal(eventJsonLd(e).offers,undefined);
+ assert.match(eventSeoTitle(e),/Invitation only/i); assert.match(eventSeoDescription(e),/Invitation only/i);
+ assert.ok(existsSync("public"+posterForEvent(e)!.src));
+ assert.equal(eventSlug(e),"lagos-2-january-2027-rhythm-and-roots-lagos-edition");
+ assert.equal(isEventExpired(e,new Date("2027-01-02T22:59:00Z")),false);
+ assert.equal(isEventExpired(e,new Date("2027-01-02T23:01:00Z")),true);
+});
+
+test("marathon is a single year-round sports event with free registration window, two starts and correct local finish", () => {
+ const matches = events.filter(e => e.sourceId === "access-bank-lagos-city-marathon-2027");
+ assert.equal(matches.length,1); const e=matches[0];
+ assert.deepEqual(eventDateSpan(e.when),{start:"2027-04-24",end:"2027-04-24"});
+ assert.equal(inDettyDecember2026(e.when),false);
+ assert.equal(eventKind(e),"Sport");
+ assert.match(e.summary,/42 km race starts at 6:30 am/);
+ assert.match(e.summary,/10 km race starts at 9:30 am/);
+ assert.match(e.summary,/free from 2 January to 2 February 2027/);
+ assert.equal(e.url,"https://lagoscitymarathon.com/register");
+ assert.equal(e.ticketsUrl,undefined);
+ const ld=eventJsonLd(e);
+ assert.equal(ld["@type"],"SportsEvent"); assert.equal(ld.startDate,"2027-04-24T06:30:00+01:00");
+ assert.equal(ld.endDate,"2027-04-24T12:30:00+01:00"); assert.equal(ld.offers,undefined);
+ assert.match(eventSeoDescription(e),/free registration/i);
+ assert.ok(existsSync("public"+posterForEvent(e)!.src));
+ assert.equal(eventSlug(e),"lagos-24-april-2027-access-bank-lagos-city-marathon");
+ assert.ok(upcomingEventsFrom(new Date("2026-12-30T14:00:00Z")).some(x=>x.sourceId===e.sourceId));
+ assert.equal(isEventExpired(e,new Date("2027-04-24T11:29:00Z")),false);
+ assert.equal(isEventExpired(e,new Date("2027-04-24T11:31:00Z")),true);
+});

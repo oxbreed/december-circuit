@@ -421,6 +421,18 @@ export function webPageJsonLd({
 
 export function eventJsonLd(event: CircuitEvent) {
   const view = presentEvent(event);
+  // An invitation-only announcement is not a public Event rich-result candidate.
+  if (event.listingType === "invitation-only") {
+    return {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": absoluteUrl(view.href),
+      name: view.name,
+      description: event.summary,
+      url: absoluteUrl(view.href),
+      image: absoluteUrl(shareImageForEvent(event).url),
+    } as Record<string, unknown>;
+  }
   // A multi-day tour package is not a fixed-location event for rich results.
   if (event.listingType === "travel-package") {
     return {
@@ -473,7 +485,7 @@ export function eventJsonLd(event: CircuitEvent) {
   const share = shareImageForEvent(event);
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "Event",
+    "@type": event.sourceId === "access-bank-lagos-city-marathon-2027" ? "SportsEvent" : "Event",
     "@id": pageUrl,
     name: view.name,
     description: event.summary,

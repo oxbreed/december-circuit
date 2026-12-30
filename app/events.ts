@@ -8,7 +8,7 @@ export type CircuitEvent = {
   /** Source-backed display name when punctuation in the title is not a sentence break. */
   name?: string;
   /** Bookable multi-day travel package, not a single concert or venue event. */
-  listingType?: "travel-package";
+  listingType?: "travel-package" | "invitation-only";
   /** Optional short venue line for the event page and calendar links. Overrides the venue parsed from the summary. */
   venue?: string;
   organizerNames?: string[];
@@ -53,6 +53,50 @@ export type CircuitEvent = {
  * a Tier-1 source still states the fields. Failed fetches never delete a seed row.
  */
 export const seedEvents: CircuitEvent[] = [
+  {
+    region: "Lagos",
+    when: "2 January 2027",
+    name: "Rhythm & Roots: Lagos Edition (Invitation only)",
+    summary: "Rhythm & Roots: Lagos Edition (Invitation only). The inaugural Lagos cultural homecoming starts at 6 pm WAT on Saturday 2 January. Host Ebo Quansah leads an intimate discussion of culture, identity and legacy with featured panelists Davido, Yemi Alade and Lojay, with a special DJ set by SPINALL. The organiser's announcement explicitly states invitation only; no public tickets, exact venue or end time have been announced.",
+    listingType: "invitation-only",
+    organizerNames: ["Rhythm & Roots"],
+    organizerUrl: "https://www.instagram.com/rhythmandroots.world/",
+    url: "https://www.instagram.com/p/DhkvArxBNqZ/",
+    urlLabel: "Official announcement — invitation only",
+    timeZone: "Africa/Lagos",
+    sourceId: "rhythm-roots-lagos-2027",
+    slug: "lagos-2-january-2027-rhythm-and-roots-lagos-edition",
+    poster: {
+      src: "/events/rhythm-roots-lagos-2027.webp",
+      alt: "Official Rhythm & Roots Lagos Edition promotional flyer, 2 January 2027, invitation only, with Ebo Quansah, Davido, Yemi Alade, Lojay and SPINALL",
+      credit: "Rhythm & Roots, supplied official promotional flyer.",
+      width: 709,
+      height: 884,
+    },
+  },
+  {
+    region: "Lagos",
+    when: "24 April 2027",
+    name: "Access Bank Lagos City Marathon 2027",
+    summary: "Access Bank Lagos City Marathon 2027. The 12th edition takes place on Saturday 24 April. The full 42 km race starts at 6:30 am WAT from Orca Shopping Mall on Ahmadu Bello Way, Eko Atlantic City. The 10 km race starts at 9:30 am WAT from Grace Garden Event Center, Lekki Phase 1; both finish at Eko Atlantic City with the official race closing at 12:30 pm WAT. Registration is free from 2 January to 2 February 2027 per the organiser's registration page; check for available places. Race kits can be collected 19–23 April, 9 am–6 pm at Teslim Balogun Stadium, Surulere.",
+    venue: "Eko Atlantic City, Lagos (finish for both races)",
+    organizerNames: ["Access Bank Lagos City Marathon"],
+    organizerUrl: "https://lagoscitymarathon.com/race",
+    url: "https://lagoscitymarathon.com/register",
+    urlLabel: "Official registration information",
+    timeZone: "Africa/Lagos",
+    endsAt: "2027-04-24T12:30:00+01:00",
+    sourceId: "access-bank-lagos-city-marathon-2027",
+    slug: "lagos-24-april-2027-access-bank-lagos-city-marathon",
+    poster: {
+      src: "/events/access-bank-lagos-city-marathon-2027.webp",
+      alt: "Access Bank Lagos City Marathon official save the date poster: 24 April 2027",
+      credit: "Access Bank Lagos City Marathon, supplied official promotional flyer.",
+      width: 709,
+      height: 875,
+    },
+  },
+
   {
     region: "Lagos",
     when: "2 January 2027 to 3 January 2027",

@@ -207,6 +207,7 @@ export function startDateWithTime(event: CircuitEvent) {
 }
 
 export function offersFor(event: CircuitEvent) {
+  if (event.listingType === "invitation-only") return null;
   // A door-only information page cannot sell tickets online.
   if (event.sourceId === "festival-du-garba-guinee-organiser" &&
       event.summary.includes("there is no online booking")) return null;
@@ -238,6 +239,8 @@ export function eventSeoTitle(event: CircuitEvent) {
   const view = presentEvent(event);
   const date = eventDateShort(event.when);
   const name = view.name;
+  if (event.listingType === "invitation-only") return fitTitleFrom([`${name} ${date}`, name, `${view.region} ${date} | Invitation only`]);
+  if (event.sourceId === "access-bank-lagos-city-marathon-2027") return fitTitleFrom([`Access Bank Lagos City Marathon ${date}`, "Lagos City Marathon 2027: Date & Registration"]);
   if (francophoneRegion(view.region) || francophoneRegion(event.region)) {
     return fitTitleFrom([
       `${name} à ${view.region}, ${date} : billets`,
@@ -257,6 +260,9 @@ export function eventSeoTitle(event: CircuitEvent) {
 export function eventSeoDescription(event: CircuitEvent) {
   const view = presentEvent(event);
   const date = eventDateShort(event.when);
+  if (event.sourceId === "rhythm-roots-lagos-2027") return fitDescription("Rhythm & Roots Lagos: 2 January 2027, 6 pm WAT. Invitation only. Davido, Yemi Alade, Lojay and DJ SPINALL announced; no public tickets.", []);
+  if (event.listingType === "invitation-only") return fitDescription(`${view.name}: ${date} in ${view.region}. Invitation only. ${view.note ?? ""}`, []);
+  if (event.sourceId === "access-bank-lagos-city-marathon-2027") return fitDescription("Access Bank Lagos City Marathon, 24 April 2027. 42 km and 10 km races; free registration 2 January–2 February on the official site.", []);
   if (francophoneRegion(view.region) || francophoneRegion(event.region)) {
     const venue = view.venue ? ` à ${view.venue}` : "";
     const lead = `${view.name} : ${date} à ${view.region}${venue}. Concert et Dirty December / Detty December 2026.`;
