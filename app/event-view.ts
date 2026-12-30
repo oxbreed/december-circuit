@@ -194,7 +194,7 @@ export function presentEvent(event: CircuitEvent) {
     name,
     venue,
     note: eventNote(event.summary, name, parsed.venue),
-    category: event.listingType === "travel-package" ? "Travel package" : (eventKind(event) ?? eventCategory),
+    category: event.listingType === "travel-package" ? "Travel package" : event.listingType === "invitation-only" ? "Invitation only" : (eventKind(event) ?? eventCategory),
     region: event.region,
     when: event.when,
     summary: event.summary,
