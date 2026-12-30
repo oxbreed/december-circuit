@@ -84,3 +84,30 @@ test("DayBreeze New Year listing uses its single-date organiser source and free 
   assert.deepEqual(schema.performer, [{"@type":"PerformingGroup",name:"Crowd Kontroller"}]);
   assert.deepEqual(schema.offers, {"@type":"Offer",url:"https://ourdaybreeze.pv.pro/events/daybreeze-27",price:0,priceCurrency:"NGN"});
 });
+
+test("Three same-day shows retain booking links, sourced finish times and caveats", () => {
+  const expected = [
+    ["itan-ati-alo-2026", "https://awariapp.com/event/itan-ati-alo", "2026-12-30T19:00:00+01:00", /calendar shows 5 pm/],
+    ["rewind-lagos-2026", "https://rewindconcert.com/event/rewind-concert-lagos-2/", "2026-12-31T03:00:00+01:00", /artwork advertises 6 pm/],
+    ["boj-ajebutter-mencf-2026", "https://mainlandblockparty.com/event/boj/?currency=ngn", "2026-12-31T02:00:00+01:00", /exact venue is to be announced/]
+  ] as const;
+  for (const [id, ticket, end, note] of expected) {
+    const rows = seedEvents.filter(e => e.sourceId === id);
+    assert.equal(rows.length, 1);
+    const e = rows[0];
+    assert.match(e.summary, note);
+    const schema = eventJsonLd(e);
+    assert.equal(schema.endDate, end);
+    assert.equal((schema.offers as {url:string}).url, ticket);
+  }
+});
+
+test("Discover Gidi is a December 2027 travel package rather than a date-stamped 2026 concert", () => {
+  const e = seedEvents.find(r => r.sourceId === "discover-gidi-nigeria-2027")!;
+  assert.equal(e.when, "27 December 2027 to 1 January 2028");
+  assert.equal(presentEvent(e).category, "Travel package");
+  assert.equal(e.ticketsUrl, undefined);
+  assert.match(e.summary, /10% processing fee/);
+  assert.match(e.summary, /subject to increase/);
+  assert.equal(eventJsonLd(e)["@type"], "TouristTrip");
+});

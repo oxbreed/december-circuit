@@ -11,6 +11,8 @@ import type { CircuitEvent } from "./events";
 
 /** Performers named in each sourced summary, keyed by sourceId then name. */
 const performersBySource: Record<string, string[]> = {
+  "rewind-lagos-2026": ["DJ Jimmy Jatt", "J Martins", "AY.com", "Baba Fryo", "Klever Jay", "Bracket", "Tony Tetuila", "Sunny Neji", "Shina Peters"],
+  "boj-ajebutter-mencf-2026": ["BOJ", "Ajebutter22"],
   "daybreeze-all-white-2027": ["Crowd Kontroller"],
   "vector-cue-rated-2027": ["Vector"],
   "blaqbonez-big-performer-2026": ["Blaqbonez"],
