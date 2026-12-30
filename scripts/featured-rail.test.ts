@@ -177,3 +177,17 @@ test("Blaqbonez appears once in Featured with the official poster and expires at
   assert.equal(featuredRailFrom(events, new Date("2026-12-31T01:59:59Z")).top.filter(card => card.id === "blaqbonez-big-performer").length, 1);
   assert.equal(featuredRailFrom(events, new Date("2026-12-31T02:00:00Z")).top.some(card => card.id === "blaqbonez-big-performer"), false);
 });
+
+test("Vector Cue-Rated is featured once for New Year's Day and expires after the local date", () => {
+  const now = new Date("2026-12-30T10:00:00Z");
+  const top = featuredRailFrom(events, now).top;
+  const cards = top.filter(card => card.id === "vector-cue-rated");
+  assert.equal(cards.length, 1);
+  assert.equal(cards[0].artist, "Vector");
+  assert.equal(cards[0].date, "1 January 2027");
+  assert.equal(cards[0].poster?.src, "/events/vector-cue-rated-2027.webp");
+  assert.equal(cards[0].href, "/events/lagos-1-january-2027-vector-cue-rated");
+  assert.ok(railIsDateOrdered(top));
+  assert.equal(featuredRailFrom(events, new Date("2027-01-01T22:59:59Z")).top.some(card => card.id === "vector-cue-rated"), true);
+  assert.equal(featuredRailFrom(events, new Date("2027-01-01T23:00:00Z")).top.some(card => card.id === "vector-cue-rated"), false);
+});

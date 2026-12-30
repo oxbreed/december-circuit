@@ -53,6 +53,26 @@ export type CircuitEvent = {
 export const seedEvents: CircuitEvent[] = [
   {
     region: "Lagos",
+    when: "1 January 2027",
+    name: "Vector: Cue-Rated",
+    summary: "Vector: Cue-Rated. Vector brings a fan-curated live set and interactive performances to the J. Randle Centre in Onikan on Friday 1 January. The artist and venue's joint promotional flyer advertises 6 pm WAT, while Ariiya Tickets shows a different start time (08:00); confirm arrival time with the organiser before travelling. Tickets are advertised at ₦20,000 through Ariiya Tickets.",
+    venue: "J. Randle Centre for Yoruba Culture and History, J.K. Randle Road, Onikan, Lagos",
+    url: "https://www.instagram.com/vectorthaviper/",
+    urlLabel: "Artist's event announcement",
+    ticketsUrl: "https://www.ariiyatickets.com/event/cue-rated/",
+    timeZone: "Africa/Lagos",
+    sourceId: "vector-cue-rated-2027",
+    slug: "lagos-1-january-2027-vector-cue-rated",
+    poster: {
+      src: "/events/vector-cue-rated-2027.webp",
+      alt: "Vector Cue-Rated official artist and venue flyer, Friday 1 January 2027, 6 pm, J. Randle Centre, Onikan, Lagos",
+      credit: "Vector / J. Randle Centre, supplied joint promotional flyer.",
+      width: 709,
+      height: 944,
+    },
+  },
+  {
+    region: "Lagos",
     when: "30 December 2026",
     name: "Blaqbonez: The Big Performer Live in Lagos",
     summary: "Blaqbonez: The Big Performer Live in Lagos. Blaqbonez headlines the final Lagos stop of The Big Performer tour at Queens Park in Victoria Island on Wednesday 30 December. Chocolate City Music confirms the 6 pm WAT start; official ticketing partner Nairabox lists a 3 am WAT finish on Thursday 31 December and advertised tickets from ₦20,000. Check Nairabox for current ticket availability and prices before travelling.",
