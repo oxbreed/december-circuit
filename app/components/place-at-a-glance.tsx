@@ -20,12 +20,11 @@ export function PlaceAtAGlance({ place }: { place: PlaceRecord }) {
   const stay = stayCategories.has(place.category);
 
   return (
-    <aside className="mt-8 border border-ink/15 bg-chart px-5 py-6 md:px-6" aria-labelledby="at-a-glance">
-      <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-lagoon">At a glance</p>
-      <h2 id="at-a-glance" className="mt-2 font-display text-3xl tracking-tight">
-        The listing
+    <aside className="mt-7 border border-ink/15 bg-chart p-5 md:p-6" aria-labelledby="at-a-glance">
+      <h2 id="at-a-glance" className="font-display text-2xl tracking-tight">
+        Plan your visit
       </h2>
-      <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+      <dl className="mt-4 grid gap-4 sm:grid-cols-2">
         <div>
           <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-brass">Category</dt>
           <dd className="mt-1 text-sm text-ink">
@@ -75,7 +74,7 @@ export function PlaceAtAGlance({ place }: { place: PlaceRecord }) {
           </div>
         ) : null}
       </dl>
-      <div className="mt-6 flex flex-wrap gap-3">
+      {(mapsHref || stay) && <div className="mt-5 flex flex-wrap gap-3">
         {mapsHref ? (
           <a
             href={mapsHref}
@@ -124,17 +123,8 @@ export function PlaceAtAGlance({ place }: { place: PlaceRecord }) {
             Search Expedia
           </PartnerLink>
         ) : null}
-        {stay ? null : (
-          <a
-            href={place.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex bg-ink px-4 py-3 text-[11px] uppercase tracking-[0.16em] text-chart"
-          >
-            Organiser page
-          </a>
-        )}
-      </div>
+
+      </div>}
     </aside>
   );
 }

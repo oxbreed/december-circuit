@@ -25,6 +25,7 @@ import { categorySingular, fitTitleFrom } from "../../seo";
 import { placeIsThin } from "../../place-seo";
 import { shareImageForCity } from "../../share-images";
 import { eventSlug, presentEvent } from "../../event-view";
+import { isEventExpired } from "../../event-expiry";
 import { fullEventDateLabel } from "../../event-dates";
 import { placeTripId } from "../../trip";
 
@@ -86,7 +87,7 @@ async function PlaceBody({ params }: { params: Promise<{ slug: string }> }) {
       item.city === place.city &&
       item.country === place.country,
   );
-  const cityEvents = (await liveEvents()).filter((event) => event.region === place.city).slice(0, 4);
+  const cityEvents = (await liveEvents()).filter((event) => event.region === place.city && !isEventExpired(event)).slice(0, 4);
   const sameCategory = related.filter((item) => item.category === place.category);
   const otherKinds = related.filter((item) => item.category !== place.category);
   const nearby = [...sameCategory, ...otherKinds].slice(0, 8);
@@ -96,7 +97,7 @@ async function PlaceBody({ params }: { params: Promise<{ slug: string }> }) {
   const hoods = lagosNeighbourhoodsFor(place);
 
   return (
-    <main id="top" className="mx-auto w-full max-w-3xl px-5 pb-28 pt-28 md:px-8 md:pt-36 lg:pb-20">
+    <main id="top" className="mx-auto w-full max-w-4xl px-5 pb-28 pt-24 md:px-8 md:pt-28 lg:pb-20">
       <JsonLd data={listedPlaceJsonLd(place)} />
       <JsonLd
         data={breadcrumbJsonLd([
@@ -116,18 +117,26 @@ async function PlaceBody({ params }: { params: Promise<{ slug: string }> }) {
         ]}
       />
       <p className="mt-6 text-[11px] uppercase tracking-[0.28em] text-lagoon">{place.category}</p>
-      <h1 className="mt-3 font-display text-4xl leading-[0.95] tracking-tight sm:text-6xl">{place.name}</h1>
-      <p className="mt-4 text-sm text-ink">
+      <h1 className="mt-3 font-display text-4xl leading-[1.04] tracking-tight sm:text-6xl">{place.name}</h1>
+      <p className="mt-3 text-sm leading-6 text-muted">
         {place.area ? `${place.area}, ` : null}
         {place.city}, {place.country}
       </p>
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        <a href={place.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center bg-oxide px-5 py-3 text-sm font-semibold text-chart">
+          {place.url.includes("wikipedia.org/") ? "Read reference" : "Visit website"} <span aria-hidden="true" className="ml-2">↗</span>
+        </a>
+        <SaveTripButton kind="place" id={placeTripId(place)} label={place.city === "Lagos" ? "Save to My Lagos Trip" : "Save to My Trip"} shortLabel="Save to trip" appearance="outline" />
+      </div>
       <VenueEditorialHeader place={place} />
-      <p className="mt-6 text-base leading-8 text-ink">{placeDescription(place)}</p>
-      {place.detail ? <p className="mt-4 text-base leading-8 text-ink">{place.detail}</p> : null}
+      {place.detail ? <section className="mt-7" aria-labelledby="about-venue">
+        <h2 id="about-venue" className="font-display text-2xl tracking-tight">About the place</h2>
+        <p className="mt-2 text-base leading-7 text-ink">{place.detail}</p>
+      </section> : <p className="mt-5 max-w-xl text-sm leading-6 text-muted">Check the linked website for current visitor information.</p>}
       <PlaceAtAGlance place={place} />
       {place.checked ? (
         <p className="mt-4 text-sm leading-7 text-muted">
-          Checked {place.checked} against{" "}
+          Source checked {place.checked} ·{" "}
           <a
             href={place.source ?? place.url}
             target="_blank"
@@ -136,31 +145,18 @@ async function PlaceBody({ params }: { params: Promise<{ slug: string }> }) {
           >
             {sourceLabel(place.source ?? place.url)}
           </a>
-          . This site does not grade places.
+          .
         </p>
       ) : null}
       {pin ? (
         <p className="mt-4 text-sm leading-7 text-muted">
-          Sourced map coordinates are on file for this name.{" "}
+          Explore the area on our map.{" "}
           <Link href="/map" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
             Open the map
           </Link>
         </p>
       ) : null}
-      <div className="mt-8 flex flex-col items-start gap-3">
-        <a
-          href={place.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex bg-ink px-5 py-3 text-[11px] uppercase tracking-[0.16em] text-chart"
-        >
-          Organiser page — leaves this site
-        </a>
-        <SaveTripButton
-          kind="place"
-          id={placeTripId(place)}
-          label={place.city === "Lagos" ? "Save to My Lagos Trip" : "Save to My Trip"}
-        />
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
         <Link href={catPath} className="text-sm underline decoration-ink/30 underline-offset-4 hover:text-oxide">
           More {place.category.toLowerCase()}
         </Link>
@@ -173,6 +169,11 @@ async function PlaceBody({ params }: { params: Promise<{ slug: string }> }) {
           ) : null;
         })}
       </div>
+
+      <Suspense fallback={null}>
+        <VisitorReviews kind="place" slug={slug} />
+        <ListingRatings kind="place" slug={slug} readOnly />
+      </Suspense>
 
       {place.category === "Hotels" || place.category === "Short-stay" || place.category === "Beach resorts" ? (
         <ListedStayPartners
@@ -187,7 +188,7 @@ async function PlaceBody({ params }: { params: Promise<{ slug: string }> }) {
 
       {cityEvents.length > 0 ? (
         <section className="mt-12">
-          <h2 className="font-display text-3xl tracking-tight">Detty December 2026 events in {place.city}</h2>
+          <h2 className="font-display text-3xl tracking-tight">Upcoming events in {place.city}</h2>
           <ul className="mt-4 space-y-2 text-sm leading-6">
             {cityEvents.map((event) => (
               <li key={eventSlug(event)}>
@@ -239,10 +240,7 @@ async function PlaceBody({ params }: { params: Promise<{ slug: string }> }) {
           Disclosure
         </Link>
       </p>
-      <Suspense fallback={null}>
-        <VisitorReviews kind="place" slug={slug} />
-        <ListingRatings kind="place" slug={slug} readOnly />
-      </Suspense>
+
     </main>
   );
 }

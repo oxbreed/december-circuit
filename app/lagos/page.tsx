@@ -73,13 +73,13 @@ export default function LagosYearRoundHubPage() {
         }
         currentPath={lagosHubPath}
       >
-        <figure className="mt-10 max-w-4xl">
+        <figure className="mt-8 max-w-5xl">
           <Image
             src="/hubs/ikoyi-lagos-aerial-card.webp"
             alt="Aerial view of Ikoyi and the Lagos lagoon"
             width={1600}
             height={1000}
-            className="h-auto w-full object-cover"
+            className="aspect-[16/9] h-auto w-full object-cover"
             priority
           />
           <figcaption className="mt-2 text-xs leading-5 text-muted">
@@ -88,7 +88,7 @@ export default function LagosYearRoundHubPage() {
         </figure>
 
         <section className="mt-12">
-          <h2 className="font-display text-3xl tracking-tight">Neighbourhood hubs</h2>
+          <h2 className="font-display text-3xl tracking-tight">Choose your neighbourhood</h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-2">
             {lagosNeighbourhoods.map((hood) => (
               <li key={hood.id}>
@@ -99,7 +99,7 @@ export default function LagosYearRoundHubPage() {
                   <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-oxide">{hood.kicker}</span>
                   <span className="mt-2 font-display text-3xl leading-none tracking-tight">{hood.name}</span>
                   <span className="mt-3 flex-1 text-sm leading-7 text-muted">{hood.overview}</span>
-                  <span className="mt-4 text-[11px] uppercase tracking-[0.16em] text-oxide">Open hub →</span>
+                  <span className="mt-4 text-[11px] uppercase tracking-[0.16em] text-oxide">Explore →</span>
                 </Link>
               </li>
             ))}
@@ -109,7 +109,7 @@ export default function LagosYearRoundHubPage() {
         {heritageItineraryFor("lagos") ? <HeritageItinerary itinerary={heritageItineraryFor("lagos")!} /> : null}
 
         <section className="mt-12">
-          <h2 className="font-display text-3xl tracking-tight">Start with a guide</h2>
+          <h2 className="font-display text-3xl tracking-tight">Plan your days</h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-2">
             {lagosGuideIndex.map((guide) => (
               <li key={guide.path}>

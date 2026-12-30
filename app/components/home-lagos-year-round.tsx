@@ -9,9 +9,9 @@ export function HomeLagosYearRound() {
       id="lagos-year-round"
       number="04"
       kicker="Year-round Lagos"
-      title="Eat, beach, hang out, budget"
+      title="Lagos beyond December"
       titleId="lagos-year-round-heading"
-      lede="Guides for any month in Lagos, plus a weekend and Detty December budget calculator. December events stay in Featured this season."
+      lede="Plan a good meal, a beach day, a date night or a whole weekend in the city."
       action={{ href: lagosHubPath, label: "Lagos guides" }}
     >
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)]">
