@@ -40,9 +40,8 @@ export function HomeHero() {
           <div className="relative aspect-[5/3] overflow-hidden bg-ink md:aspect-[4/5] lg:aspect-[5/6]">
             <Image src="/landmarks/victoria-island-night.jpg" alt="Victoria Island, Lagos, lit up at night" fill priority sizes="(max-width: 767px) 100vw, 45vw" className="object-cover" />
           </div>
-          <figcaption className="mt-2 flex flex-wrap items-baseline justify-between gap-1 text-xs leading-5 text-muted">
-            <span>Victoria Island, Lagos</span>
-            <span><a href="https://commons.wikimedia.org/wiki/File:Night_Scene_Monument_In_Victoria_Island,_Lagos_(1).jpg" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Diadem Imagery</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">CC BY-SA 4.0</a> · cropped for display</span>
+          <figcaption className="mt-1 text-right text-xs leading-5 text-muted">
+            <span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Night_Scene_Monument_In_Victoria_Island,_Lagos_(1).jpg" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Diadem Imagery</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">CC BY-SA 4.0</a> · cropped for display</span>
           </figcaption>
         </figure>
       </div>

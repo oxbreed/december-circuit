@@ -63,9 +63,9 @@ function PlaceCard({ place }: { place: PlaceRecord }) {
           <div className="relative aspect-square w-full overflow-hidden bg-paper-deep">
             <Image src={photo.src} alt={photo.alt} fill sizes="96px" className="object-cover" />
           </div>
-          <figcaption className="mt-1 text-[10px] leading-4 text-muted">
-            {photo.creditUrl ? <a href={photo.creditUrl} target="_blank" rel="noopener noreferrer" className="underline">{photo.credit}</a> : photo.credit}{photo.licenseUrl && <> · <a className="underline" href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></>}{photo.changes && <> · {photo.changes}</>}
-          </figcaption>
+          {photo.creditUrl && <figcaption className="mt-1 text-right text-xs leading-4 text-muted">
+            <Link href={`/place/${place.slug}#photo-credit`} aria-label={`Photo credit for ${place.name}`} className="underline decoration-ink/30 underline-offset-2 hover:text-oxide">Photo credit</Link>
+          </figcaption>}
         </figure>}
       </div>
       {place.area && <p className="mt-3 text-xs leading-5 text-muted">{place.area}</p>}

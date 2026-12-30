@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { placesOnFile, placeDescription } from "../app/place-catalog";
 import { placePhotoFor } from "../app/place-photos";
 
@@ -23,4 +23,26 @@ test("evergreen venue description uses unique source detail without stale event 
  const desc=placeDescription({name:"Example resort",category:"Beach resorts",city:"Lagos",country:"Nigeria",url:"https://example.com",detail});
  assert.equal(desc.split(detail).length,2);
  assert.doesNotMatch(desc,/Detty December|events are listed/);
+});
+
+test("supplied pictures have no repetitive label and third-party credits remain discoverable", () => {
+ const home = readFileSync("app/components/home-directory.tsx", "utf8");
+ const cards = readFileSync("app/components/places-directory.tsx", "utf8");
+ const detail = readFileSync("app/components/venue-editorial-header.tsx", "utf8");
+ assert.doesNotMatch(home, /\{item\.photo\.credit\}/);
+ assert.match(cards, /photo\.creditUrl && <figcaption/);
+ assert.match(cards, /#photo-credit/);
+ assert.match(detail, /id="photo-credit"/);
+ for (const key of ["creditUrl", "credit", "licenseUrl", "changes"]) assert.ok(detail.includes("photo." + key));
+});
+test("commission disclosures remain adjacent to links, sentence case and conditional on earning", () => {
+ const files = ["partner-modules", "home-travel-partners-view", "saily-wise-showcase"];
+ for (const name of files) {
+   const body = readFileSync("app/components/" + name + ".tsx", "utf8");
+   assert.match(body, /href="\/disclosure"/);
+   assert.match(body, /text-xs leading-5 text-muted/);
+   assert.match(body, /commission|commissionLabel/);
+ }
+ assert.match(readFileSync("app/components/home-travel-partners-view.tsx", "utf8"), /Object\.values\(earning\)\.some\(Boolean\)/);
+ assert.match(readFileSync("app/components/tracked-link.tsx", "utf8"), /sponsored noopener noreferrer/);
 });

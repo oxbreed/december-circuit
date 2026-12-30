@@ -16,8 +16,9 @@ const copy = {
     title: "Book and plan with these partners",
     lede: "Stays, flights, travel money, and eSIM data open on each partner’s own site. This directory does not take bookings or payments.",
     disclosure:
-      "Affiliate partners: we may earn a commission on qualifying bookings at no extra cost to you",
-    labelled: "How links are labelled",
+      "We may earn a commission if you book or sign up through these links.",
+    labelled: "Disclosure",
+    plain: "Bookings and sign-ups take place on partner sites.",
     partners: {
       expedia: {
         role: "Hotels and flights",
@@ -46,8 +47,9 @@ const copy = {
     title: "Réservez et préparez le voyage avec ces partenaires",
     lede: "Séjours, vols, argent de voyage et données eSIM s’ouvrent sur le site de chaque partenaire. Cet annuaire ne prend ni réservation ni paiement.",
     disclosure:
-      "Partenaires affiliés : nous pouvons percevoir une commission sur les réservations éligibles, sans frais supplémentaires pour vous",
-    labelled: "Comment les liens sont libellés",
+      "Nous pouvons percevoir une commission si vous réservez ou vous inscrivez via ces liens.",
+    labelled: "Divulgation",
+    plain: "Les réservations et inscriptions se font sur les sites partenaires.",
     partners: {
       expedia: {
         role: "Hôtels et vols",
@@ -211,8 +213,8 @@ export function HomeTravelPartnersView({
             );
           })}
         </ul>
-        <p className="mt-5 max-w-3xl text-[11px] leading-5 uppercase tracking-[0.12em] text-muted">
-          {text.disclosure} ·{" "}
+        <p className="mt-4 max-w-3xl text-xs leading-5 text-muted">
+          {Object.values(earning).some(Boolean) ? text.disclosure : text.plain}{" "}
           <Link href="/disclosure" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
             {text.labelled}
           </Link>
