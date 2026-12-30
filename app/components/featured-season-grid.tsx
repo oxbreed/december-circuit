@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FEATURED_RAIL_PAGE, initialRailCount, nextRailCount, type RailCard } from "../featured-rail-count";
+import { FEATURED_RAIL_PAGE, initialRailCount, nextRailCount, prioritizeFeaturedCards, type RailCard } from "../featured-rail-count";
 import { homeCard, homeSeeAll } from "./home-section";
 import { SaveTripButton } from "./save-trip-button";
 
@@ -64,7 +64,7 @@ export function FeaturedSeasonGrid({
   const total = top.length + more.length;
   const initial = initialRailCount(top.length, total);
   const [shown, setShown] = useState(initial);
-  const visible = [...top, ...more].slice(0, shown);
+  const visible = prioritizeFeaturedCards(top, more).slice(0, shown);
   const expanded = shown > initial;
   const complete = shown >= total;
 

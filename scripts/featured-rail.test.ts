@@ -10,6 +10,8 @@ import {
   FEATURED_RAIL_PAGE,
 } from "../app/featured-rail";
 
+import { prioritizeFeaturedCards } from "../app/featured-rail-count";
+
 const beforeTheSeason = new Date("2026-12-10T12:00:00Z");
 const during = new Date("2026-12-17T12:00:00Z");
 
@@ -226,4 +228,16 @@ test("All four owner-selected additions are featured once, with correct years an
   assert.equal(afterTonight.some(card => card.id === "boj-ajebutter-mencf"), false);
   assert.equal(afterTonight.some(card => card.id === "discover-gidi-nigeria"), true);
   assert.equal(featuredRailFrom(events, new Date("2028-01-01T23:00:00Z")).top.some(card => card.id === "discover-gidi-nigeria"), false);
+});
+
+test("Pepsi DayBreeze is visible immediately, while the other featured events retain their order", () => {
+  const {top, more} = featuredRailFrom(events, new Date("2026-12-30T10:00:00Z"));
+  const ordered = prioritizeFeaturedCards(top, more);
+  assert.equal(ordered[0].id, "daybreeze-all-white");
+  assert.equal(ordered[0].artist, "Pepsi × DayBreeze");
+  assert.equal(ordered[0].date, "3 January 2027");
+  assert.deepEqual(ordered.slice(1), [...top, ...more].filter(card => card.id !== "daybreeze-all-white"));
+  assert.equal(ordered.filter(card => card.id === "daybreeze-all-white").length, 1);
+  const expired = featuredRailFrom(events, new Date("2027-01-03T23:00:00Z"));
+  assert.deepEqual(prioritizeFeaturedCards(expired.top, expired.more), [...expired.top, ...expired.more]);
 });
