@@ -236,7 +236,7 @@ test("Pepsi DayBreeze is visible immediately, while the other featured events re
   assert.equal(ordered[0].id, "daybreeze-all-white");
   assert.equal(ordered[0].artist, "Pepsi × DayBreeze");
   assert.equal(ordered[0].date, "3 January 2027");
-  assert.deepEqual(ordered.slice(3), [...top, ...more].filter(card => !["daybreeze-all-white", "itoro-musical", "ijgb-masquerade"].includes(card.id)));
+  assert.deepEqual(ordered.slice(4), [...top, ...more].filter(card => !["daybreeze-all-white", "itoro-musical", "ijgb-masquerade", "supercar-spectacle-ii"].includes(card.id)));
   assert.equal(ordered.filter(card => card.id === "daybreeze-all-white").length, 1);
   const expired = featuredRailFrom(events, new Date("2027-01-03T23:00:00Z"));
   assert.ok(!prioritizeFeaturedCards(expired.top, expired.more).some(card => card.id === "daybreeze-all-white"));

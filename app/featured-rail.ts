@@ -35,6 +35,21 @@ type AddedSpec = {
  */
 const addedWithImages: readonly AddedSpec[] = [
   {
+    id: "supercar-spectacle-ii",
+    sourceId: "supercar-spectacle-ii-2027",
+    when: "2 January 2027",
+    artist: "Supercar Spectacle II",
+    title: "Automotive & lifestyle festival, Borteyman Stadium",
+    poster: {
+      src: "/events/supercar-spectacle-ii-2027.webp",
+      alt: "Official Supercar Spectacle poster for 2 January 2027 at Borteyman Stadium, Accra",
+      name: "Supercar Spectacle II",
+      city: "Accra",
+      credit: "Supercar Spectacle, supplied official promotional flyer.",
+      creditUrl: "https://supercarspectacle.com/",
+    },
+  },
+  {
     id: "daybreeze-all-white",
     sourceId: "daybreeze-all-white-2027",
     when: "3 January 2027",
