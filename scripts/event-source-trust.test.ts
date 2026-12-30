@@ -46,3 +46,15 @@ test("Verified overnight party closing times are carried into structured data", 
     assert.equal(eventJsonLd(event).endDate, end);
   }
 });
+
+test("Blaqbonez event structured data preserves the official date, venue, ticket partner and overnight finish", () => {
+  const rows = seedEvents.filter(row => row.sourceId === "blaqbonez-big-performer-2026");
+  assert.equal(rows.length, 1);
+  const schema = eventJsonLd(rows[0]);
+  assert.equal(schema.startDate, "2026-12-30T18:00:00+01:00");
+  assert.equal(schema.endDate, "2026-12-31T03:00:00+01:00");
+  assert.equal((schema.location as {name:string}).name, "Queens Park Events Centre");
+  assert.deepEqual(schema.performer, [{"@type":"PerformingGroup",name:"Blaqbonez"}]);
+  assert.deepEqual(schema.organizer, [{"@type":"Organization",name:"Chocolate City Music",url:"https://bigperformer.live/"}]);
+  assert.deepEqual(schema.offers, {"@type":"Offer",url:rows[0].ticketsUrl,price:20000,priceCurrency:"NGN"});
+});

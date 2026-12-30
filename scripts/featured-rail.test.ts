@@ -163,3 +163,17 @@ test("Uli Music Festival is featured once with original poster and verified date
   assert.ok(railIsDateOrdered(top));
   assert.equal(featuredRailFrom(events, new Date("2026-12-31T06:00:00Z")).top.some(card => card.id === "uli-music-fest"), false);
 });
+
+test("Blaqbonez appears once in Featured with the official poster and expires at the ticketed finish", () => {
+  const now = new Date("2026-12-30T10:00:00Z");
+  const top = featuredRailFrom(events, now).top;
+  const cards = top.filter(card => card.id === "blaqbonez-big-performer");
+  assert.equal(cards.length, 1);
+  assert.equal(cards[0].artist, "Blaqbonez");
+  assert.equal(cards[0].poster?.src, "/events/blaqbonez-big-performer-2026.webp");
+  assert.equal(cards[0].href, "/events/lagos-30-december-2026-blaqbonez-big-performer-live");
+  assert.ok(top.slice(0, FEATURED_RAIL_PAGE).some(card => card.id === "blaqbonez-big-performer"));
+  assert.ok(railIsDateOrdered(top));
+  assert.equal(featuredRailFrom(events, new Date("2026-12-31T01:59:59Z")).top.filter(card => card.id === "blaqbonez-big-performer").length, 1);
+  assert.equal(featuredRailFrom(events, new Date("2026-12-31T02:00:00Z")).top.some(card => card.id === "blaqbonez-big-performer"), false);
+});
