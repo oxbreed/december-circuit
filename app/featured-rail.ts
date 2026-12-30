@@ -35,6 +35,21 @@ type AddedSpec = {
  */
 const addedWithImages: readonly AddedSpec[] = [
   {
+    id: "vector-cue-rated",
+    sourceId: "vector-cue-rated-2027",
+    when: "1 January 2027",
+    artist: "Vector",
+    title: "Cue-Rated, J. Randle Centre",
+    poster: {
+      src: "/events/vector-cue-rated-2027.webp",
+      alt: "Official Vector Cue-Rated poster, Friday 1 January 2027, J. Randle Centre, Onikan",
+      name: "Vector: Cue-Rated",
+      city: "Lagos",
+      credit: "Vector / J. Randle Centre, supplied joint promotional flyer.",
+      creditUrl: "https://www.instagram.com/vectorthaviper/",
+    },
+  },
+  {
     id: "blaqbonez-big-performer",
     sourceId: "blaqbonez-big-performer-2026",
     when: "30 December 2026",

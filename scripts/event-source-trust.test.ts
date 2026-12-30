@@ -58,3 +58,17 @@ test("Blaqbonez event structured data preserves the official date, venue, ticket
   assert.deepEqual(schema.organizer, [{"@type":"Organization",name:"Chocolate City Music",url:"https://bigperformer.live/"}]);
   assert.deepEqual(schema.offers, {"@type":"Offer",url:rows[0].ticketsUrl,price:20000,priceCurrency:"NGN"});
 });
+
+test("Vector Cue-Rated exposes verified date and ticket source without inventing a resolved start or finish", () => {
+  const rows = seedEvents.filter(row => row.sourceId === "vector-cue-rated-2027");
+  assert.equal(rows.length, 1);
+  const event = rows[0];
+  const schema = eventJsonLd(event);
+  assert.equal(schema.startDate, "2027-01-01");
+  assert.equal(event.endsAt, undefined);
+  assert.match(event.summary, /6 pm WAT/);
+  assert.match(event.summary, /different start time/);
+  assert.match(event.summary, /₦20,000/);
+  assert.deepEqual(schema.performer, [{"@type":"PerformingGroup",name:"Vector"}]);
+  assert.deepEqual(schema.offers, {"@type":"Offer",url:"https://www.ariiyatickets.com/event/cue-rated/"});
+});
