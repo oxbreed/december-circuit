@@ -1,0 +1,41 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { events } from "../app/events";
+import { featuredRailFrom } from "../app/featured-rail";
+import { prioritizeFeaturedCards, FEATURED_RAIL_PAGE } from "../app/featured-rail-count";
+import { eventSlug } from "../app/event-view";
+import { eventJsonLd } from "../app/jsonld";
+import { posterForEvent } from "../app/home-featured";
+import { isEventExpired } from "../app/event-expiry";
+import { eventKind } from "../app/event-kind";
+
+test("Supercar Spectacle II has one rescheduled Accra listing, official ticket price, poster, date and time", () => {
+  const rows = events.filter(e => /supercar spectacle/i.test(e.name ?? e.summary));
+  assert.equal(rows.length, 1);
+  const e = rows[0];
+  assert.equal(e.region, "Accra");
+  assert.equal(e.when, "2 January 2027");
+  assert.equal(e.ticketsUrl, "https://egotickets.com/events/supercar-spectacle-ii");
+  assert.equal(eventSlug(e), "accra-2-january-2027-supercar-spectacle-ii");
+  assert.equal(eventKind(e), "Festival");
+  assert.ok(existsSync("public" + posterForEvent(e)!.src));
+  const ld = eventJsonLd(e);
+  assert.equal(ld.startDate, "2027-01-02T10:00:00+00:00");
+  assert.equal(ld.endDate, "2027-01-02T22:00:00+00:00");
+  assert.equal((ld.offers as Record<string, unknown>).price, 166);
+  assert.equal((ld.offers as Record<string, unknown>).priceCurrency, "GHS");
+  assert.equal(isEventExpired(e, new Date("2027-01-02T21:59:59Z")), false);
+  assert.equal(isEventExpired(e, new Date("2027-01-02T22:00:00Z")), true);
+});
+test("Supercar Spectacle appears in first four Featured cards, preserving all established pins, then expires", () => {
+  const { top, more } = featuredRailFrom(events, new Date("2026-12-30T21:32:00Z"));
+  const ordered = prioritizeFeaturedCards(top, more);
+  assert.deepEqual(ordered.slice(0, FEATURED_RAIL_PAGE).map(c => c.id), ["daybreeze-all-white", "itoro-musical", "ijgb-masquerade", "supercar-spectacle-ii"]);
+  assert.equal(ordered.filter(c => c.id === "supercar-spectacle-ii").length, 1);
+  assert.equal(ordered[3].poster?.src, "/events/supercar-spectacle-ii-2027.webp");
+  assert.equal(ordered[3].region, "Accra");
+  assert.equal(ordered[3].href, "/events/accra-2-january-2027-supercar-spectacle-ii");
+  const expired = featuredRailFrom(events, new Date("2027-01-02T22:00:00Z"));
+  assert.ok(!prioritizeFeaturedCards(expired.top, expired.more).some(c => c.id === "supercar-spectacle-ii"));
+});
