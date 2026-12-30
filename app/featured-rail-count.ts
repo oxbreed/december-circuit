@@ -30,3 +30,13 @@ export function nextRailCount(shown: number, topCount: number, total: number, pa
   if (shown < topCount) return Math.min(topCount, shown + page);
   return Math.min(total, shown + page);
 }
+
+/** Owner-selected editorial highlight. Leave all other cards in date order.
+ * Only moves an event already present in the unexpired primary rail.
+ */
+export function prioritizeFeaturedCards(top: readonly RailCard[], more: readonly RailCard[]): RailCard[] {
+  const highlight = top.find(card => card.id === "daybreeze-all-white");
+  return highlight
+    ? [highlight, ...top.filter(card => card.id !== highlight.id), ...more]
+    : [...top, ...more];
+}

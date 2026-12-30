@@ -38,7 +38,7 @@ const addedWithImages: readonly AddedSpec[] = [
     id: "daybreeze-all-white",
     sourceId: "daybreeze-all-white-2027",
     when: "3 January 2027",
-    artist: "DayBreeze",
+    artist: "Pepsi × DayBreeze",
     title: "All-White New Year Party, Haven 11",
     poster: {
       src: "/events/daybreeze-all-white-2027.webp",
