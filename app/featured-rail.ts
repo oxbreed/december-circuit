@@ -35,6 +35,21 @@ type AddedSpec = {
  */
 const addedWithImages: readonly AddedSpec[] = [
   {
+    id: "blaqbonez-big-performer",
+    sourceId: "blaqbonez-big-performer-2026",
+    when: "30 December 2026",
+    artist: "Blaqbonez",
+    title: "The Big Performer, Queens Park",
+    poster: {
+      src: "/events/blaqbonez-big-performer-2026.webp",
+      alt: "Blaqbonez The Big Performer Lagos-only flyer adaptation, 30 December 2026, Queens Park, VI",
+      name: "The Big Performer Live in Lagos",
+      city: "Lagos",
+      credit: "Blaqbonez / Chocolate City Music, supplied promotional artwork adapted for the Lagos date.",
+      creditUrl: "https://www.instagram.com/blaqbonez/",
+    },
+  },
+  {
     id: "uli-music-fest",
     sourceId: "uli-music-fest-2026",
     when: "30 December 2026",
