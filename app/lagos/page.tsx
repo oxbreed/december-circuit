@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { Suspense } from "react";
+import { LagosExploreActivities } from "../components/lagos-explore-activities";
 import Link from "next/link";
 import { JsonLd } from "../components/json-ld";
 import {
@@ -60,13 +62,13 @@ export default function LagosYearRoundHubPage() {
         kicker="Lagos · year-round"
         title={
           <>
-            Lagos guides for <span className="italic text-oxide">every month</span>
+            Things to do in Lagos <span className="italic text-oxide">all year</span>
           </>
         }
         lede={
           <>
-            Affordable restaurants and jollof spots, beach resorts, birthday hangouts, and a
-            shareable budget calculator. December events stay on the season pages.
+            Beach days, sports, food, family outings and birthday hangouts, with a shareable
+            trip budget. December concerts stay on the season pages.
           </>
         }
         currentPath={lagosHubPath}
@@ -124,6 +126,10 @@ export default function LagosYearRoundHubPage() {
             ))}
           </ul>
         </section>
+
+        <Suspense fallback={null}>
+          <LagosExploreActivities />
+        </Suspense>
 
         <section className="mt-14 border-t border-ink/10 pt-10">
           <h2 className="font-display text-3xl tracking-tight">December stays on the season pages</h2>

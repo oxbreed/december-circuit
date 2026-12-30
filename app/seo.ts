@@ -301,9 +301,9 @@ export const staticSeo: Record<string, { title: string; description: string }> =
       "A first-timer's Detty December 2026 guide for Lagos: transport, budgeting, what to wear, tickets and safety, with links to official pages and listings on file.",
   },
   "/lagos": {
-    title: "Lagos Year-Round Guides: Food, Beaches and Weekends",
+    title: "Things to Do in Lagos: Food, Beaches, Activities & More",
     description:
-      "Year-round Lagos guides for affordable jollof, beach resorts, birthday hangouts and a weekend budget calculator in naira, pounds and dollars.",
+      "Explore Lagos year-round: beaches, family outings, padel, water activities, restaurants, date ideas and a practical trip budget calculator for visitors.",
   },
   "/lagos/affordable-restaurants-jollof": {
     title: "Best Affordable Restaurants and Jollof Spots in Lagos",
