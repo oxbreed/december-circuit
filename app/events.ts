@@ -7,6 +7,8 @@ export type CircuitEvent = {
   summary: string;
   /** Source-backed display name when punctuation in the title is not a sentence break. */
   name?: string;
+  /** Bookable multi-day travel package, not a single concert or venue event. */
+  listingType?: "travel-package";
   /** Optional short venue line for the event page and calendar links. Overrides the venue parsed from the summary. */
   venue?: string;
   organizerNames?: string[];
@@ -51,6 +53,96 @@ export type CircuitEvent = {
  * a Tier-1 source still states the fields. Failed fetches never delete a seed row.
  */
 export const seedEvents: CircuitEvent[] = [
+  {
+    region: "Lagos",
+    when: "30 December 2026",
+    name: "Ìtàn àti Àlọ́: An Àriyà Village Experience",
+    summary: "Ìtàn àti Àlọ́: An Àriyà Village Experience. Motherland Reality Television and the J. Randle Centre present a Yoruba storytelling and cultural gathering in Onikan. The supplied organiser flyer advertises 4 pm–7 pm WAT on Wednesday 30 December, with ₦10,000 tickets. Awari's calendar shows 5 pm instead of 4 pm; confirm arrival time with the organiser before travelling.",
+    venue: "J. Randle Centre for Yoruba Culture and History, Onikan, Lagos",
+    organizerNames: ["Motherland Reality Television"],
+    organizerUrl: "https://www.instagram.com/motherlandrtv/",
+    url: "https://www.instagram.com/motherlandrtv/",
+    urlLabel: "Organiser's event announcement",
+    ticketsUrl: "https://awariapp.com/event/itan-ati-alo",
+    timeZone: "Africa/Lagos",
+    endsAt: "2026-12-30T19:00:00+01:00",
+    sourceId: "itan-ati-alo-2026",
+    slug: "lagos-30-december-2026-itan-ati-alo-ariya-village",
+    poster: {
+      src: "/events/itan-ati-alo-2026.webp",
+      alt: "Ìtàn àti Àlọ́ An Àriyà Village Experience flyer, 30 December 2026, J. Randle Centre, 4 pm–7 pm, ₦10,000",
+      credit: "Motherland Reality Television / J. Randle Centre, supplied promotional flyer.",
+      width: 709,
+      height: 885,
+    },
+  },
+  {
+    region: "Lagos",
+    when: "30 December 2026",
+    name: "Rewind: A Flashback Concert",
+    summary: "Rewind: A Flashback Concert. Yaw and DJ Jimmy Jatt bring the nostalgia concert to Eko Hotels & Suites on Wednesday 30 December. The organiser's ticket page lists a 7 pm WAT start and 3 am finish on 31 December, while the supplied promotional artwork advertises 6 pm; check arrival time with the organiser. The official lineup includes J Martins, AY.com, Baba Fryo, Klever Jay, Bracket, Tony Tetuila, Sunny Neji and Shina Peters. Regular tickets are advertised at ₦15,000; VIP and VVIP options are available through the official site.",
+    venue: "Eko Hotels & Suites, 1415 Adetokunbo Ademola Street, Victoria Island, Lagos",
+    organizerNames: ["Rewind Concert"],
+    organizerUrl: "https://rewindconcert.com/",
+    url: "https://rewindconcert.com/event/rewind-concert-lagos-2/",
+    urlLabel: "Official concert details and tickets",
+    ticketsUrl: "https://rewindconcert.com/event/rewind-concert-lagos-2/",
+    timeZone: "Africa/Lagos",
+    endsAt: "2026-12-31T03:00:00+01:00",
+    sourceId: "rewind-lagos-2026",
+    slug: "lagos-30-december-2026-rewind-flashback-concert",
+    poster: {
+      src: "/events/rewind-lagos-2026.webp",
+      alt: "Rewind A Flashback Concert promotional Lagos flyer, 30 December 2026, Eko Hotels & Suites, DJ Jimmy Jatt and Yaw",
+      credit: "Yaw Naija TV / DJ Jimmy Jatt, supplied promotional flyer.",
+      width: 709,
+      height: 940,
+    },
+  },
+  {
+    region: "Lagos",
+    when: "30 December 2026",
+    name: "BOJ & Ajebutter22: Make E No Cause Fight Festival",
+    summary: "BOJ & Ajebutter22: Make E No Cause Fight Festival. The Plug presents an intimate 500-person concert on Victoria Island. The concert starts at 9 pm WAT on Wednesday 30 December and ends at 2 am on Thursday 31 December. The official booking page lists Victoria Island but says the exact venue is to be announced; confirm it through Mainland Block Party before travelling. Earlier ₦10,000 and ₦12,500 ticket waves are sold out; Wave 2 was advertised at ₦15,000 when checked. Check the official page for current availability.",
+    venue: "Victoria Island, Lagos (exact venue to be announced)",
+    organizerNames: ["The Plug"],
+    organizerUrl: "https://mainlandblockparty.com/event/boj/",
+    url: "https://mainlandblockparty.com/event/boj/",
+    urlLabel: "Official organiser event details",
+    ticketsUrl: "https://mainlandblockparty.com/event/boj/?currency=ngn",
+    timeZone: "Africa/Lagos",
+    endsAt: "2026-12-31T02:00:00+01:00",
+    sourceId: "boj-ajebutter-mencf-2026",
+    slug: "lagos-30-december-2026-boj-ajebutter22-make-e-no-cause-fight",
+    poster: {
+      src: "/events/boj-ajebutter-mencf-2026.webp",
+      alt: "BOJ and Ajebutter22 Make E No Cause Fight Festival official flyer, Victoria Island, 30 December, 9 pm–2 am",
+      credit: "BOJ / Ajebutter22 / The Plug, supplied promotional flyer.",
+      width: 709,
+      height: 725,
+    },
+  },
+  {
+    region: "Lagos",
+    when: "27 December 2027 to 1 January 2028",
+    name: "Discover Gidi: Nigeria 2027 Travel Package",
+    listingType: "travel-package",
+    summary: "Discover Gidi: Nigeria 2027 Travel Package. A hosted Lagos group trip marking Discover Gidi's tenth anniversary, 27 December 2027 to 1 January 2028, for travellers aged 21+. The organiser advertised shared-room full-payment packages from US$2,800 per person on 30 December 2026, subject to increase, plus a non-refundable 10% processing fee. Lodging, curated experiences, airport and event transport and concierge are included; flights, travel insurance and off-schedule activities are excluded. Confirm current pricing, inclusions and booking terms directly with Discover Gidi. This is a multi-day travel package, not a December 2026 show.",
+    organizerNames: ["Discover Gidi"],
+    organizerUrl: "https://discovergidi.com/",
+    url: "https://discovergidi.com/dg-nigeria/",
+    urlLabel: "Official travel package and booking",
+    timeZone: "Africa/Lagos",
+    sourceId: "discover-gidi-nigeria-2027",
+    slug: "lagos-december-2027-discover-gidi-nigeria-travel-package",
+    poster: {
+      src: "/events/discover-gidi-nigeria-2027.webp",
+      alt: "Discover Gidi Nigeria December 2027 tenth-anniversary travel package flyer; advertised introductory packages from US$2,800",
+      credit: "Discover Gidi, supplied promotional flyer; advertised introductory pricing is subject to change.",
+      width: 709,
+      height: 875,
+    },
+  },
   {
     region: "Lagos",
     when: "3 January 2027",

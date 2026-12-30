@@ -422,6 +422,21 @@ export function webPageJsonLd({
 
 export function eventJsonLd(event: CircuitEvent) {
   const view = presentEvent(event);
+  // A multi-day tour package is not a fixed-location event for rich results.
+  if (event.listingType === "travel-package") {
+    return {
+      "@context": "https://schema.org",
+      "@type": "TouristTrip",
+      "@id": absoluteUrl(view.href),
+      name: view.name,
+      description: event.summary,
+      url: absoluteUrl(view.href),
+      image: [absoluteUrl(shareImageForEvent(event).url)],
+      ...(event.organizerNames?.[0] ? { provider: { "@type": "Organization", name: event.organizerNames[0], ...(event.organizerUrl ? {url: event.organizerUrl} : {}) } } : {}),
+      ...(event.url ? { offers: { "@type": "Offer", url: event.url } } : {}),
+      itinerary: { "@type": "City", name: event.region },
+    } as Record<string, unknown>;
+  }
   const details = event.confirmedDetails;
   const timed = details ?? startDateWithTime(event);
   const cityRow = places.find((item) => item.city === event.region);

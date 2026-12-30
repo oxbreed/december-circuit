@@ -204,3 +204,26 @@ test("DayBreeze only features the verified 3 January All-White event", () => {
   assert.equal(featuredRailFrom(events, new Date("2027-01-03T22:59:59Z")).top.some(card => card.id === "daybreeze-all-white"), true);
   assert.equal(featuredRailFrom(events, new Date("2027-01-03T23:00:00Z")).top.some(card => card.id === "daybreeze-all-white"), false);
 });
+
+test("All four owner-selected additions are featured once, with correct years and expiry", () => {
+  const now = new Date("2026-12-30T10:00:00Z");
+  const top = featuredRailFrom(events, now).top;
+  for (const [id, date, file] of [
+    ["itan-ati-alo", "30 December 2026", "itan-ati-alo-2026.webp"],
+    ["rewind-lagos", "30 December 2026", "rewind-lagos-2026.webp"],
+    ["boj-ajebutter-mencf", "30 December 2026", "boj-ajebutter-mencf-2026.webp"],
+    ["discover-gidi-nigeria", "27 December 2027 to 1 January 2028", "discover-gidi-nigeria-2027.webp"]
+  ]) {
+    const rows = top.filter(card => card.id === id);
+    assert.equal(rows.length, 1, id);
+    assert.equal(rows[0].date, date);
+    assert.equal(rows[0].poster?.src, "/events/" + file);
+  }
+  assert.ok(railIsDateOrdered(top));
+  const afterTonight = featuredRailFrom(events, new Date("2026-12-31T02:00:00Z")).top;
+  assert.equal(afterTonight.some(card => card.id === "itan-ati-alo"), false);
+  assert.equal(afterTonight.some(card => card.id === "rewind-lagos"), false);
+  assert.equal(afterTonight.some(card => card.id === "boj-ajebutter-mencf"), false);
+  assert.equal(afterTonight.some(card => card.id === "discover-gidi-nigeria"), true);
+  assert.equal(featuredRailFrom(events, new Date("2028-01-01T23:00:00Z")).top.some(card => card.id === "discover-gidi-nigeria"), false);
+});
