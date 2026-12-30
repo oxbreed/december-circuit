@@ -2,7 +2,7 @@
 
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { navDock, navPrimary } from "../brand";
 import { HeaderMenu } from "./header-menu";
 import { HeaderSearch } from "./header-search";
@@ -10,16 +10,21 @@ import { HeaderTripLink } from "./header-trip-link";
 import { PlaneMark } from "./plane-mark";
 import { SiteFooter } from "./site-footer";
 
-function current(pathname: string, href: string) {
-  const path = href.split("?")[0] ?? href;
+function current(pathname: string, href: string, query = "") {
+  const [path, filters] = href.split("?");
+  if (filters) {
+    const required = new URLSearchParams(filters).get("category");
+    const categories = new URLSearchParams(query).getAll("category").flatMap(value => value.split(","));
+    return pathname === path && required !== null && categories.includes(required);
+  }
   if (path === "/") return pathname === "/";
   return pathname === path || pathname.startsWith(`${path}/`);
 }
 
-function NavLinks({ pathname, dock = false }: { pathname: string; dock?: boolean }) {
+function NavLinks({ pathname, query = "", dock = false }: { pathname: string; query?: string; dock?: boolean }) {
   const items = dock ? navDock : navPrimary;
   return items.map(([label, href]) => {
-    const active = current(pathname, href);
+    const active = current(pathname, href, query);
     return (
       <Link key={href} href={href} aria-current={active ? "page" : undefined}
         className={dock ? "mobile-dock-action" :
@@ -32,7 +37,8 @@ function NavLinks({ pathname, dock = false }: { pathname: string; dock?: boolean
 
 function ActiveNavLinks({ dock = false }: { dock?: boolean }) {
   const pathname = usePathname();
-  return <NavLinks pathname={pathname} dock={dock} />;
+  const search = useSearchParams();
+  return <NavLinks pathname={pathname} query={search.toString()} dock={dock} />;
 }
 
 export function SiteChrome({ children, support }: { children: ReactNode; support: ReactNode }) {

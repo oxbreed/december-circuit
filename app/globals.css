@@ -153,7 +153,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: 30;
-  opacity: 0.1;
+  opacity: 0.025;
   mix-blend-mode: multiply;
   background-image: radial-gradient(rgba(26, 20, 16, 0.55) 0.55px, transparent 0.55px);
   background-size: 3px 3px;
@@ -352,12 +352,13 @@ body::before {
     /* Match homepage numbered mono kickers (home-section.tsx):
        font-mono text-[11px] uppercase tracking-[0.16em], regular weight. */
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    font-weight: 400;
-    letter-spacing: 0.16em;
+    font-size: clamp(0.58rem, 2.3vw, 0.6875rem);
+    font-weight: 500;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    white-space: nowrap;
-    line-height: 1;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
   }
 
   .mobile-dock-action:is([aria-current="page"], [aria-expanded="true"]) {
@@ -936,7 +937,7 @@ html[data-analytics-consent] .consent-banner:not(.consent-banner-open) {
     bottom: 0;
     /* Leave the 22rem-wide support drawer (and the Ask support pill) clear
        of the Accept and Reject buttons, which would otherwise be unclickable. */
-    padding: 0.625rem 24.5rem 0.625rem 1.25rem;
+    padding: 0.625rem 10rem 0.625rem 1.25rem;
   }
 
   .consent-banner-kicker {
@@ -944,9 +945,9 @@ html[data-analytics-consent] .consent-banner:not(.consent-banner-open) {
   }
 
   .consent-banner-copy {
-    flex: 1 1 auto;
+    flex: 1 1 20rem;
     font-size: 0.875rem;
-    line-height: 1.25;
-    white-space: nowrap;
+    line-height: 1.35;
+    white-space: normal;
   }
 }

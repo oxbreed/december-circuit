@@ -28,7 +28,9 @@ export function SaveTripButton({
   kind,
   id,
   label = "Save to My Trip",
-}: TripItem & { label?: string }) {
+  shortLabel,
+  appearance = "solid",
+}: TripItem & { label?: string; shortLabel?: string; appearance?: "solid" | "outline" }) {
   const saved = useTripItems().some((item) => item.kind === kind && item.id === id);
 
   return (
@@ -39,12 +41,14 @@ export function SaveTripButton({
       onClick={() => toggleTrip({ kind, id })}
       className={
         saved
-          ? "inline-flex shrink-0 items-center gap-2 border border-lagoon bg-lagoon px-4 py-3 text-[11px] uppercase tracking-[0.16em] text-chart"
-          : "inline-flex shrink-0 items-center gap-2 border border-ink bg-ink px-4 py-3 text-[11px] uppercase tracking-[0.16em] text-chart hover:border-oxide hover:bg-oxide"
+          ? "inline-flex min-h-11 items-center gap-2 border border-lagoon bg-lagoon px-4 py-3 text-[11px] uppercase tracking-[0.16em] text-chart"
+          : appearance === "outline"
+            ? "inline-flex min-h-11 items-center justify-center gap-2 border border-ink/25 bg-chart px-4 py-2 text-sm font-medium text-ink hover:border-oxide hover:text-oxide"
+            : "inline-flex shrink-0 items-center gap-2 border border-ink bg-ink px-4 py-3 text-[11px] uppercase tracking-[0.16em] text-chart hover:border-oxide hover:bg-oxide"
       }
     >
       <Mark saved={saved} />
-      {saved ? "Saved" : label}
+      {saved ? "Saved" : shortLabel ?? label}
     </button>
   );
 }

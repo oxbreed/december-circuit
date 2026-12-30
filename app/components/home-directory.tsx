@@ -107,9 +107,9 @@ const marks = {
 const pillars = [
   {
     href: "/events",
-    kicker: "Confirmed",
+    kicker: "What’s on",
     title: "Events",
-    blurb: "Dated festivals and nights on file — tickets leave this site.",
+    blurb: "Concerts, festivals and nights out.",
     tone: "bg-oxide text-chart",
     mark: "events",
     photo: hubPhotos.events,
@@ -118,7 +118,7 @@ const pillars = [
     href: "/places",
     kicker: "Directory",
     title: "Places",
-    blurb: "Hotels, restaurants, clubs, and short stays already sourced.",
+    blurb: "Find hotels, restaurants, beaches and short stays.",
     tone: "bg-lagoon text-chart",
     mark: "places",
     photo: hubPhotos.places,
@@ -127,7 +127,7 @@ const pillars = [
     href: "/guides",
     kicker: "Season",
     title: "Guides",
-    blurb: "Lagos, Accra, Calabar, and Carnival guides with outbound links.",
+    blurb: "Local guides and practical advice for planning your trip.",
     tone: "bg-brass text-chart",
     mark: "guides",
     photo: hubPhotos.guides,
@@ -136,7 +136,7 @@ const pillars = [
     href: "/visa",
     kicker: "Official",
     title: "Visa",
-    blurb: "Government visa notes checked against public pages — not legal advice.",
+    blurb: "Entry requirements and where to find official advice.",
     tone: "bg-ink text-chart",
     mark: "visa",
     photo: hubPhotos.visa,
@@ -154,7 +154,7 @@ export async function HomeDirectory() {
       kicker="Start here"
       title="The directory"
       titleId="home-directory-heading"
-      lede="Events, places, season guides, and visa — start with the section you need."
+      lede="Start with what you need for your trip."
     >
       <nav aria-label="Main destinations">
         <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
@@ -162,7 +162,7 @@ export async function HomeDirectory() {
             const Icon = marks[item.mark];
             const blurb =
               item.href === "/events" && eventTotal > 0
-                ? `${eventTotal} confirmed ${eventTotal === 1 ? "event" : "events"} on file. Tickets leave this site.`
+                ? `${eventTotal} confirmed ${eventTotal === 1 ? "event" : "events"} listed. Check tickets with the organiser.`
                 : item.blurb;
             return (
               <li key={item.href} className="flex min-w-0 flex-col">
@@ -183,7 +183,7 @@ export async function HomeDirectory() {
                     <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-oxide">{item.kicker}</span>
                     <span className="mt-1.5 font-display text-2xl leading-none tracking-tight sm:text-3xl">{item.title}</span>
                     <span className="mt-2 flex-1 text-xs leading-5 text-muted sm:text-sm sm:leading-6">{blurb}</span>
-                    <span className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-oxide">Open →</span>
+                    <span className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-oxide">Explore →</span>
                   </span>
                 </Link>
                 <p className="mt-1.5 line-clamp-2 text-[10px] leading-4 text-muted">{item.photo.credit}</p>

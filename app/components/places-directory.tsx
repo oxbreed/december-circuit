@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
+import { placePhotoFor } from "../place-photos";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { lagosNeighbourhoods, lagosNeighbourhoodsFor, type LagosNeighbourhoodId } from "../lagos-neighbourhoods";
@@ -19,7 +21,7 @@ const CATEGORY_GROUPS: { id: string; label: string; categories: string[] }[] = [
 ];
 
 const selectClass =
-  "mt-2 min-h-11 w-full border border-ink/15 bg-chart px-3 text-sm text-ink focus:border-oxide focus:outline-none";
+  "mt-2 min-h-11 min-w-0 w-full border border-ink/15 bg-chart px-3 text-sm text-ink focus:border-oxide focus:outline-none";
 
 function uniqueSorted(values: string[]) {
   return [...new Set(values)].sort((a, b) => a.localeCompare(b));
@@ -42,36 +44,38 @@ function parseCategories(search: URLSearchParams) {
 function PlaceCard({ place }: { place: PlaceRecord }) {
   const hoods = lagosNeighbourhoodsFor(place);
   const budget = placeBudgetHint(place);
-  const summary = place.detail || place.area || `${place.category} in ${place.city}`;
+  const photo = placePhotoFor(place.slug);
+  const neighbourhood = hoods[0] ? lagosNeighbourhoods.find((item) => item.id === hoods[0])?.name : null;
 
   return (
-    <article className="flex h-full flex-col border border-ink/15 bg-chart">
-      <Link href={`/place/${place.slug}`} className="flex aspect-[3/2] flex-col justify-start border-b border-ink/10 bg-[linear-gradient(180deg,#efe4d2_0%,#e7dcc8_100%)] px-5 py-6">
-        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-lagoon">
-          {hoods[0] ? lagosNeighbourhoods.find((item) => item.id === hoods[0])?.name : place.city}
-        </p>
-        <h3 className="mt-3 font-display text-3xl leading-none tracking-tight text-ink">{place.name}</h3>
-        <p className="mt-3 font-display text-lg italic text-oxide">{place.category}</p>
-      </Link>
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <p className="text-sm leading-6 text-muted">
-          {place.city}, {place.country}
-          {budget ? ` · ${budget.tier}` : ""}
-        </p>
-        <p className="line-clamp-3 text-sm leading-6 text-ink">{summary}</p>
-        <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
-          <Link
-            href={`/place/${place.slug}`}
-            className="inline-flex bg-ink px-4 py-3 text-[11px] uppercase tracking-[0.16em] text-chart"
-          >
-            View listing
-          </Link>
-          <SaveTripButton
-            kind="place"
-            id={placeTripId(place)}
-            label={place.city === "Lagos" ? "Save to My Lagos Trip" : "Save to My Trip"}
-          />
+    <article className="flex min-w-0 flex-col border border-ink/15 bg-chart p-4 sm:p-5">
+      <div className="flex min-w-0 items-start gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-semibold text-lagoon">{place.category}</p>
+          <h3 className="mt-2 break-words font-display text-2xl leading-tight tracking-tight text-ink">
+            <Link href={`/place/${place.slug}`} className="hover:text-oxide">{place.name}</Link>
+          </h3>
+          <p className="mt-2 text-sm leading-5 text-muted">
+            {neighbourhood ? `${neighbourhood}, ` : ""}{place.city}, {place.country}{budget ? ` · ${budget.tier}` : ""}
+          </p>
         </div>
+        {photo && <figure className="w-24 shrink-0 sm:w-20 lg:w-24">
+          <div className="relative aspect-square w-full overflow-hidden bg-paper-deep">
+            <Image src={photo.src} alt={photo.alt} fill sizes="96px" className="object-cover" />
+          </div>
+          <figcaption className="mt-1 text-[10px] leading-4 text-muted">
+            {photo.creditUrl ? <a href={photo.creditUrl} target="_blank" rel="noopener noreferrer" className="underline">{photo.credit}</a> : photo.credit}{photo.licenseUrl && <> · <a className="underline" href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></>}{photo.changes && <> · {photo.changes}</>}
+          </figcaption>
+        </figure>}
+      </div>
+      {place.area && <p className="mt-3 text-xs leading-5 text-muted">{place.area}</p>}
+      {place.detail && <p className="mt-2 line-clamp-3 text-sm leading-6 text-ink">{place.detail}</p>}
+      {place.checked && <p className="mt-3 text-xs text-muted">Source checked {place.checked}</p>}
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
+        <Link href={`/place/${place.slug}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-oxide hover:underline">
+          View place <span aria-hidden="true" className="ml-1">→</span>
+        </Link>
+        <SaveTripButton kind="place" id={placeTripId(place)} label={place.city === "Lagos" ? "Save to My Lagos Trip" : "Save to My Trip"} shortLabel="Save" appearance="outline" />
       </div>
     </article>
   );
@@ -142,36 +146,30 @@ export function PlacesDirectory({ places }: { places: PlaceRecord[] }) {
           Places to stay, eat and go out
         </h2>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">
-          Sourced organiser pages across Lagos, Accra, Abuja and other cities on file. Open a
-          listing for the facts we have checked, then continue on the venue’s own page.
+          Find hotels, restaurants, beaches and things to do across West Africa. Open a place for visitor information and its source website.
         </p>
       </section>
 
       <section aria-label="Filter places" className="mx-auto mt-8 w-full max-w-6xl px-5 md:px-8">
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <label className="block">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Neighbourhood</span>
-            <select
+        <div className="grid grid-cols-2 gap-x-3 gap-y-4 border border-ink/15 bg-chart p-4 sm:gap-4 lg:grid-cols-4 lg:p-5">
+          <label className="block min-w-0 col-span-2 lg:col-span-3">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Find a place</span>
+            <input
+              type="search"
+              ref={queryInput}
+              defaultValue={vibe}
+              placeholder="Search by name, area or category"
               className={selectClass}
-              value={neighbourhood}
               onChange={(event) => {
                 replaceParams((next) => {
-                  if (event.target.value) next.set("neighbourhood", event.target.value);
-                  else next.delete("neighbourhood");
-                  if (event.target.value) { next.set("city", "Lagos"); next.set("country", "Nigeria"); }
+                  if (event.target.value.trim()) next.set("q", event.target.value.trim());
+                  else next.delete("q");
                 });
                 setVisibleCount(pageSize);
               }}
-            >
-              <option value="">All neighbourhoods</option>
-              {lagosNeighbourhoods.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
+            />
           </label>
-          <label className="block">
+          <label className="block min-w-0">
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Category</span>
             <select
               className={selectClass}
@@ -199,67 +197,7 @@ export function PlacesDirectory({ places }: { places: PlaceRecord[] }) {
               {categoryOptions.map(category => <option key={category} value={category}>{category}</option>)}
             </select>
           </label>
-          <label className="block">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Budget tier</span>
-            <select
-              className={selectClass}
-              value={budget}
-              onChange={(event) => {
-                replaceParams((next) => {
-                  if (event.target.value) next.set("budget", event.target.value);
-                  else next.delete("budget");
-                });
-                setVisibleCount(pageSize);
-              }}
-            >
-              <option value="">Any tier on file</option>
-              <option value="₦">₦</option>
-              <option value="₦₦">₦₦</option>
-              <option value="₦₦₦">₦₦₦</option>
-            </select>
-          </label>
-          <label className="block">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Vibe / search</span>
-            <input
-              type="search"
-              ref={queryInput}
-              defaultValue={vibe}
-              placeholder="Name, area or category"
-              className={selectClass}
-              onChange={(event) => {
-                replaceParams((next) => {
-                  if (event.target.value.trim()) next.set("q", event.target.value.trim());
-                  else next.delete("q");
-                });
-                setVisibleCount(pageSize);
-              }}
-            />
-          </label>
-        </div>
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <label className="block">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">City</span>
-            <select
-              className={selectClass}
-              value={city}
-              onChange={(event) => {
-                replaceParams((next) => {
-                  if (event.target.value) next.set("city", event.target.value);
-                  else next.delete("city");
-                  if (event.target.value !== "Lagos") next.delete("neighbourhood");
-                });
-                setVisibleCount(pageSize);
-              }}
-            >
-              <option value="">All cities</option>
-              {cityOptions.map((name) => (
-                <option key={name} value={name}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="block">
+          <label className="block min-w-0">
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Country</span>
             <select
               className={selectClass}
@@ -282,6 +220,69 @@ export function PlacesDirectory({ places }: { places: PlaceRecord[] }) {
               ))}
             </select>
           </label>
+          <label className="block min-w-0">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">City</span>
+            <select
+              className={selectClass}
+              value={city}
+              onChange={(event) => {
+                replaceParams((next) => {
+                  if (event.target.value) next.set("city", event.target.value);
+                  else next.delete("city");
+                  if (event.target.value !== "Lagos") next.delete("neighbourhood");
+                });
+                setVisibleCount(pageSize);
+              }}
+            >
+              <option value="">All cities</option>
+              {cityOptions.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block min-w-0">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Neighbourhood</span>
+            <select
+              className={selectClass}
+              value={neighbourhood}
+              onChange={(event) => {
+                replaceParams((next) => {
+                  if (event.target.value) next.set("neighbourhood", event.target.value);
+                  else next.delete("neighbourhood");
+                  if (event.target.value) { next.set("city", "Lagos"); next.set("country", "Nigeria"); }
+                });
+                setVisibleCount(pageSize);
+              }}
+            >
+              <option value="">All neighbourhoods</option>
+              {lagosNeighbourhoods.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block min-w-0">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Budget tier</span>
+            <select
+              className={selectClass}
+              value={budget}
+              onChange={(event) => {
+                replaceParams((next) => {
+                  if (event.target.value) next.set("budget", event.target.value);
+                  else next.delete("budget");
+                });
+                setVisibleCount(pageSize);
+              }}
+            >
+              <option value="">Any tier on file</option>
+              <option value="₦">₦</option>
+              <option value="₦₦">₦₦</option>
+              <option value="₦₦₦">₦₦₦</option>
+            </select>
+          </label>
         </div>
         {filtersOn ? (
           <button
@@ -291,7 +292,7 @@ export function PlacesDirectory({ places }: { places: PlaceRecord[] }) {
               window.history.replaceState(null, "", pathname);
               setVisibleCount(pageSize);
             }}
-            className="mt-4 text-[11px] uppercase tracking-[0.16em] text-oxide underline decoration-oxide/40 underline-offset-4"
+            className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-oxide underline underline-offset-4"
           >
             Clear filters
           </button>
@@ -301,14 +302,14 @@ export function PlacesDirectory({ places }: { places: PlaceRecord[] }) {
       <section aria-label="Place listings" className="mx-auto mt-10 w-full max-w-6xl px-5 pb-8 md:px-8">
         {matched.length === 0 ? (
           <EmptyList href="/list#submit-place" cta="List a place">
-            Nothing matches this browse. Clear filters or try another city or category.
+            No places match these filters. Try a different name, city or category.
           </EmptyList>
         ) : (
           <>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brass">
+            <p role="status" className="text-sm font-medium text-muted">
               {matched.length} {matched.length === 1 ? "place" : "places"}
             </p>
-            <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
               {pageRows.map((place) => (
                 <PlaceCard key={place.slug} place={place} />
               ))}

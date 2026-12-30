@@ -115,12 +115,12 @@ export function HeroSearch() {
   const results = payload?.results ?? [];
 
   return (
-    <div ref={rootRef} className="relative mt-8 w-full max-w-2xl">
+    <div ref={rootRef} className="relative mt-6 w-full max-w-2xl">
       <form role="search" onSubmit={onSubmit}>
         <label htmlFor="hero-global-search" className="sr-only">
           Search places, stays, neighbourhoods, events and guides
         </label>
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div className="flex items-stretch gap-2">
           <input
             id="hero-global-search"
             type="search"
@@ -129,7 +129,7 @@ export function HeroSearch() {
             value={query}
             autoComplete="off"
             spellCheck={false}
-            placeholder="Search places, stays, neighbourhoods, events"
+            placeholder="Search a place, event or city"
             aria-autocomplete="list"
             aria-controls={listId}
             aria-expanded={showPanel}
@@ -146,11 +146,11 @@ export function HeroSearch() {
               if (query.trim()) setOpen(true);
             }}
             onKeyDown={onKeyDown}
-            className="min-h-14 w-full border border-ink/15 bg-chart px-4 text-base text-ink placeholder:text-muted focus:border-oxide focus:outline-none"
+            className="min-h-14 min-w-0 w-full border border-ink/15 bg-chart px-4 text-base text-ink placeholder:text-muted focus:border-oxide focus:outline-none"
           />
           <button
             type="submit"
-            className="inline-flex min-h-14 items-center justify-center bg-oxide px-6 text-sm font-semibold text-chart"
+            className="inline-flex min-h-14 items-center justify-center bg-oxide px-4 sm:px-6 text-sm font-semibold text-chart"
           >
             Search
           </button>

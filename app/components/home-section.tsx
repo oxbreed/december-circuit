@@ -9,7 +9,7 @@ import type { ReactNode } from "react";
  */
 
 /** Same square card as Events and Places: thin border, chart fill, small offset shadow, no radius. */
-export const homeCard = "border border-ink/15 bg-chart shadow-[4px_4px_0_0_rgba(184,67,47,0.12)]";
+export const homeCard = "border border-ink/15 bg-chart";
 
 /** Square, bordered, 44px-tall link used for See all / All news. */
 export const homeSeeAll =
@@ -41,8 +41,8 @@ export function HomeSection({
   const headingId = titleId ?? `${id}-heading`;
   return (
     <section id={id} aria-labelledby={headingId} aria-busy={busy || undefined} className="scroll-mt-36">
-      <div className="mx-auto w-full min-w-0 max-w-6xl px-4 pb-10 pt-10 sm:px-6 lg:px-8 lg:pb-14 lg:pt-14">
-        <div className="border-t border-ink pt-4">
+      <div className="mx-auto w-full min-w-0 max-w-6xl px-5 py-7 sm:px-6 lg:px-8 lg:py-10">
+        <div className="border-t border-ink/30 pt-4">
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
             <div className="min-w-0">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-oxide">

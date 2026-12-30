@@ -31,7 +31,7 @@ export function LagosGuideNav({ currentPath }: { currentPath?: string }) {
           key={item.href}
           href={item.href}
           aria-current={currentPath === item.href ? "page" : undefined}
-          className="chip shrink-0"
+          className="chip inline-flex min-h-10 shrink-0 items-center"
         >
           {item.label}
         </Link>
@@ -58,11 +58,11 @@ export function LagosGuideShell({
   return (
     <main
       id="top"
-      className="mx-auto w-full max-w-6xl px-5 pb-28 pt-28 md:px-8 md:pt-36 lg:pb-16"
+      className="mx-auto w-full max-w-6xl px-5 pb-28 pt-24 md:px-8 md:pt-28 lg:pb-16"
     >
       <Breadcrumbs items={breadcrumbs} />
       <p className="mt-6 text-[11px] uppercase tracking-[0.28em] text-lagoon">{kicker}</p>
-      <h1 className="mt-3 max-w-4xl font-display text-5xl leading-none tracking-tight md:text-6xl">
+      <h1 className="mt-3 max-w-4xl font-display text-[2.5rem] leading-[1.04] tracking-tight md:text-6xl">
         {title}
       </h1>
       <p className="mt-5 max-w-2xl text-base leading-7 text-muted">{lede}</p>

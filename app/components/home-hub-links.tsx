@@ -14,7 +14,7 @@ const cityHubs = [
   {
     href: lagosHubPath,
     kicker: "Lagos",
-    title: "Lagos hub",
+    title: "Lagos",
     blurb: "Year-round neighbourhoods, food, beaches and a weekend budget.",
   },
   ...lagosNeighbourhoods.map((hood) => ({
@@ -49,9 +49,9 @@ export function HomeHubLinks() {
       id="city-hubs"
       number="02"
       kicker="City hubs"
-      title="Open a neighbourhood or city"
+      title="Explore by destination"
       titleId="city-hubs-heading"
-      lede="Direct guides for Lagos, Victoria Island, Ikoyi, Lekki, the Mainland, Accra, Abuja and Abidjan."
+      lede="Get to know a city or find the neighbourhood that fits your plans."
     >
       <nav aria-label="City and neighbourhood hubs">
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

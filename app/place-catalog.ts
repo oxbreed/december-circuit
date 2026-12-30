@@ -1,5 +1,4 @@
 import { slugify } from "./cities";
-import { events } from "./events";
 import { places, type Place } from "./places";
 import { categorySingular } from "./seo";
 
@@ -66,14 +65,7 @@ export function categoryBySlug(slug: string) {
 
 export function placeDescription(place: Place) {
   const kind = categorySingular(place.category).toLowerCase();
-  const where = place.area
-    ? `${place.area}, ${place.city}, ${place.country}`
-    : `${place.city}, ${place.country}`;
-  const detail = place.detail ? ` ${place.detail.replace(/\.$/, "")}.` : "";
-  const cityEvents = events.filter((event) => event.region === place.city).length;
-  const eventBit =
-    cityEvents > 0
-      ? ` ${cityEvents} Detty December 2026 ${cityEvents === 1 ? "event is" : "events are"} listed in ${place.city}.`
-      : "";
-  return `${place.name} is a ${kind} in ${where}.${detail}${eventBit} Open the organiser page for details and booking.`;
+  const where = place.area ? `${place.area}, ${place.city}, ${place.country}` : `${place.city}, ${place.country}`;
+  const detail = place.detail?.trim();
+  return `${place.name} · ${kind} in ${where}.${detail ? ` ${detail}` : " Follow the source link for current visitor information."}`;
 }
