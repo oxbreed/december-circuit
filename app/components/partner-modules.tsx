@@ -59,10 +59,10 @@ export function PartnerDisclosure({
   earningHint?: string;
 }) {
   return (
-    <p className={`${className} text-[11px] leading-5 uppercase tracking-[0.12em] text-muted`}>
-      {earning ? `${commissionLabel} ${earningHint} · ` : "Partner search links · leaves this site · "}
+    <p className={`${className} text-xs leading-5 text-muted`}>
+      {earning ? `${commissionLabel} ${earningHint}. ` : "Searches open on partner sites. "}
       <Link href="/disclosure" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
-        How links are labelled
+        Disclosure
       </Link>
     </p>
   );

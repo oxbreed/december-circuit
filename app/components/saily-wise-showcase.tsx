@@ -26,9 +26,9 @@ const copy = {
       "Send money internationally to NGN and hold USD, GBP, or EUR for travel, with a Wise card where available. Wise shows live exchange rates and fees on its own site before you send.",
     wiseCta: "Open Wise",
     wiseSupport: "Lagos evenings",
-    disclosureEarn: "Affiliate link: we may earn a commission if you use these links",
-    disclosurePlain: "Partner links · leaves this site",
-    disclosureLink: "How links are labelled",
+    disclosureEarn: "We may earn a commission if you sign up through these links.",
+    disclosurePlain: "Sign-ups take place on partner sites.",
+    disclosureLink: "Disclosure",
   },
   fr: {
     kicker: "Liens partenaires",
@@ -48,9 +48,9 @@ const copy = {
       "Envoyez de l’argent à l’international vers le NGN et détenez USD, GBP ou EUR pour voyager, avec une carte Wise selon disponibilité. Wise affiche les taux et frais en direct sur son site avant l’envoi.",
     wiseCta: "Ouvrir Wise",
     wiseSupport: "Soirées à Lagos",
-    disclosureEarn: "Lien affilié : nous pouvons percevoir une commission si vous utilisez ces liens",
-    disclosurePlain: "Liens partenaires · quitte ce site",
-    disclosureLink: "Comment les liens sont libellés",
+    disclosureEarn: "Nous pouvons percevoir une commission si vous vous inscrivez via ces liens.",
+    disclosurePlain: "Les inscriptions se font sur les sites partenaires.",
+    disclosureLink: "Divulgation",
   },
 } as const;
 
@@ -333,8 +333,8 @@ export function SailyWiseShowcase({
           </PartnerLink>
         </div>
       </section>
-      <p className="mt-4 text-[11px] leading-5 uppercase tracking-[0.12em] text-muted">
-        {earning ? `${text.disclosureEarn} · ` : `${text.disclosurePlain} · `}
+      <p className="mt-4 text-xs leading-5 text-muted">
+        {earning ? text.disclosureEarn : text.disclosurePlain}{" "}
         <Link href="/disclosure" className="underline decoration-ink/30 underline-offset-4 hover:text-oxide">
           {text.disclosureLink}
         </Link>

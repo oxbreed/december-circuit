@@ -186,7 +186,6 @@ export async function HomeDirectory() {
                     <span className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-oxide">Explore →</span>
                   </span>
                 </Link>
-                <p className="mt-1.5 line-clamp-2 text-[10px] leading-4 text-muted">{item.photo.credit}</p>
               </li>
             );
           })}
