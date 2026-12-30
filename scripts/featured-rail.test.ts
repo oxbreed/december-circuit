@@ -191,3 +191,16 @@ test("Vector Cue-Rated is featured once for New Year's Day and expires after the
   assert.equal(featuredRailFrom(events, new Date("2027-01-01T22:59:59Z")).top.some(card => card.id === "vector-cue-rated"), true);
   assert.equal(featuredRailFrom(events, new Date("2027-01-01T23:00:00Z")).top.some(card => card.id === "vector-cue-rated"), false);
 });
+
+test("DayBreeze only features the verified 3 January All-White event", () => {
+  const now = new Date("2026-12-30T10:00:00Z");
+  const top = featuredRailFrom(events, now).top;
+  const matches = top.filter(card => /daybreeze/i.test(card.id));
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].date, "3 January 2027");
+  assert.equal(matches[0].poster?.src, "/events/daybreeze-all-white-2027.webp");
+  assert.equal(matches[0].href, "/events/lagos-3-january-2027-daybreeze-all-white-new-year-party");
+  assert.ok(railIsDateOrdered(top));
+  assert.equal(featuredRailFrom(events, new Date("2027-01-03T22:59:59Z")).top.some(card => card.id === "daybreeze-all-white"), true);
+  assert.equal(featuredRailFrom(events, new Date("2027-01-03T23:00:00Z")).top.some(card => card.id === "daybreeze-all-white"), false);
+});
