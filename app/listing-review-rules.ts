@@ -18,3 +18,10 @@ export function reviewInput(kind: unknown, slug: unknown, rating: unknown, text:
   if (body.length < 10 || body.length > 800) return null;
   return { kind, slug, score: Number(rating), body };
 }
+
+/** A place must be able to receive its first review; keep empty event panels hidden. */
+export function showVisitorReviewSection({ kind, open, publishedCount, available }: {
+  kind: ListingReviewKind; open: boolean; publishedCount: number; available: boolean;
+}) {
+  return publishedCount > 0 || (kind === "place" && open && available);
+}

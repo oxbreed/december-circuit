@@ -36,6 +36,9 @@ const resortNames = [
   "Sencillo Beach House",
   "Lekki Leisure Lake",
   "La Campagne Tropicana Beach Resort",
+  "Jara Beach Resort",
+  "Ziba Beach Resort",
+  "Atican Beach Resort",
 ];
 
 const beachNames = ["Elegushi Beach", "Eleko Beach", "Tarkwa Bay Beach"];
@@ -119,6 +122,7 @@ export default async function LagosResortsPage() {
                     ? " · Daycation ₦15,000 per adult on the resort’s own page, checked 27 December 2026"
                     : ""}
                 </p>
+                {place.detail && place.checked && <p className="mt-2 text-sm leading-6 text-muted">{place.detail}</p>}
               </li>
             ))}
           </ul>

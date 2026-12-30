@@ -74,7 +74,7 @@ const GUIDE_PAGES: {
     subtitle: "Restaurants, beaches, hangouts and budget calculator",
     href: "/lagos",
     keywords:
-      "lagos year round jollof restaurants beaches resorts birthday date night hangout budget calculator weekend detty december",
+      "lagos things to do year round jollof restaurants beaches resorts family outings water park padel kayaking jet ski desserts coffee birthday date night hangout budget calculator weekend detty december",
   },
   {
     title: "Affordable restaurants and jollof in Lagos",

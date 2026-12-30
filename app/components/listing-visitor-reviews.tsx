@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireAdminService } from "../admin-guard";
 import { createServiceClient } from "../supabase/server";
 import { getDirectoryUser } from "../supabase/session";
-import { listingReviewHref, type ListingReviewKind } from "../listing-review-rules";
+import { listingReviewHref, showVisitorReviewSection, type ListingReviewKind } from "../listing-review-rules";
 import { ReviewModerationForm, VisitorReviewForm } from "./listing-review-forms";
 
 export async function VisitorReviews({ kind, slug, open = true }: { kind: ListingReviewKind; slug: string; open?: boolean }) {
@@ -15,8 +15,8 @@ export async function VisitorReviews({ kind, slug, open = true }: { kind: Listin
       .eq("subject_slug", slug).eq("author_id", user.id).maybeSingle() : Promise.resolve(null),
   ]) : [null, null];
   const publishedCount = published?.data?.length ?? 0;
-  // Hide the empty review box. Keep this component so published reviews still render.
-  if (!publishedCount) return null;
+  // Keep upcoming events compact, but let places receive their first review.
+  if (!showVisitorReviewSection({ kind, open, publishedCount, available: Boolean(published && !published.error) })) return null;
   return <section id="visitor-reviews" className="mt-9 scroll-mt-28 border-t border-ink/10 py-7" aria-labelledby="visitor-reviews-title">
     <h2 id="visitor-reviews-title" className="font-display text-3xl">Visitor reviews</h2>
     {published?.data?.length ? <ul className="mt-4 space-y-3">
@@ -24,7 +24,7 @@ export async function VisitorReviews({ kind, slug, open = true }: { kind: Listin
         <p className="text-sm font-semibold">{row.score}/5 stars · Visitor review</p>
         <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-6">{row.body}</p>
       </li>)}
-    </ul> : <p className="mt-2 text-sm text-muted">{!published || published.error ? "Reviews are temporarily unavailable." : "No published reviews yet."}</p>}
+    </ul> : <p className="mt-2 text-sm text-muted">{!published || published.error ? "Reviews are temporarily unavailable." : "No visitor reviews yet. Been here? Share your own experience and help someone plan their visit."}</p>}
     {!open ? <p className="mt-3 text-sm">Reviews open after this event ends.</p> : published && !published.error && !own?.error ? (
       <div className="mt-4">
         {own?.data?.status === "pending" && <p className="mb-2 text-sm">Your review is awaiting moderation.</p>}
