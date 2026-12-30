@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -38,7 +40,7 @@ export async function generateMetadata({
 }) {
   const { neighbourhood } = await params;
   const hood = lagosNeighbourhoodBySlug(neighbourhood);
-  if (!hood) return { title: "Lagos neighbourhood" };
+  if (!hood) return { title: "Lagos neighbourhood not found", robots: { index: false, follow: false }, alternates: { canonical: null } };
   return pageMetadata({
     title: `${hood.name} Lagos: stays, food and nights`,
     description: `${hood.name}, Lagos: ${hood.overview}`,
@@ -46,11 +48,12 @@ export async function generateMetadata({
   });
 }
 
-export default async function LagosNeighbourhoodPage({
-  params,
-}: {
-  params: Promise<{ neighbourhood: string }>;
-}) {
+export default function LagosNeighbourhoodPage({ params }: { params: Promise<{ neighbourhood: string }> }) {
+  return <Suspense fallback={<main id="top" className="mx-auto max-w-6xl px-5 pt-28">Loading directory…</main>}><LagosNeighbourhoodBody params={params} /></Suspense>;
+}
+
+async function LagosNeighbourhoodBody({ params }: { params: Promise<{ neighbourhood: string }> }) {
+  await connection();
   const { neighbourhood } = await params;
   const hood = lagosNeighbourhoodBySlug(neighbourhood);
   if (!hood) notFound();

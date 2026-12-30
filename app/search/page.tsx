@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Breadcrumbs } from "../components/breadcrumbs";
 import { JsonLd } from "../components/json-ld";
-import { liveEvents } from "../live-directory";
+import { liveEvents, livePlacesOnFile } from "../live-directory";
 import { breadcrumbJsonLd } from "../jsonld";
 import { kindLabel, searchDirectory } from "../search";
 import { pageMetadata } from "../site";
@@ -36,7 +36,8 @@ export default function SearchPage({
 async function SearchPageBody({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q = "" } = await searchParams;
   const query = q.trim();
-  const results = query ? searchDirectory(query, 24, await liveEvents()) : [];
+  const [events, places] = query ? await Promise.all([liveEvents(), livePlacesOnFile()]) : [[], []];
+  const results = query ? searchDirectory(query, 24, events, places) : [];
 
   return (
     <>

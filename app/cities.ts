@@ -18,9 +18,9 @@ export function slugify(value: string) {
     .replace(/^-+|-+$/g, "");
 }
 
-export function citiesOnFile(listed: readonly CircuitEvent[] = events): CityRecord[] {
+export function citiesOnFile(listed: readonly CircuitEvent[] = events, listedPlaces: readonly Place[] = places): CityRecord[] {
   const grouped = new Map<string, CityRecord>();
-  for (const place of places) {
+  for (const place of listedPlaces) {
     const key = `${place.country}\u0000${place.city}`;
     const found = grouped.get(key);
     if (found) found.places.push(place);
@@ -58,13 +58,13 @@ export function citiesOnFile(listed: readonly CircuitEvent[] = events): CityReco
   return cities;
 }
 
-export function cityBySlug(slug: string, listed: readonly CircuitEvent[] = events) {
-  return citiesOnFile(listed).find((city) => city.slug === slug) ?? null;
+export function cityBySlug(slug: string, listed: readonly CircuitEvent[] = events, listedPlaces: readonly Place[] = places) {
+  return citiesOnFile(listed, listedPlaces).find((city) => city.slug === slug) ?? null;
 }
 
-export function cityRecordFor(city: string, country: string) {
+export function cityRecordFor(city: string, country: string, listedPlaces: readonly Place[] = places) {
   return (
-    citiesOnFile().find((item) => item.city === city && item.country === country) ??
+    citiesOnFile(events, listedPlaces).find((item) => item.city === city && item.country === country) ??
     null
   );
 }

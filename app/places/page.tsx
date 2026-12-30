@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { Breadcrumbs } from "../components/breadcrumbs";
 import { JsonLd } from "../components/json-ld";
@@ -35,6 +36,7 @@ export default function PlacesPage() {
 }
 
 async function PlacesPageBody() {
+  await connection();
   const crawlPlaces = await livePlacesOnFile();
 
   return (

@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { selectAutoFeatured } from "../auto-featured";
 import { liveEvents } from "../live-directory";
 import { featuredRailFrom } from "../featured-rail";
@@ -7,6 +8,7 @@ import { HomeSection } from "./home-section";
 const lede = "Discover headline concerts and festivals, then save your favourites to My trip.";
 
 export async function FeaturedSeason() {
+  await connection();
   const events = await liveEvents();
   const { top, more } = featuredRailFrom(events);
   const automatic = selectAutoFeatured(events, [...top, ...more].map((card) => card.href));

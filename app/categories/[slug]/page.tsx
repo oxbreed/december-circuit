@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,7 +16,7 @@ import {
   breadcrumbJsonLd,
   categoryPlacesItemListJsonLd,
 } from "../../jsonld";
-import { placesInCategory } from "../../place-catalog";
+import { livePlacesOnFile } from "../../live-directory";
 import { poiCities } from "../../poi-client";
 import { pageMetadata } from "../../site";
 import { fitTitleFrom } from "../../seo";
@@ -30,8 +32,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const cat = categoryIndexBySlug(slug);
-  if (!cat) return { title: "Category" };
+  const places = await livePlacesOnFile();
+  const cat = categoryIndexBySlug(slug, places);
+  if (!cat) return { title: "Category not found", robots: { index: false, follow: false }, alternates: { canonical: null } };
   const exploreBit = cat.exploreKind
     ? ` OpenStreetMap Explore search for ${exploreKindLabel(cat.exploreKind).toLowerCase()} in Lagos, Accra, and Calabar.`
     : "";
@@ -49,18 +52,21 @@ export async function generateMetadata({
     description: `${countBit}${exploreBit} Outbound links only; no prices or ratings invented here.`,
     path: `/categories/${cat.slug}`,
     image: shareImageForCity("Lagos"),
+    ...(cat.count === 0 ? { robots: { index: false, follow: true } } : {}),
   });
 }
 
-export default async function CategoryPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
+  return <Suspense fallback={<main id="top" className="mx-auto max-w-6xl px-5 pt-28">Loading directory…</main>}><CategoryBody params={params} /></Suspense>;
+}
+
+async function CategoryBody({ params }: { params: Promise<{ slug: string }> }) {
+  await connection();
   const { slug } = await params;
-  const cat = categoryIndexBySlug(slug);
+  const places = await livePlacesOnFile();
+  const cat = categoryIndexBySlug(slug, places);
   if (!cat) notFound();
-  const listed = cat.count > 0 ? placesInCategory(cat.category) : [];
+  const listed = places.filter(place => place.category === cat.category);
   const path = `/categories/${cat.slug}`;
 
   return (
@@ -90,7 +96,7 @@ export default async function CategoryPage({
         {cat.blurb
           ? cat.blurb
           : cat.count > 0
-            ? `${cat.count} organiser ${cat.count === 1 ? "page" : "pages"} already listed. Opening a name leaves this site.`
+            ? `${cat.count} organiser ${cat.count === 1 ? "page" : "pages"} already listed. Open a listing for the sourced facts and official link.`
             : "No curated organiser pages on file for this category yet."}{" "}
         {disclaimer}
       </p>

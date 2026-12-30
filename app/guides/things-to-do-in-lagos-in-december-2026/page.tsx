@@ -1,4 +1,4 @@
-import { liveEvents } from "../../live-directory";
+import { liveEvents, livePlacesOnFile } from "../../live-directory";
 import Link from "next/link";
 import { disclaimer } from "../../brand";
 import { EventDateList } from "../../components/event-date-list";
@@ -7,11 +7,10 @@ import { SeasonGuideShell } from "../../components/season-guide-chrome";
 import { cityRecordFor } from "../../cities";
 import { breadcrumbJsonLd, eventsItemListJsonLd, webPageJsonLd } from "../../jsonld";
 import { placeIsThin } from "../../place-seo";
-import { placesOnFile, type PlaceRecord } from "../../place-catalog";
+import { type PlaceRecord } from "../../place-catalog";
 import {
   lagosDiasporaRecreation,
   lagosEventsOnFile,
-  lagosStayPlaces,
 } from "../../season-guides";
 import { pageMetadata } from "../../site";
 
@@ -28,8 +27,8 @@ export const metadata = pageMetadata({
 const linkClass =
   "underline decoration-ink/30 underline-offset-4 hover:text-oxide";
 
-function lagosPlaces(...categories: string[]) {
-  return placesOnFile().filter(
+function lagosPlaces(catalog: readonly PlaceRecord[], ...categories: string[]) {
+  return catalog.filter(
     (place) => place.city === "Lagos" && categories.includes(place.category),
   );
 }
@@ -56,18 +55,18 @@ function PlaceLinks({ list }: { list: PlaceRecord[] }) {
 }
 
 export default async function ThingsToDoLagosPage() {
-  const events = await liveEvents();
+  const [events, catalog] = await Promise.all([liveEvents(), livePlacesOnFile()]);
   const lagosEvents = lagosEventsOnFile(events);
-  const food = lagosPlaces("Restaurants");
-  const nightlife = lagosPlaces("Clubs", "Bars", "Boat clubs");
-  const outdoors = lagosPlaces("Beaches", "Beach resorts");
+  const food = lagosPlaces(catalog, "Restaurants");
+  const nightlife = lagosPlaces(catalog, "Clubs", "Bars", "Boat clubs");
+  const outdoors = lagosPlaces(catalog, "Beaches", "Beach resorts");
   const culture = [
-    ...lagosDiasporaRecreation().map((place) => placesOnFile().find((row) => row.name === place.name && row.city === "Lagos")),
-    ...lagosPlaces("Cinemas", "Recreation centres"),
-  ].filter((place): place is PlaceRecord => Boolean(place));
-  const venues = lagosPlaces("Event centres");
-  const stays = lagosStayPlaces();
-  const city = cityRecordFor("Lagos", "Nigeria");
+    ...lagosDiasporaRecreation().map((place) => catalog.find((row) => row.name === place.name && row.city === "Lagos")),
+    ...lagosPlaces(catalog, "Cinemas", "Recreation centres"),
+  ].filter((place): place is PlaceRecord => Boolean(place)).filter((place, i, all) => all.findIndex(p => p.slug === place.slug) === i);
+  const venues = lagosPlaces(catalog, "Event centres");
+  const stays = lagosPlaces(catalog, "Hotels", "Short-stay");
+  const city = cityRecordFor("Lagos", "Nigeria", catalog);
   const description = `${lagosEvents.length} confirmed events and ${
     food.length + nightlife.length + outdoors.length + culture.length + venues.length
   } places to eat, go out and explore in Lagos.`;
@@ -226,7 +225,7 @@ export default async function ThingsToDoLagosPage() {
             </li>
             {city ? (
               <li>
-                <Link href={`/cities/${city.slug}`} className={linkClass}>
+                <Link href="/lagos" className={linkClass}>
                   Lagos city page
                 </Link>
                 <span className="text-muted"> — everything on file for Lagos</span>

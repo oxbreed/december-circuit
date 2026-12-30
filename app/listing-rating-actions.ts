@@ -3,7 +3,6 @@
 import { revalidatePath } from "next/cache";
 import { eventBySlug } from "./event-view";
 import { liveEventBySlug, livePlaceBySlug } from "./live-directory";
-import { placeBySlug } from "./place-catalog";
 import { createServiceClient } from "./supabase/server";
 import { getDirectoryUser } from "./supabase/session";
 
@@ -30,7 +29,7 @@ export async function saveListingRating(
 
   const listing = kind === "event"
     ? (await liveEventBySlug(slug)) ?? eventBySlug(slug)
-    : (await livePlaceBySlug(slug)) ?? placeBySlug(slug);
+    : await livePlaceBySlug(slug);
   if (!listing || ("canonical" in listing && !listing.canonical)) return { ok: false, message: "This listing is unavailable." };
 
   const { error } = await database.from("listing_ratings").upsert({

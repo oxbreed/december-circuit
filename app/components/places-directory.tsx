@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import { lagosNeighbourhoods, lagosNeighbourhoodsFor, type LagosNeighbourhoodId } from "../lagos-neighbourhoods";
 import { placeBudgetHint, type BudgetTier } from "../place-budget";
 import type { PlaceRecord } from "../place-catalog";
@@ -23,6 +23,10 @@ const selectClass =
 
 function uniqueSorted(values: string[]) {
   return [...new Set(values)].sort((a, b) => a.localeCompare(b));
+}
+
+function fold(value: string) {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
 function parseCategories(search: URLSearchParams) {
@@ -75,7 +79,6 @@ function PlaceCard({ place }: { place: PlaceRecord }) {
 
 export function PlacesDirectory({ places }: { places: PlaceRecord[] }) {
   const search = useSearchParams();
-  const router = useRouter();
   const pathname = usePathname();
   const pageSize = useListPageSize(9, 12);
   const [visibleCount, setVisibleCount] = useState(pageSize);
@@ -87,23 +90,31 @@ export function PlacesDirectory({ places }: { places: PlaceRecord[] }) {
   const categories = parseCategories(search);
   const vibe = search.get("q")?.trim() ?? "";
 
-  const cityOptions = useMemo(() => uniqueSorted(places.map((place) => place.city)), [places]);
+  const cityOptions = useMemo(() => uniqueSorted(places.filter(place => !country || fold(place.country) === fold(country)).map((place) => place.city)), [places, country]);
   const countryOptions = useMemo(() => uniqueSorted(places.map((place) => place.country)), [places]);
 
+  const categoryOptions = useMemo(() => uniqueSorted(places.map(place => place.category)), [places]);
+  const queryInput = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (queryInput.current && document.activeElement !== queryInput.current) queryInput.current.value = vibe;
+  }, [vibe]);
+
   function replaceParams(mutate: (next: URLSearchParams) => void) {
-    const next = new URLSearchParams(search.toString());
+    // Filters operate on one live server snapshot. Shallow URL updates do not
+    // trigger a fresh server render/DB request on every keystroke.
+    const next = new URLSearchParams(window.location.search);
     mutate(next);
     const query = next.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    window.history.replaceState(null, "", query ? `${pathname}?${query}` : pathname);
   }
 
   const matched = useMemo(() => {
-    const needle = vibe.toLowerCase();
+    const needle = fold(vibe);
     const hubRank = (cityName: string) =>
       cityName === "Lagos" ? 0 : cityName === "Accra" ? 1 : cityName === "Abuja" ? 2 : 3;
     return places.filter((place) => {
-      if (country && place.country.toLowerCase() !== country.toLowerCase()) return false;
-      if (city && place.city.toLowerCase() !== city.toLowerCase()) return false;
+      if (country && fold(place.country) !== fold(country)) return false;
+      if (city && fold(place.city) !== fold(city)) return false;
       if (categories.length > 0 && !categories.includes(place.category)) return false;
       if (neighbourhood && !lagosNeighbourhoodsFor(place).includes(neighbourhood)) return false;
       if (budget) {
@@ -112,9 +123,7 @@ export function PlacesDirectory({ places }: { places: PlaceRecord[] }) {
       }
       if (
         needle &&
-        !`${place.name} ${place.city} ${place.country} ${place.category} ${place.area ?? ""} ${place.detail ?? ""}`
-          .toLowerCase()
-          .includes(needle)
+        !fold(`${place.name} ${place.city} ${place.country} ${place.category} ${place.area ?? ""} ${place.detail ?? ""}`).includes(needle)
       ) {
         return false;
       }
@@ -149,7 +158,7 @@ export function PlacesDirectory({ places }: { places: PlaceRecord[] }) {
                 replaceParams((next) => {
                   if (event.target.value) next.set("neighbourhood", event.target.value);
                   else next.delete("neighbourhood");
-                  if (event.target.value) next.set("city", "Lagos");
+                  if (event.target.value) { next.set("city", "Lagos"); next.set("country", "Nigeria"); }
                 });
                 setVisibleCount(pageSize);
               }}
@@ -166,10 +175,10 @@ export function PlacesDirectory({ places }: { places: PlaceRecord[] }) {
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Category</span>
             <select
               className={selectClass}
-              value={categories.length === 1 ? categories[0] : categories.join(",")}
+              value={categories.join(",")}
               onChange={(event) => {
                 const value = event.target.value;
-                const group = CATEGORY_GROUPS.find((item) => item.categories.join(",") === value || item.categories[0] === value);
+                const group = CATEGORY_GROUPS.find((item) => item.categories.length > 1 && uniqueSorted(item.categories).join(",") === value);
                 replaceParams((next) => {
                   next.delete("category");
                   if (group) {
@@ -182,11 +191,12 @@ export function PlacesDirectory({ places }: { places: PlaceRecord[] }) {
               }}
             >
               <option value="">All categories</option>
-              {CATEGORY_GROUPS.map((group) => (
-                <option key={group.id} value={group.categories.join(",")}>
-                  {group.label}
+              {CATEGORY_GROUPS.filter(group => group.categories.length > 1).map((group) => (
+                <option key={group.id} value={uniqueSorted(group.categories).join(",")}>
+                  {group.id === "resorts" ? "Beaches / Beach resorts" : group.label}
                 </option>
               ))}
+              {categoryOptions.map(category => <option key={category} value={category}>{category}</option>)}
             </select>
           </label>
           <label className="block">
@@ -212,6 +222,7 @@ export function PlacesDirectory({ places }: { places: PlaceRecord[] }) {
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Vibe / search</span>
             <input
               type="search"
+              ref={queryInput}
               defaultValue={vibe}
               placeholder="Name, area or category"
               className={selectClass}
@@ -235,6 +246,7 @@ export function PlacesDirectory({ places }: { places: PlaceRecord[] }) {
                 replaceParams((next) => {
                   if (event.target.value) next.set("city", event.target.value);
                   else next.delete("city");
+                  if (event.target.value !== "Lagos") next.delete("neighbourhood");
                 });
                 setVisibleCount(pageSize);
               }}
@@ -257,6 +269,7 @@ export function PlacesDirectory({ places }: { places: PlaceRecord[] }) {
                   if (event.target.value) next.set("country", event.target.value);
                   else next.delete("country");
                   next.delete("city");
+                  next.delete("neighbourhood");
                 });
                 setVisibleCount(pageSize);
               }}
@@ -274,7 +287,8 @@ export function PlacesDirectory({ places }: { places: PlaceRecord[] }) {
           <button
             type="button"
             onClick={() => {
-              router.replace(pathname, { scroll: false });
+              if (queryInput.current) queryInput.current.value = "";
+              window.history.replaceState(null, "", pathname);
               setVisibleCount(pageSize);
             }}
             className="mt-4 text-[11px] uppercase tracking-[0.16em] text-oxide underline decoration-oxide/40 underline-offset-4"

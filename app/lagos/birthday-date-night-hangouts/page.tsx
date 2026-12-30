@@ -16,7 +16,8 @@ import {
 } from "../../jsonld";
 import { hangoutFaqs, lagosHangoutsPath } from "../../lagos-guides";
 import { placeIsThin } from "../../place-seo";
-import { placesOnFile } from "../../place-catalog";
+import type { PlaceRecord } from "../../place-catalog";
+import { livePlacesOnFile } from "../../live-directory";
 import { pageMetadata } from "../../site";
 
 export const metadata = pageMetadata({
@@ -50,8 +51,7 @@ const groups = [
   },
 ];
 
-function listed(names: string[]) {
-  const catalog = placesOnFile();
+function listed(names: string[], catalog: readonly PlaceRecord[]) {
   return names.flatMap((name) => {
     const place = catalog.find((item) => item.city === "Lagos" && item.name === name);
     if (!place) return [];
@@ -60,7 +60,8 @@ function listed(names: string[]) {
   });
 }
 
-export default function LagosHangoutsPage() {
+export default async function LagosHangoutsPage() {
+  const catalog = await livePlacesOnFile();
   return (
     <>
       <JsonLd
@@ -107,7 +108,7 @@ export default function LagosHangoutsPage() {
           <section key={group.title} className="mt-12">
             <h2 className="font-display text-3xl tracking-tight">{group.title}</h2>
             <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-              {listed(group.names).map((place) => (
+              {listed(group.names, catalog).map((place) => (
                 <li key={place.slug}>
                   {place.outbound ? (
                     <a href={place.href} target="_blank" rel="noopener noreferrer" className={lagosLink}>

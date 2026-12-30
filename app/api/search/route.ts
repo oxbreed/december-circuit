@@ -1,4 +1,4 @@
-import { liveEvents } from "../../live-directory";
+import { liveEvents, livePlacesOnFile } from "../../live-directory";
 import { searchDirectory } from "../../search";
 
 function read(params: URLSearchParams, name: string) {
@@ -42,7 +42,8 @@ export async function GET(request: Request) {
     });
   }
 
-  const results = searchDirectory(q, limit ?? DEFAULT_LIMIT, await liveEvents());
+  const [events, places] = await Promise.all([liveEvents(), livePlacesOnFile()]);
+  const results = searchDirectory(q, limit ?? DEFAULT_LIMIT, events, places);
   const empty = results.length === 0;
 
   return Response.json({

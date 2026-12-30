@@ -1,11 +1,11 @@
 import { cache } from "react";
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { isFeaturedNightExpired, unexpiredEvents } from "./event-expiry";
 import { events } from "./events";
 import { homeFeatureKeys, homeFeaturesFrom, type HomeFeature, type HomeFeatureKey } from "./home-featured";
 import { landmarks, type FramePhoto } from "./landmarks";
 import { places, type Place } from "./places";
-import { placesOnFile, type PlaceRecord, placeSlug } from "./place-catalog";
+import { placesOnFile, type PlaceRecord } from "./place-catalog";
 import {
   listPublicDirectoryEntries,
   mergeEventsWithEntries,
@@ -20,6 +20,7 @@ import type { CircuitEvent } from "./events";
 
 async function loadPublishedEvents(): Promise<CircuitEvent[]> {
   "use cache";
+  cacheTag("public-directory");
   cacheLife({ stale: 0, revalidate: 60, expire: 300 });
   const entries = await listPublicDirectoryEntries();
   return entries.length ? mergeEventsWithEntries(events, entries) : events;
@@ -36,6 +37,7 @@ export async function reviewEventBySlug(slug: string) {
 // cache, as with live events, so populated directories can prerender.
 async function loadLivePlaceOverlays(): Promise<Place[] | null> {
   "use cache";
+  cacheTag("public-directory");
   cacheLife({ stale: 0, revalidate: 60, expire: 300 });
   const entries = await listPublicDirectoryEntries();
   return entries.length ? mergePlacesWithEntries(places, entries) : null;
@@ -47,15 +49,7 @@ export const livePlaces = cache(async (): Promise<Place[]> => {
 
 export const livePlacesOnFile = cache(async (): Promise<PlaceRecord[]> => {
   const list = await livePlaces();
-  if (list === places) return placesOnFile();
-  const used = new Map<string, number>();
-  return list.map((place) => {
-    let slug = place.slug ?? placeSlug(place);
-    const n = (used.get(slug) ?? 0) + 1;
-    used.set(slug, n);
-    if (n > 1) slug = `${slug}-${n}`;
-    return { ...place, slug };
-  });
+  return placesOnFile(list);
 });
 
 export const liveLandmarks = cache(async (): Promise<FramePhoto[]> => {
@@ -72,6 +66,7 @@ export const liveFeaturedKeys = cache(async (): Promise<HomeFeatureKey[]> => {
 
 async function loadLiveHomeFeatures(): Promise<HomeFeature[]> {
   "use cache";
+  cacheTag("public-directory");
   cacheLife({ stale: 0, revalidate: 60, expire: 300 });
   const [keys, listed, shots] = await Promise.all([liveFeaturedKeys(), liveEvents(), liveLandmarks()]);
   // homeFeaturesFrom is bound to module landmarks/events; rebuild from keys here.
@@ -113,6 +108,7 @@ export async function livePlaceBySlug(slug: string) {
 
 async function loadLivePlacements() {
   "use cache";
+  cacheTag("public-directory");
   cacheLife({ stale: 0, revalidate: 60, expire: 300 });
   const entries = await listPublicDirectoryEntries();
   return entries

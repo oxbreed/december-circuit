@@ -1,4 +1,5 @@
 import { citiesOnFile, slugify, type CityRecord } from "./cities";
+import { places, type Place } from "./places";
 import { events, type CircuitEvent } from "./events";
 
 export type CountryRecord = {
@@ -10,8 +11,8 @@ export type CountryRecord = {
   events: CircuitEvent[];
 };
 
-export function countriesOnFile(listed: readonly CircuitEvent[] = events): CountryRecord[] {
-  const cities = citiesOnFile(listed);
+export function countriesOnFile(listed: readonly CircuitEvent[] = events, listedPlaces: readonly Place[] = places): CountryRecord[] {
+  const cities = citiesOnFile(listed, listedPlaces);
   const byCountry = new Map<string, CityRecord[]>();
   for (const city of cities) {
     const list = byCountry.get(city.country) ?? [];
@@ -39,8 +40,8 @@ export function countriesOnFile(listed: readonly CircuitEvent[] = events): Count
     .sort((a, b) => a.country.localeCompare(b.country));
 }
 
-export function countryBySlug(slug: string, listed: readonly CircuitEvent[] = events) {
-  return countriesOnFile(listed).find((item) => item.slug === slug) ?? null;
+export function countryBySlug(slug: string, listed: readonly CircuitEvent[] = events, listedPlaces: readonly Place[] = places) {
+  return countriesOnFile(listed, listedPlaces).find((item) => item.slug === slug) ?? null;
 }
 
 export function countryDescription(country: CountryRecord) {

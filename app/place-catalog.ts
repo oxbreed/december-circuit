@@ -10,9 +10,9 @@ export function placeSlug(place: Place) {
   return `${slugify(place.name)}-${slugify(place.city)}`;
 }
 
-export function placesOnFile(): PlaceRecord[] {
+export function placesOnFile(listed: readonly Place[] = places): PlaceRecord[] {
   const used = new Map<string, number>();
-  return places.map((place) => {
+  return listed.map((place) => {
     let slug = placeSlug(place);
     const n = (used.get(slug) ?? 0) + 1;
     used.set(slug, n);
@@ -26,6 +26,7 @@ export function placeBySlug(slug: string) {
 }
 
 export function placeRecordFor(place: Place) {
+  if (place.slug) return { ...place, slug: place.slug };
   return (
     placesOnFile().find(
       (item) =>
@@ -45,9 +46,9 @@ export function categorySlug(category: string) {
   return slugify(category);
 }
 
-export function categoriesOnFile(): { category: string; slug: string; count: number }[] {
+export function categoriesOnFile(listed: readonly Place[] = places): { category: string; slug: string; count: number }[] {
   const counts = new Map<string, number>();
-  for (const place of places) {
+  for (const place of listed) {
     counts.set(place.category, (counts.get(place.category) ?? 0) + 1);
   }
   return [...counts.entries()]

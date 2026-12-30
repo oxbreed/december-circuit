@@ -8,7 +8,7 @@ import {
 } from "./map-marker-categories";
 import { pinId } from "./components/pin-id";
 import { eventNameAndVenue, eventSlug } from "./event-view";
-import { places } from "./places";
+import { places, type Place } from "./places";
 import { pins } from "./pins";
 
 export type MapMarkerKind = "place" | "event";
@@ -51,11 +51,11 @@ export function mapMarkerId(parts: {
   return `place|${pinId(parts)}`;
 }
 
-export function mapMarkersOnFile(listed: readonly CircuitEvent[] = events): MapMarker[] {
+export function mapMarkersOnFile(listed: readonly CircuitEvent[] = events, listedPlaces: readonly Place[] = places): MapMarker[] {
   const markers: MapMarker[] = [];
   const placePinKeys = new Set<string>();
 
-  for (const place of places) {
+  for (const place of listedPlaces) {
     if (!(MAP_FOCUS_CITIES as readonly string[]).includes(place.city)) continue;
     const pin = pinForName(place.city, place.name);
     if (!pin) continue;
@@ -87,7 +87,9 @@ export function mapMarkersOnFile(listed: readonly CircuitEvent[] = events): MapM
 
   for (const event of listed) {
     if (!(MAP_FOCUS_CITIES as readonly string[]).includes(event.region)) continue;
-    const { venue, name } = eventNameAndVenue(event.summary);
+    const parsed = eventNameAndVenue(event.summary);
+    const venue = event.venue ?? parsed.venue;
+    const name = event.name ?? parsed.name;
     const pin = pinForName(event.region, venue);
     if (!pin) continue;
     const span = eventDateSpan(event.when);
