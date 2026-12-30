@@ -82,9 +82,6 @@ export default function LagosYearRoundHubPage() {
             className="aspect-[16/9] h-auto w-full object-cover"
             priority
           />
-          <figcaption className="mt-2 text-xs leading-5 text-muted">
-            Ikoyi and the lagoon — photo supplied for this site.
-          </figcaption>
         </figure>
 
         <section className="mt-12">

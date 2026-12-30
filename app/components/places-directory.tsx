@@ -12,6 +12,7 @@ import { placeTripId } from "../trip";
 import { SaveTripButton } from "./save-trip-button";
 import { LoadMoreBar, useListPageSize } from "./load-more";
 import { EmptyList } from "./states";
+import { PhotoInformation } from "./photo-information";
 
 const CATEGORY_GROUPS: { id: string; label: string; categories: string[] }[] = [
   { id: "stays", label: "Hotels / Stays", categories: ["Hotels", "Short-stay"] },
@@ -59,13 +60,11 @@ function PlaceCard({ place }: { place: PlaceRecord }) {
             {neighbourhood ? `${neighbourhood}, ` : ""}{place.city}, {place.country}{budget ? ` · ${budget.tier}` : ""}
           </p>
         </div>
-        {photo && <figure className="w-24 shrink-0 sm:w-20 lg:w-24">
+        {photo && <figure className="relative w-24 shrink-0 sm:w-20 lg:w-24">
           <div className="relative aspect-square w-full overflow-hidden bg-paper-deep">
             <Image src={photo.src} alt={photo.alt} fill sizes="96px" className="object-cover" />
           </div>
-          {photo.creditUrl && <figcaption className="mt-1 text-right text-xs leading-4 text-muted">
-            <Link href={`/place/${place.slug}#photo-credit`} aria-label={`Photo credit for ${place.name}`} className="underline decoration-ink/30 underline-offset-2 hover:text-oxide">Photo credit</Link>
-          </figcaption>}
+          {photo.creditUrl && <PhotoInformation label={place.name} credit={photo.credit} creditUrl={photo.creditUrl} licenseUrl={photo.licenseUrl} licenseLabel="CC BY-SA 4.0" changes={photo.changes} compact />}
         </figure>}
       </div>
       {place.area && <p className="mt-3 text-xs leading-5 text-muted">{place.area}</p>}

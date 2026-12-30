@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LandmarkPhotoInformation } from "./landmark-photo-information";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { AfricaSeoGuide } from "../africa-seo-guides";
@@ -119,7 +120,7 @@ export async function AfricaGuidePage({ guide }: { guide: AfricaSeoGuide }) {
             </Link>
           </p>
         ) : null}
-        <figure className="mt-10 max-w-3xl">
+        <figure className="relative mt-10 max-w-3xl">
           <Image
             src={guide.image.src}
             alt={guide.image.alt}
@@ -128,9 +129,7 @@ export async function AfricaGuidePage({ guide }: { guide: AfricaSeoGuide }) {
             className="h-auto w-full object-cover"
             priority
           />
-          <figcaption className="mt-2 text-xs leading-5 text-muted">
-            {guide.image.caption}
-          </figcaption>
+          <LandmarkPhotoInformation src={guide.image.src} label={guide.image.alt} caption={guide.image.caption} />
         </figure>
         {guide.liveEvents === "abidjan" ? (
           <section className="mt-12">

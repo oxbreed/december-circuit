@@ -30,8 +30,9 @@ test("supplied pictures have no repetitive label and third-party credits remain 
  const cards = readFileSync("app/components/places-directory.tsx", "utf8");
  const detail = readFileSync("app/components/venue-editorial-header.tsx", "utf8");
  assert.doesNotMatch(home, /\{item\.photo\.credit\}/);
- assert.match(cards, /photo\.creditUrl && <figcaption/);
- assert.match(cards, /#photo-credit/);
+ assert.match(cards, /photo\.creditUrl && <PhotoInformation/);
+ assert.match(cards, /compact/);
+ assert.match(detail, /<PhotoInformation/);
  assert.match(detail, /id="photo-credit"/);
  for (const key of ["creditUrl", "credit", "licenseUrl", "changes"]) assert.ok(detail.includes("photo." + key));
 });
@@ -45,4 +46,28 @@ test("commission disclosures remain adjacent to links, sentence case and conditi
  }
  assert.match(readFileSync("app/components/home-travel-partners-view.tsx", "utf8"), /Object\.values\(earning\)\.some\(Boolean\)/);
  assert.match(readFileSync("app/components/tracked-link.tsx", "utf8"), /sponsored noopener noreferrer/);
+});
+
+test("image labels are closed by default and full attribution remains discoverable", () => {
+ const read = (f: string) => readFileSync(f, "utf8");
+ const control = read("app/components/photo-information.tsx");
+ assert.match(control, /<details className=/);
+ assert.doesNotMatch(control, /<details[^>]*\bopen(?:=|\s|>)/);
+ assert.match(control, /<summary/);
+ assert.match(control, /aria-label=/);
+ assert.match(control, /h-11 w-11/);
+ assert.match(control, /creditUrl/);
+ assert.match(control, /licenseUrl/);
+ assert.match(control, /changes/);
+ const hero = read("app/components/home-hero.tsx");
+ assert.doesNotMatch(hero, /<figcaption/);
+ assert.match(hero, /Diadem Imagery/);
+ assert.match(hero, /creativecommons\.org\/licenses\/by-sa\/4\.0/);
+ assert.match(hero, /<PhotoInformation/);
+ const supplied = read("app/lagos/page.tsx");
+ assert.doesNotMatch(supplied, /photo supplied for this site/i);
+ for (const path of [
+   "app/lagos/[neighbourhood]/page.tsx", "app/components/city-discovery-hub.tsx",
+   "app/components/africa-guide-page.tsx", "app/components/seo-article-page.tsx"
+ ]) assert.match(read(path), /<LandmarkPhotoInformation/);
 });

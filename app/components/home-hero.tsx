@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HeroSearch } from "./hero-search";
+import { PhotoInformation } from "./photo-information";
 
 const actionClass =
   "inline-flex min-h-11 items-center justify-center px-5 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
@@ -36,13 +37,11 @@ export function HomeHero() {
             <Link href="/cities/abidjan" className="inline-flex min-h-10 items-center underline decoration-ink/30 underline-offset-4 hover:text-oxide">Abidjan</Link>
           </nav>
         </div>
-        <figure className="min-w-0">
+        <figure className="relative min-w-0">
           <div className="relative aspect-[5/3] overflow-hidden bg-ink md:aspect-[4/5] lg:aspect-[5/6]">
             <Image src="/landmarks/victoria-island-night.jpg" alt="Victoria Island, Lagos, lit up at night" fill priority sizes="(max-width: 767px) 100vw, 45vw" className="object-cover" />
           </div>
-          <figcaption className="mt-1 text-right text-xs leading-5 text-muted">
-            <span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Night_Scene_Monument_In_Victoria_Island,_Lagos_(1).jpg" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Diadem Imagery</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">CC BY-SA 4.0</a> · cropped for display</span>
-          </figcaption>
+          <PhotoInformation label="Victoria Island, Lagos" credit="Diadem Imagery" creditUrl="https://commons.wikimedia.org/wiki/File:Night_Scene_Monument_In_Victoria_Island,_Lagos_(1).jpg" licenseUrl="https://creativecommons.org/licenses/by-sa/4.0/" licenseLabel="CC BY-SA 4.0" changes="Cropped for display" />
         </figure>
       </div>
     </section>

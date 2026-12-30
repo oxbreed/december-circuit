@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LandmarkPhotoInformation } from "./landmark-photo-information";
 import Link from "next/link";
 import { liveEvents, livePlacesOnFile } from "../live-directory";
 import { eventSlug, presentEvent } from "../event-view";
@@ -66,9 +67,9 @@ export async function CityDiscoveryHub({
       <p className="text-[11px] uppercase tracking-[0.28em] text-lagoon">{kicker}</p>
       <h1 className="mt-3 max-w-4xl font-display text-5xl leading-none tracking-tight md:text-6xl">{title}</h1>
       <p className="mt-5 max-w-2xl text-base leading-7 text-muted">{lede}</p>
-      <figure className="mt-10 max-w-4xl">
+      <figure className="relative mt-10 max-w-4xl">
         <Image src={image.src} alt={image.alt} width={1600} height={1000} className="h-auto w-full object-cover" priority />
-        <figcaption className="mt-2 text-xs leading-5 text-muted">{image.caption}</figcaption>
+        <LandmarkPhotoInformation src={image.src} label={image.alt} caption={image.caption} />
       </figure>
 
       <HubEditorial copy={editorial} />

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { HeroStagePoster } from "../home-hero-slides";
+import { PhotoInformation } from "./photo-information";
 
 /**
  * Date, place, title and credit for one slide. Sits beside (or under) the poster on the
@@ -17,21 +18,7 @@ export function HeroCaption({ poster }: { poster: HeroStagePoster }) {
           {poster.title}
         </Link>
       </p>
-      <p className="mt-1.5 text-[11px] leading-4 text-muted">
-        {poster.creditUrl ? (
-          <a
-            href={poster.creditUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline decoration-ink/25 underline-offset-2 hover:text-oxide"
-          >
-            {poster.credit ?? "Image source"}
-            <span className="sr-only"> (leaves this site)</span>
-          </a>
-        ) : (
-          (poster.credit ?? "Event poster")
-        )}
-      </p>
+      <PhotoInformation inline label={poster.title} credit={poster.credit ?? "Event poster"} creditUrl={poster.creditUrl} />
     </div>
   );
 }
