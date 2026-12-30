@@ -236,8 +236,24 @@ test("Pepsi DayBreeze is visible immediately, while the other featured events re
   assert.equal(ordered[0].id, "daybreeze-all-white");
   assert.equal(ordered[0].artist, "Pepsi × DayBreeze");
   assert.equal(ordered[0].date, "3 January 2027");
-  assert.deepEqual(ordered.slice(1), [...top, ...more].filter(card => card.id !== "daybreeze-all-white"));
+  assert.deepEqual(ordered.slice(3), [...top, ...more].filter(card => !["daybreeze-all-white", "itoro-musical", "ijgb-masquerade"].includes(card.id)));
   assert.equal(ordered.filter(card => card.id === "daybreeze-all-white").length, 1);
   const expired = featuredRailFrom(events, new Date("2027-01-03T23:00:00Z"));
-  assert.deepEqual(prioritizeFeaturedCards(expired.top, expired.more), [...expired.top, ...expired.more]);
+  assert.ok(!prioritizeFeaturedCards(expired.top, expired.more).some(card => card.id === "daybreeze-all-white"));
+});
+
+test("both theatre shows are featured immediately, and ITORO skips dark dates", () => {
+  const now = new Date("2026-12-30T11:00:00Z");
+  const {top,more} = featuredRailFrom(events, now);
+  const visible = prioritizeFeaturedCards(top, more).slice(0, FEATURED_RAIL_PAGE);
+  assert.deepEqual(visible.slice(0,3).map(card => card.id), ["daybreeze-all-white","itoro-musical","ijgb-masquerade"]);
+  assert.equal(top.filter(card => card.id === "itoro-musical").length, 1);
+  assert.equal(top.filter(card => card.poster?.src === "/events/itoro-musical-2027.webp").length, 1);
+  assert.equal(top.find(card => card.id === "itoro-musical")?.date, "30 December 2026");
+  assert.equal(top.find(card => card.id === "ijgb-masquerade")?.date, "2 January 2027 to 3 January 2027");
+  const itoroDate = (iso: string) => featuredRailFrom(events, new Date(iso)).top.find(card => card.id === "itoro-musical")?.date;
+  assert.equal(itoroDate("2026-12-31T00:00:00Z"), "1 January 2027 to 3 January 2027");
+  assert.equal(itoroDate("2027-01-04T00:00:00Z"), "9 January 2027 to 10 January 2027");
+  assert.equal(itoroDate("2027-01-10T23:00:00Z"), undefined);
+  assert.equal(featuredRailFrom(events, new Date("2027-01-03T23:00:00Z")).top.some(card => card.id === "ijgb-masquerade"), false);
 });

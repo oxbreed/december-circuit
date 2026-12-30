@@ -499,6 +499,38 @@ const addedWithImages: readonly AddedSpec[] = [
       creditUrl: "https://discovergidi.com/dg-nigeria/",
     },
   },
+  {
+    id: "ijgb-masquerade",
+    sourceId: "ijgb-masquerade-2027",
+    when: "2 January 2027 to 3 January 2027",
+    artist: "IJGB and the Masquerade",
+    title: "Interactive Theatre, The Garden, Ikoyi",
+    poster: {
+      src: "/events/ijgb-masquerade-2027.webp",
+      alt: "Official IJGB and the Masquerade updated flyer",
+      name: "IJGB and the Masquerade",
+      city: "Lagos",
+      credit: "QIB Productions / The Garden, supplied updated promotional flyer.",
+      creditUrl: "https://linktr.ee/qibproductions",
+    },
+  },
+  // Keep one featured production card, using the next unexpired run block.
+  ...["30 December 2026", "1 January 2027 to 3 January 2027", "9 January 2027 to 10 January 2027"].map(when => ({
+    id: "itoro-musical",
+    sourceId: "itoro-musical-2027",
+    when,
+    artist: "ITORO! The Musical",
+    title: "Terra Kulture Arena, Victoria Island",
+    poster: {
+      src: "/events/itoro-musical-2027.webp",
+      alt: "Official current ITORO! The Musical flyer",
+      name: "ITORO! The Musical",
+      city: "Lagos",
+      credit: "Bolanle Austen-Peters Productions / Terra Kulture, official current poster.",
+      creditUrl: "https://tickets.terrakulture.com/tickets/events/itoro-the-musical",
+    },
+  })),
+
 ];
 
 function keyPoster(key: HomeFeatureKey): HomePoster | undefined {
@@ -611,7 +643,9 @@ export function featuredRailFrom(listed: readonly CircuitEvent[], now = new Date
     const event = upcoming.find((row) => row.sourceId === spec.sourceId && row.when === spec.when);
     if (!event || !spec.poster) continue;
     const card = cardFromEvent(event, spec);
-    if (usedHrefs.has(card.href) || seenIds.has(card.id)) continue;
+    if (usedHrefs.has(card.href)) continue;
+    // Multiple run blocks share one card ID: reserve their links without repeating the card.
+    if (seenIds.has(card.id)) { usedHrefs.add(card.href); continue; }
     usedHrefs.add(card.href);
     seenIds.add(card.id);
     top.push(card);

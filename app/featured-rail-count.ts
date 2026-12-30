@@ -35,8 +35,7 @@ export function nextRailCount(shown: number, topCount: number, total: number, pa
  * Only moves an event already present in the unexpired primary rail.
  */
 export function prioritizeFeaturedCards(top: readonly RailCard[], more: readonly RailCard[]): RailCard[] {
-  const highlight = top.find(card => card.id === "daybreeze-all-white");
-  return highlight
-    ? [highlight, ...top.filter(card => card.id !== highlight.id), ...more]
-    : [...top, ...more];
+  const priorityIds = ["daybreeze-all-white", "itoro-musical", "ijgb-masquerade"];
+  const highlights = priorityIds.flatMap(id => top.filter(card => card.id === id));
+  return [...highlights, ...top.filter(card => !priorityIds.includes(card.id)), ...more];
 }
