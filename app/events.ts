@@ -79,10 +79,10 @@ export const seedEvents: CircuitEvent[] = [
     },
     poster: {
       src: "/events/blaqbonez-big-performer-2026.webp",
-      alt: "Blaqbonez official The Big Performer Live in Lagos tour flyer, final stop, 30 December 2026 at Queens Park, Victoria Island",
-      credit: "Blaqbonez / Chocolate City Music, supplied official promotional flyer.",
-      width: 709,
-      height: 885,
+      alt: "Lagos-only adaptation of Blaqbonez The Big Performer flyer, 30 December 2026 at Queens Park, Victoria Island",
+      credit: "Blaqbonez / Chocolate City Music, supplied promotional artwork adapted for the Lagos date.",
+      width: 1122,
+      height: 1402,
     },
   },
   {

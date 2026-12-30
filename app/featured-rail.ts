@@ -42,10 +42,10 @@ const addedWithImages: readonly AddedSpec[] = [
     title: "The Big Performer, Queens Park",
     poster: {
       src: "/events/blaqbonez-big-performer-2026.webp",
-      alt: "Blaqbonez official The Big Performer Lagos flyer, 30 December 2026, Queens Park, VI",
+      alt: "Blaqbonez The Big Performer Lagos-only flyer adaptation, 30 December 2026, Queens Park, VI",
       name: "The Big Performer Live in Lagos",
       city: "Lagos",
-      credit: "Blaqbonez / Chocolate City Music, supplied official promotional flyer.",
+      credit: "Blaqbonez / Chocolate City Music, supplied promotional artwork adapted for the Lagos date.",
       creditUrl: "https://www.instagram.com/blaqbonez/",
     },
   },
