@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LandmarkPhotoInformation } from "./landmark-photo-information";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { SeoArticleDraft } from "../seo-article-drafts";
@@ -157,7 +158,7 @@ export function SeoArticlePage({ article }: { article: SeoArticleDraft }) {
         lede={article.description}
         currentPath={article.path}
       >
-        <figure className="mt-10 max-w-3xl">
+        <figure className="relative mt-10 max-w-3xl">
           <Image
             src={article.image.src}
             alt={article.image.alt}
@@ -166,9 +167,7 @@ export function SeoArticlePage({ article }: { article: SeoArticleDraft }) {
             className="h-auto w-full object-cover"
             priority
           />
-          <figcaption className="mt-2 text-xs leading-5 text-muted">
-            {article.image.caption}
-          </figcaption>
+          <LandmarkPhotoInformation src={article.image.src} label={article.image.alt} caption={article.image.caption} />
         </figure>
         <article className="mt-2 max-w-3xl">{renderBody(article.body)}</article>
       </SeasonGuideShell>

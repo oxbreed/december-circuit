@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { PhotoInformation } from "../../components/photo-information";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -147,7 +148,7 @@ export default async function EventPage({
         <p className="mt-2 text-sm text-ink">Organised by {event.organizerNames.join(" and ")}</p>
       ) : null}
       {poster ? (
-        <figure className="mt-8 max-w-sm">
+        <figure className="relative mt-8 max-w-sm">
           <div className="border border-ink/15 bg-ink shadow-[4px_4px_0_0_rgba(184,67,47,0.12)]">
             <Image
               src={poster.src}
@@ -160,7 +161,7 @@ export default async function EventPage({
             />
           </div>
           {poster.credit ? (
-            <figcaption className="mt-2 text-[11px] leading-5 text-muted">{poster.credit}</figcaption>
+            <PhotoInformation label={poster.alt} credit={poster.credit} creditUrl={poster.creditUrl} />
           ) : null}
         </figure>
       ) : null}

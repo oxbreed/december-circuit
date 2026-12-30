@@ -317,9 +317,6 @@ export function SailyWiseShowcase({
                 />
               </li>
             </ul>
-            <figcaption className="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted">
-              {text.wiseSupport}
-            </figcaption>
           </figure>
           <PartnerLink
             href={goHref("wise", { placement })}

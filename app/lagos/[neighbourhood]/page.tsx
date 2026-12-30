@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { LandmarkPhotoInformation } from "../../components/landmark-photo-information";
 import { connection } from "next/server";
 import Image from "next/image";
 import Link from "next/link";
@@ -114,7 +115,7 @@ async function LagosNeighbourhoodBody({ params }: { params: Promise<{ neighbourh
         lede={hood.overview}
         currentPath={hood.path}
       >
-        <figure className="mt-10 max-w-4xl">
+        <figure className="relative mt-10 max-w-4xl">
           <Image
             src={hood.image.src}
             alt={hood.image.alt}
@@ -123,7 +124,7 @@ async function LagosNeighbourhoodBody({ params }: { params: Promise<{ neighbourh
             className="h-auto w-full object-cover"
             priority
           />
-          <figcaption className="mt-2 text-xs leading-5 text-muted">{hood.image.caption}</figcaption>
+          <LandmarkPhotoInformation src={hood.image.src} label={hood.image.alt} />
         </figure>
 
         <HubEditorial copy={hood} />
