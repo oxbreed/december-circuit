@@ -5,6 +5,7 @@ import Link from "next/link";
 import { goHref } from "../affiliate-partners";
 import { PartnerLangSwitch, usePartnerLang, type PartnerLang } from "./partner-lang";
 import { SailyWordmark } from "./saily-wordmark";
+import { SailyJanuaryOffer } from "./saily-january-offer";
 import { PartnerLink } from "./tracked-link";
 
 const copy = {
@@ -206,6 +207,7 @@ export function SailyWiseShowcase({
             />
           </PartnerLink>
         </div>
+        <SailyJanuaryOffer lang={lang} placement={placement} earning={sailyEarning} />
         <div className="border-t border-ink/10 px-5 py-5 md:px-6">
           <p className="text-[11px] uppercase tracking-[0.16em] text-muted">{text.lagosSupport}</p>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
