@@ -18,7 +18,7 @@ import { pinForName } from "../../geo";
 import { lagosNeighbourhoods, lagosNeighbourhoodsFor } from "../../lagos-neighbourhoods";
 import { quietDisclosure } from "../../quiet-disclosure";
 import { breadcrumbJsonLd, listedPlaceJsonLd } from "../../jsonld";
-import { categorySlug, placeDescription, placesOnFile } from "../../place-catalog";
+import { categorySlug, placeDescription } from "../../place-catalog";
 import { liveEvents, livePlaceBySlug, livePlacesOnFile } from "../../live-directory";
 import { pageMetadata } from "../../site";
 import { categorySingular, fitTitleFrom } from "../../seo";
@@ -39,15 +39,17 @@ function sourceLabel(url: string) {
 
 export const instant = false;
 
-export function generateStaticParams() {
-  return placesOnFile().map((place) => ({ slug: place.slug }));
-}
-
+// Place identities can receive CMS overlays after a deployment. Allow the
+// route to resolve its slug at request time instead of baking seed metadata
+// (including noindex) into a build-time prerender. The directory data itself
+// retains its shared short-lived cache.
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
+  // Match PlaceBody: both metadata and content must read the live catalogue.
+  await connection();
   const { slug } = await params;
   const place = await livePlaceBySlug(slug);
   if (!place) return { title: "Place not found", robots: { index: false, follow: false }, alternates: { canonical: null } };
