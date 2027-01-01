@@ -61,7 +61,6 @@ export function HeroSearch() {
           if (controller.signal.aborted) return;
           setPayload(data);
           setLoading(false);
-          setOpen(true);
           setActive(-1);
         })
         .catch(() => {
@@ -69,7 +68,6 @@ export function HeroSearch() {
           setPayload(null);
           setLoading(false);
           setError(true);
-          setOpen(true);
         });
     }, 180);
     return () => {
@@ -115,7 +113,7 @@ export function HeroSearch() {
   const results = payload?.results ?? [];
 
   return (
-    <div ref={rootRef} className="relative mt-6 w-full max-w-2xl">
+    <div ref={rootRef} className="relative mt-4 w-full max-w-2xl md:mt-6">
       <form role="search" onSubmit={onSubmit}>
         <label htmlFor="hero-global-search" className="sr-only">
           Search places, stays, neighbourhoods, events and guides
@@ -129,10 +127,12 @@ export function HeroSearch() {
             value={query}
             autoComplete="off"
             spellCheck={false}
-            placeholder="Search a place, event or city"
+            placeholder="Search places or events"
+            enterKeyHint="search"
             aria-autocomplete="list"
             aria-controls={listId}
             aria-expanded={showPanel}
+            aria-activedescendant={showPanel && active >= 0 ? `${listId}-option-${active}` : undefined}
             onChange={(event) => {
               const value = event.target.value;
               setQuery(value);
@@ -150,7 +150,7 @@ export function HeroSearch() {
           />
           <button
             type="submit"
-            className="inline-flex min-h-14 items-center justify-center bg-oxide px-4 sm:px-6 text-sm font-semibold text-chart"
+            className="inline-flex min-h-14 shrink-0 items-center justify-center bg-oxide px-4 sm:px-6 text-sm font-semibold text-chart"
           >
             Search
           </button>
@@ -161,9 +161,9 @@ export function HeroSearch() {
           id={listId}
           role="listbox"
           aria-label="Search results"
-          className="absolute left-0 right-0 top-[calc(100%+0.4rem)] z-20 max-h-[min(70vh,22rem)] overflow-y-auto border border-ink/15 bg-paper shadow-[0_12px_40px_rgba(26,20,16,0.12)]"
+          className="relative mt-2 max-h-[min(36dvh,18rem)] overflow-y-auto overscroll-contain md:absolute md:left-0 md:right-0 md:top-[calc(100%+0.4rem)] md:z-20 md:mt-0 md:max-h-[min(70vh,22rem)] border border-ink/15 bg-paper shadow-[0_12px_40px_rgba(26,20,16,0.12)]"
         >
-          {loading ? <p className="px-4 py-3 text-sm text-muted">Searching…</p> : null}
+          {loading ? <p className="px-4 py-3 text-sm text-muted" role="status">Searching…</p> : null}
           {!loading && error ? (
             <p className="px-4 py-3 text-sm text-oxide" role="alert">
               Search could not load. Try again.
@@ -175,7 +175,7 @@ export function HeroSearch() {
           {!loading && !error && results.length > 0 ? (
             <ul className="py-1">
               {results.map((hit, index) => (
-                <li key={hit.href} role="option" aria-selected={index === active}>
+                <li key={hit.href} id={`${listId}-option-${index}`} role="option" aria-selected={index === active}>
                   <Link
                     href={hit.href}
                     onClick={() => setOpen(false)}

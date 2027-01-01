@@ -44,6 +44,7 @@ export function HeaderMenu() {
   const panelId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
 
   function close() {
@@ -55,7 +56,7 @@ export function HeaderMenu() {
     if (!open) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const timer = window.setTimeout(() => searchRef.current?.focus(), 50);
+    const timer = window.setTimeout(() => closeRef.current?.focus({ preventScroll: true }), 50);
     function onKey(event: globalThis.KeyboardEvent) {
       if (event.key === "Escape") {
         event.preventDefault();
@@ -161,6 +162,7 @@ export function HeaderMenu() {
                 type="button"
                 className="inline-flex h-11 w-11 items-center justify-center border border-ink/20 text-ink hover:border-oxide hover:text-oxide"
                 aria-label="Close menu"
+                ref={closeRef}
                 onClick={close}
               >
                 <span aria-hidden="true" className="relative block h-3.5 w-4">
@@ -183,6 +185,7 @@ export function HeaderMenu() {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Search events, places, guides"
+                  enterKeyHint="search"
                   className="h-11 w-full bg-transparent font-sans text-base text-ink placeholder:text-muted focus:outline-none"
                 />
               </form>
@@ -211,8 +214,8 @@ export function HeaderMenu() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-ink/15 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-              <a href="mailto:hello@dirtydecember.info" className="inline-flex min-h-11 items-center hover:text-oxide">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-ink/15 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              <a href="mailto:hello@dirtydecember.info" className="inline-flex min-h-11 min-w-0 max-w-full items-center break-all hover:text-oxide">
                 hello@dirtydecember.info
               </a>
               <Link href="/list" onClick={close} className="inline-flex min-h-11 items-center hover:text-oxide">
