@@ -18,39 +18,23 @@ function subscribe(refresh: () => void) {
   };
 }
 
-// Original typography and vector ornament: no third-party image in the greeting.
+// A photographic editorial greeting, using a real, previously supplied site image.
 export function NewYearGreeting() {
   return (
-    <div className={`${visualFrame} isolate bg-[#211913] text-chart`} aria-label="Happy New Year 2027 from Dirty December">
-      <svg aria-hidden="true" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" fill="none">
-        <defs>
-          <radialGradient id="new-year-warmth" cx="42%" cy="47%" r="66%">
-            <stop stopColor="#4a3524" />
-            <stop offset="1" stopColor="#211913" />
-          </radialGradient>
-        </defs>
-        <rect width="600" height="600" fill="url(#new-year-warmth)" />
-        <g stroke="#c5a46c" opacity=".48" strokeWidth="1">
-          <g transform="translate(495 101)">
-            <path d="M0-12V-80M0 12V80M12 0H80M-12 0H-80M9-9L55-55M-9 9L-55 55M9 9L55 55M-9-9L-55-55M5-14L25-63M14-5L63-25M14 5L63 25M5 14L25 63M-5 14L-25 63M-14 5L-63 25M-14-5L-63-25M-5-14L-25-63" />
-            <circle r="3" fill="#c5a46c" />
-          </g>
-          <g transform="translate(81 487) scale(.66)">
-            <path d="M0-12V-80M0 12V80M12 0H80M-12 0H-80M9-9L55-55M-9 9L-55 55M9 9L55 55M-9-9L-55-55" />
-            <circle r="3" fill="#c5a46c" />
-          </g>
-          <path d="M104 72V92M94 82H114M520 451V467M512 459H528M143 432V444M137 438H149M420 151V161M415 156H425" />
-        </g>
-      </svg>
-      <div aria-hidden="true" className="absolute inset-3 border border-[#c5a46c]/55 sm:inset-5" />
-      <div className="relative flex h-full min-w-0 flex-col items-center justify-center px-5 py-3 text-center sm:px-8">
-        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-[#e2c48b] sm:text-xs">Happy New Year</p>
-        <p className="mt-1 font-display text-[clamp(3.2rem,14vw,7.2rem)] leading-[0.95] tracking-[-0.055em] text-[#e3c28b] sm:mt-2 md:text-[clamp(4rem,9vw,8rem)]">2027</p>
-        <span aria-hidden="true" className="my-2 h-px w-12 bg-[#c5a46c]/70 sm:my-4 sm:w-20" />
-        <p className="font-display text-lg leading-tight text-chart sm:text-2xl md:text-3xl">The adventure continues.</p>
-        <p className="mt-1 max-w-[19rem] text-[11px] leading-4 text-[#f0e1cc] sm:mt-3 sm:text-sm sm:leading-5">Explore West Africa, all year round.</p>
+    <figure className={`${visualFrame} isolate`} aria-label="Happy New Year 2027 from Dirty December">
+      <Image src="/hubs/lekki-link-bridge-card.webp"
+        alt="The illuminated Lekki–Ikoyi Link Bridge reflected in Lagos lagoon at night"
+        fill priority sizes="(max-width: 767px) 100vw, 45vw" className="object-cover object-[58%_center]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,14,19,0.22)_0%,transparent_34%,rgba(12,14,19,0.14)_50%,rgba(12,14,19,0.9)_100%)]" />
+      <div className="absolute inset-x-0 bottom-0 px-5 pb-4 text-chart sm:px-7 sm:pb-7 lg:px-9 lg:pb-9">
+        <div className="flex items-center gap-3">
+          <span aria-hidden="true" className="h-px w-7 bg-[#dfc18a] sm:w-10" />
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-[#f0d4a2] sm:text-xs">Happy New Year · 2027</p>
+        </div>
+        <p className="mt-2 max-w-[15ch] font-display text-[clamp(1.9rem,6.8vw,3.9rem)] leading-[1.02] tracking-[-0.035em] text-chart sm:mt-3 md:text-[clamp(2rem,4vw,3.9rem)]">Here’s to new journeys.</p>
+        <p className="mt-2 text-[11px] leading-4 text-[#f4eadc] sm:mt-3 sm:text-sm">From Lagos to the rest of West Africa.</p>
       </div>
-    </div>
+    </figure>
   );
 }
 
