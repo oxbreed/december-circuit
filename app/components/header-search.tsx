@@ -99,7 +99,6 @@ export function HeaderSearch() {
           if (controller.signal.aborted) return;
           setPayload(data);
           setLoading(false);
-          setOpen(true);
           setActive(-1);
         })
         .catch(() => {
@@ -107,7 +106,6 @@ export function HeaderSearch() {
           setPayload(null);
           setLoading(false);
           setError(true);
-          setOpen(true);
         });
     }, 180);
 
@@ -173,7 +171,12 @@ export function HeaderSearch() {
           aria-expanded={openMobile}
           aria-controls="header-search-field"
           aria-label={openMobile ? "Close search" : "Open search"}
-          onClick={() => setOpenMobile((value) => !value)}
+          onClick={() => {
+            if (openMobile) {
+              setOpen(false);
+              setOpenMobile(false);
+            } else setOpenMobile(true);
+          }}
           className="inline-flex h-11 w-11 items-center justify-center border border-ink/15 text-ink hover:border-oxide hover:text-oxide md:hidden"
         >
           <SearchIcon className="h-4 w-4" />
@@ -204,11 +207,12 @@ export function HeaderSearch() {
               autoComplete="off"
               spellCheck={false}
               placeholder="Search events, places, guides"
+              enterKeyHint="search"
               aria-autocomplete="list"
               aria-controls={listId}
               aria-expanded={showPanel}
               aria-activedescendant={
-                active >= 0 ? `${listId}-option-${active}` : undefined
+                showPanel && active >= 0 ? `${listId}-option-${active}` : undefined
               }
               onChange={(event) => {
                 const value = event.target.value;
@@ -232,7 +236,7 @@ export function HeaderSearch() {
               id={listId}
               role="listbox"
               aria-label="Search results"
-              className="absolute left-0 right-0 top-[calc(100%+0.35rem)] z-50 max-h-[min(70vh,22rem)] overflow-y-auto border border-ink/15 bg-paper shadow-[0_12px_40px_rgba(26,20,16,0.12)]"
+              className="absolute left-0 right-0 top-[calc(100%+0.35rem)] z-50 max-h-[min(36dvh,18rem)] overflow-y-auto overscroll-contain md:max-h-[min(70vh,22rem)] border border-ink/15 bg-paper shadow-[0_12px_40px_rgba(26,20,16,0.12)]"
             >
               {loading ? (
                 <p className="px-3 py-3 font-sans text-sm text-muted" role="status">
