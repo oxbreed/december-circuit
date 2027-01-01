@@ -39,7 +39,7 @@ const cityHubs = [
     href: "/cities/abidjan",
     kicker: "Abidjan · Côte d’Ivoire",
     title: "Abidjan",
-    blurb: "December concerts, listed hotels and French city guides.",
+    blurb: "Year-round places, upcoming events and French city guides.",
   },
 ] as const;
 
@@ -52,6 +52,7 @@ export function HomeHubLinks() {
       title="Explore by destination"
       titleId="city-hubs-heading"
       lede="Get to know a city or find the neighbourhood that fits your plans."
+      action={{ href: "/west-africa", label: "West Africa guides" }}
     >
       <nav aria-label="City and neighbourhood hubs">
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

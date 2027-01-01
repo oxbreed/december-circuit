@@ -17,7 +17,7 @@ export function HomeHero() {
             Find the room, the table, <span className="italic text-oxide">and the night</span>
           </h1>
           <p className="mt-3 max-w-md text-base leading-6 md:mt-5 md:leading-7 text-muted">
-            Find a place to stay, a good meal or your next night out. Explore Lagos, Accra, Abuja and more of West Africa, in December and beyond.
+            Find a place to stay, a good meal or your next night out. Explore Lagos, Accra, Abuja, Abidjan and West Africa, during Detty December and beyond.
           </p>
           <HeroSearch />
           <div className="mt-3 flex flex-wrap items-center gap-2 md:mt-4 md:gap-3">

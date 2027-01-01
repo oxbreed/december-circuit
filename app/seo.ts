@@ -11,20 +11,19 @@ export const TITLE_MAX = 60;
 export const DESC_MIN = 140;
 export const DESC_MAX = 160;
 
-/** Fixed brand tails, tried in order until the title lands in range. */
+/** Evergreen brand tails. A dated event or archive supplies its own year. */
 const titleTails = [
   " | Dirty December",
-  " · Detty December 2026",
+  " · West Africa Guide",
   " | Detty December Guide",
   " · dirtydecember.info",
-  " | Dirty December Guide 2026",
-  " | Detty December 2026 Guide",
+  " | Dirty December Travel Guide",
+  " | West Africa Travel Guide",
 ];
 
 const descFillers = [
-  "Dates, venues and official links on Dirty December.",
-  "Sourced listings for Detty December 2026.",
-  "Part of the Detty December 2026 guide.",
+  "Check the official source for current visitor information.",
+  "Explore nearby places and travel guides on Dirty December.",
   "Outbound links only.",
 ];
 
@@ -49,8 +48,10 @@ export function fitTitle(input: string, tails: string[] = titleTails) {
     for (const tail of tails) {
       if (inRange(base + tail)) return base + tail;
     }
-    // Two tails as a last resort for very short names.
-    return cutAtWord(base + tails[0] + " · dirtydecember.info", TITLE_MAX);
+    // Never truncate the brand into an incomplete word merely to pad a title.
+    // A complete, shorter title is preferable when no complete tail fits.
+    const complete = tails.map(tail => base + tail).find(title => title.length <= TITLE_MAX);
+    return complete ?? base;
   }
   // Too long: drop to the longest prefix that still ends cleanly.
   return cutAtWord(base, TITLE_MAX);
@@ -69,6 +70,7 @@ export function fitDescription(input: string, fillers: string[] = descFillers) {
   }
   for (const filler of fillers) {
     if (text.length >= DESC_MIN) break;
+    if (text.includes(filler)) continue;
     const next = `${text} ${filler}`;
     if (next.length <= DESC_MAX) text = next;
   }
@@ -81,14 +83,14 @@ export function fitDescription(input: string, fillers: string[] = descFillers) {
  */
 export const staticSeo: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "Dirty December 2026 | Detty December Lagos, Accra, Abidjan",
+    title: "Dirty December | Detty December & West Africa Travel Guide",
     description:
-      "Detty December and Dirty December 2026–27 in Lagos, Accra, Abidjan and Ghana: confirmed events, tickets, city guides, plus eSIM and travel-money notes.",
+      "Explore Lagos, Accra, Abuja, Abidjan and West Africa all year. Discover hotels, restaurants, beaches, events, Detty December guides and trip planning.",
   },
   "/events": {
-    title: "Detty December Events 2026–27: Lagos, Accra, Abidjan",
+    title: "West Africa Events | Detty December Concerts & Festivals",
     description:
-      "Find Detty December 2026–27 events in Lagos, Accra, Abidjan and Ghana by date. Check venues and follow official ticket or organiser links first.",
+      "Discover upcoming concerts, festivals, cultural events and parties in Lagos, Accra, Abuja, Abidjan and West Africa. Check dates and official ticket links.",
   },
   "/detty-december": {
     title: "Detty December 2026–27: Lagos, Accra & Abidjan Events",
@@ -101,9 +103,9 @@ export const staticSeo: Record<string, { title: string; description: string }> =
       "Explore West Africa year-round: city guides in English and French, heritage routes, hotels, restaurants, nightlife and Detty December events.",
   },
   "/cities": {
-    title: "Lagos, Accra, Abidjan City Guides for December 2026",
+    title: "Lagos, Accra & Abidjan City Guides | West Africa Travel",
     description:
-      "City guides for Lagos, Accra, Abuja, Abidjan and Calabar: Detty December 2026 events, where to stay, restaurants, beaches and places worth knowing.",
+      "Explore Lagos, Accra, Abuja, Abidjan and Calabar all year: city guides, where to stay, restaurants, beaches, cultural experiences and upcoming events.",
   },
   "/places": {
     title: "Hotels, Restaurants & Clubs in Lagos, Accra & West Africa",
@@ -111,14 +113,14 @@ export const staticSeo: Record<string, { title: string; description: string }> =
       "Browse hotels, restaurants, clubs, beaches and landmarks in Lagos, Accra, Abuja, Abidjan and other West African cities, filtered by country and category.",
   },
   "/map": {
-    title: "Detty December Map: Lagos, Abuja, Accra & Abidjan Venues",
+    title: "West Africa Travel Map: Lagos, Abuja, Accra & Abidjan",
     description:
-      "Interactive Detty December 2026 map of hotels, venues and party spots in Lagos, Abuja, Accra and Abidjan, with event dates colour-coded by day.",
+      "Explore hotels, landmarks, event venues and places in Lagos, Abuja, Accra and Abidjan on the interactive map. Browse the directory and upcoming events.",
   },
   "/flights": {
-    title: "Flights to Lagos, Accra & Abuja for Detty December 2026",
+    title: "Flights to Lagos, Accra & Abuja | West Africa Travel Guide",
     description:
-      "Search flights to Lagos, Accra, Abuja and Calabar for Detty December 2026, with airport notes and ride-app links for getting around once you land.",
+      "Search flights to Lagos, Accra, Abuja and Calabar, with practical airport notes and ride-app links to help you get around after arriving in West Africa.",
   },
   "/explore": {
     title: "Explore Lagos, Accra & Calabar: Hotels, Food, Clubs & More",
@@ -126,24 +128,24 @@ export const staticSeo: Record<string, { title: string; description: string }> =
       "Search hotels, restaurants, short stays, clubs, shopping and landmarks around Lagos, Accra and Calabar on the map, with third-party venue data.",
   },
   "/guides": {
-    title: "Detty December 2026 Guides: Lagos, Accra, Abidjan, Visas",
+    title: "West Africa Travel Guides | Lagos, Accra & Detty December",
     description:
-      "Season guides for Detty December 2026–27: Lagos, Accra, Abidjan, Africa December travel, eSIM and travel-money notes, plus visa pages for US, UK and Canada.",
+      "Explore year-round city and travel guides for Lagos, Accra and Abidjan, plus Detty December events, visas, eSIMs, travel money and practical trip tips.",
   },
   "/guide": {
-    title: "Detty December Tourist Guide: Visa, Arrival & Getting Around",
+    title: "West Africa Tourist Guide: Visa, Arrival & Getting Around",
     description:
-      "A Detty December tourist guide for Lagos, Accra and Calabar: visa and entry notes, arriving, where to stay, getting around and what is on in December.",
+      "Plan your visit to Lagos, Accra and Calabar with practical visa, airport, transport and accommodation information, plus local guides and upcoming events.",
   },
   "/news": {
-    title: "Detty December News: Lagos, Accra & West Africa Updates",
+    title: "West Africa Travel & Events News | Dirty December Updates",
     description:
-      "Detty December and West Africa headlines from public news feeds, with the latest on concerts, festivals, travel and entertainment for the 2026 season.",
+      "Read the latest travel, tourism, entertainment and event updates from Lagos, Accra and across West Africa, with links to the original public news sources.",
   },
   "/faq": {
-    title: "Detty December FAQ: Visas, eSIM, Money, Tickets 2026",
+    title: "Dirty December Travel FAQ: Visas, eSIMs, Money & Tickets",
     description:
-      "Plain answers for Detty December and Dirty December: Lagos, Accra, Abidjan events, visas, flights, eSIM data, travel money, tickets and bookings.",
+      "Answers to common travel questions about Lagos, Accra and Abidjan, including visas, flights, eSIM data, travel money, events, ticket links and bookings.",
   },
   "/about": {
     title: "About Dirty December: An Independent Detty December Guide",
@@ -166,9 +168,9 @@ export const staticSeo: Record<string, { title: string; description: string }> =
       "Submit your Detty December event, venue or business to Dirty December for a free check, or ask about a clearly labelled paid placement for the season.",
   },
   "/get-featured": {
-    title: "Get Your Event Featured for Detty December 2026 | Advertise",
+    title: "Get Your Event or Venue Featured on Dirty December",
     description:
-      "Feature your event, venue or business for Detty December 2026 with labelled featured slots, sponsored stories and tracked ticket links. Ask for a quote.",
+      "Learn about clearly labelled featured placements for events, venues and businesses on Dirty December, tracked ticket links and how to enquire about a quote.",
   },
   "/privacy": {
     title: "Privacy Policy: How Dirty December Handles Your Data",
@@ -216,14 +218,14 @@ export const staticSeo: Record<string, { title: string; description: string }> =
       "Accra and Ghana in December 2026: events by date including the AfroFuture residency at Future Club, flights in, where to stay and the official season dates.",
   },
   "/cities/abidjan": {
-    title: "Abidjan 2026: Concerts, Dirty December & City Guide",
+    title: "Abidjan Travel Guide: Places, Hotels, Food & Events",
     description:
-      "Abidjan, Côte d’Ivoire for December 2026–27: confirmed concerts, hotels, Banco park and Grand-Bassam notes, plus French and English city guides.",
+      "Explore Abidjan, Côte d’Ivoire all year: hotels, listed venues, Banco National Park, Grand-Bassam, upcoming events and bilingual city and heritage guides.",
   },
   "/countries/cote-d-ivoire": {
-    title: "Côte d’Ivoire 2026: Abidjan Concerts & December Guide",
+    title: "Côte d’Ivoire Travel Guide: Abidjan, Places & Events",
     description:
-      "Côte d’Ivoire travel guide for Detty December 2026–27: Abidjan concerts, hotels and places on file, with French and English city guides for visitors.",
+      "Plan a trip to Côte d’Ivoire with Abidjan city guides, hotels, places to visit, heritage experiences and events on file, in English and French where available.",
   },
   "/guides/abidjan-banco-grand-bassam": {
     title: "Abidjan Guide: Banco National Park and Grand-Bassam",
@@ -231,7 +233,7 @@ export const staticSeo: Record<string, { title: string; description: string }> =
       "Plan two outings from Abidjan: a forest visit at Banco National Park and a heritage visit in historic Grand-Bassam, with official visitor sources.",
   },
   "/guides/abidjan-banco-grand-bassam-fr": {
-    title: "Abidjan : parc du Banco et Grand-Bassam | guide 2026",
+    title: "Abidjan : guide du parc du Banco et de Grand-Bassam",
     description:
       "Deux sorties au départ d’Abidjan : une visite en forêt au parc national du Banco et une découverte du patrimoine de Grand-Bassam, sources officielles.",
   },
@@ -261,9 +263,9 @@ export const staticSeo: Record<string, { title: string; description: string }> =
       "Best eSIM for Nigeria, Ghana and Africa December travel: set up data before you land in Lagos, Accra or Abidjan, then open the labelled Saily link.",
   },
   "/guides/meilleure-esim-nigeria-ghana-afrique": {
-    title: "Meilleure eSIM Nigeria, Ghana et Afrique décembre 2026",
+    title: "Meilleure eSIM Nigeria, Ghana et Afrique | Guide voyage",
     description:
-      "Meilleure eSIM pour le Nigeria, le Ghana et l’Afrique en décembre : préparez vos données avant Lagos, Accra ou Abidjan, puis ouvrez le lien Saily.",
+      "Meilleure eSIM pour le Nigeria, le Ghana et l’Afrique : préparez vos données avant Lagos, Accra ou Abidjan, et vérifiez les forfaits sur le site de Saily.",
   },
   "/guides/spend-gbp-usd-eur-lagos-accra": {
     title: "Spend GBP, USD or EUR in Lagos & Accra: Travel Money",
@@ -331,7 +333,7 @@ export const staticSeo: Record<string, { title: string; description: string }> =
       "Victoria Island, Lagos: hotels, restaurants and nightlife by the lagoon, plus listed venues, stay searches and year-round guides for visitors.",
   },
   "/lagos/ikoyi": {
-    title: "Ikoyi Lagos Guide: Hotels, Restaurants and Stays 2026",
+    title: "Ikoyi Lagos: Hotels, Restaurants and Neighbourhood Guide",
     description:
       "Ikoyi, Lagos: quieter island stays, lagoon restaurants and short hops to Victoria Island, with listed hotels, guides and a neighbourhood hotel search.",
   },
@@ -346,19 +348,19 @@ export const staticSeo: Record<string, { title: string; description: string }> =
       "Lagos Mainland: Ikeja, Yaba and Surulere for airport-side stays, casual food and listed venues, with year-round guides and a Lagos hotel search.",
   },
   "/accra": {
-    title: "Accra 2026 | Detty December Stays, Food and Events",
+    title: "Accra Travel Guide: Hotels, Restaurants, Nightlife & Events",
     description:
-      "Accra, Ghana for Detty December 2026–27: hotels, restaurants, nightlife and confirmed events, plus the December city guide and labelled stay searches.",
+      "Explore Accra, Ghana year-round: hotels, restaurants, nightlife, listed places and upcoming events, plus practical city guides and labelled stay searches.",
   },
   "/abuja": {
-    title: "Abuja City Hub: Stays, Food, Nightlife and Events 2026",
+    title: "Abuja Travel Guide: Stays, Food, Nightlife and Events",
     description:
-      "Abuja, Nigeria: hotels, restaurants, nightlife and confirmed events around the capital, with listed venues, stay searches and practical city notes.",
+      "Explore Abuja, Nigeria year-round: hotels, restaurants, nightlife and upcoming events around the capital, with source links, stay searches and city notes.",
   },
   "/feedback": {
     title: "Send Feedback or Report a Correction | Dirty December",
     description:
-      "Tell Dirty December about a wrong date, venue or link, or send feedback on the Detty December 2026 guide. We check every report against its source.",
+      "Tell Dirty December about an incorrect event date, venue, business listing or broken link, or share feedback about the directory and travel guides.",
   },
   "/sign-in": {
     title: "Sign In to Save Trips and Ratings | Dirty December Guide",

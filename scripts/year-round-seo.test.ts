@@ -11,7 +11,8 @@ test("December calendar accepts cross-year festivals and excludes the rest of 20
 test("city descriptions are year-round and do not claim missing events", () => {
   const lagos = cityBySlug("lagos")!;
   assert.match(cityDescription(lagos), /Lagos, Nigeria/);
-  assert.match(cityDescription(lagos), /Detty December 2026/);
+  assert.match(cityDescription(lagos), /upcoming events?/);
+  assert.doesNotMatch(cityDescription(lagos), /Detty December 2026/);
   assert.match(cityDescription({ ...lagos, events: [] }), /No upcoming events are confirmed/);
   assert.doesNotMatch(cityDescription({ ...lagos, events: [] }), /2026|Detty December/);
 });
@@ -22,10 +23,11 @@ import { defaultDescription, pageMetadata } from "../app/site";
 test("home and season snippets serve distinct evergreen and December intents", () => {
   const home = staticSeo["/"];
   const season = staticSeo["/detty-december"];
-  assert.match(home.title, /^Dirty December 2026/);
-  assert.match(home.title, /Detty December Lagos, Accra, Abidjan/);
-  assert.match(home.description, /Lagos, Accra, Abidjan and Ghana/);
-  assert.match(home.description, /eSIM and travel-money/);
+  assert.match(home.title, /^Dirty December/);
+  assert.doesNotMatch(home.title, /2026/);
+  assert.match(home.title, /Detty December & West Africa Travel Guide/);
+  assert.match(home.description, /Lagos, Accra, Abuja, Abidjan/);
+  assert.match(home.description, /all year/);
   assert.match(season.title, /^Detty December 2026/);
   assert.match(season.description, /Nigeria, Ghana and Côte d’Ivoire/);
   assert.notEqual(home.title, season.title);

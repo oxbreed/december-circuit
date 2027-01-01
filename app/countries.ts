@@ -51,9 +51,9 @@ export function countryDescription(country: CountryRecord) {
   const cities = `${cityCount} ${cityCount === 1 ? "city" : "cities"}`;
   const pages = `${placeCount} ${placeCount === 1 ? "place" : "places"}`;
   if (eventCount === 0) {
-    return `${country.country} travel guide: ${cities} and ${pages} listed for West Africa trips. No confirmed December event is listed for this country yet.`;
+    return `${country.country} travel guide: ${cities} and ${pages} listed for West Africa trips. No upcoming event is confirmed in this directory yet.`;
   }
-  return `${country.country} travel guide for Detty December 2026: ${eventCount} confirmed December ${
+  return `${country.country} travel guide: ${eventCount} upcoming ${
     eventCount === 1 ? "event" : "events"
   }, ${cities} and ${pages} listed. See dates, venues and where to stay.`;
 }

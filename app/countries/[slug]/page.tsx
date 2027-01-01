@@ -44,12 +44,12 @@ export async function generateMetadata({
     title: fitTitleFrom(
       country.slug === "cote-d-ivoire"
         ? [
-            "Côte d’Ivoire 2026: Abidjan Concerts & December Guide",
+            "Côte d’Ivoire Travel Guide: Abidjan, Places & Events",
             "Côte d’Ivoire Travel Guide: Abidjan Cities & Events",
           ]
         : [
             `${country.country} Travel Guide: Cities, Places & Events`,
-            `${country.country} Detty December 2026: Cities & Events`,
+            `${country.country} Travel Guide: Cities and Events`,
             `${country.country} Travel Guide: Cities, Places & Events`,
           ],
     ),

@@ -52,17 +52,17 @@ export async function generateMetadata({
     title: fitTitleFrom(
       city.city === "Lagos"
         ? [
-            "Lagos 2026: Detty December Events, Food and Beaches",
+            "Lagos Travel Guide: Events, Food, Beaches and Stays",
             "Lagos Travel Guide: Events, Food & Places to Stay",
           ]
         : city.city === "Accra"
           ? [
-              "Accra 2026 | Detty December Events, Food and Stays",
+              "Accra Travel Guide: Events, Food and Places to Stay",
               "Accra Travel Guide: Events, Food & Places to Stay",
             ]
           : city.city === "Abidjan"
             ? [
-                "Abidjan 2026: Concerts, Dirty December & City Guide",
+                "Abidjan Travel Guide: Concerts, Food and Places to Stay",
                 "Abidjan Travel Guide: Events, Food & Places to Stay",
               ]
           : [
