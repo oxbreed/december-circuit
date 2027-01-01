@@ -59,10 +59,11 @@ test("image labels are closed by default and full attribution remains discoverab
  assert.match(control, /creditUrl/);
  assert.match(control, /licenseUrl/);
  assert.match(control, /changes/);
- const hero = read("app/components/home-hero.tsx");
+ const hero = read("app/components/home-hero-visual.tsx");
+ const gallery = read("app/home-hero-gallery.ts");
  assert.doesNotMatch(hero, /<figcaption/);
- assert.match(hero, /Diadem Imagery/);
- assert.match(hero, /creativecommons\.org\/licenses\/by-sa\/4\.0/);
+ assert.match(gallery, /Diadem Imagery/);
+ assert.match(gallery, /creativecommons\.org\/licenses\/by-sa\/4\.0/);
  assert.match(hero, /<PhotoInformation/);
  const supplied = read("app/lagos/page.tsx");
  assert.doesNotMatch(supplied, /photo supplied for this site/i);
