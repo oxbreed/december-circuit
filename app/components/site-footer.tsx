@@ -30,7 +30,7 @@ const footerGroups = [
       ["Lagos year-round", "/lagos"],
       ["Lagos budget calculator", "/lagos/weekend-budget-calculator"],
       ["Season guides", "/guides"],
-      ["2026 calendar", "/detty-december/calendar"],
+      ["2026–27 calendar", "/detty-december/calendar"],
       ["Things to do in Lagos", "/guides/things-to-do-in-lagos-in-december-2026"],
       ["Accra December guide", "/guides/accra-ghana-2026"],
       ["Ticket safety", "/guides/detty-december-ticket-safety-2026"],
@@ -204,7 +204,7 @@ export function SiteFooter() {
           })}
         </nav>
         <p className="border-t border-ink/20 pt-6 font-sans text-sm leading-6 text-muted md:pr-36">
-          © 2026 dirtydecember.info, powered by{" "}
+          © 2026–2027 dirtydecember.info, powered by{" "}
           <a
             href="https://oxbreedstudio.com"
             className={`inline-flex min-h-11 items-center text-ink ${footerLink}`}

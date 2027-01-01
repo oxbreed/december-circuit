@@ -5,7 +5,7 @@ import { citiesOnFile, cityIsThin } from "./cities";
 import { countriesOnFile } from "./countries";
 import { eventSlug } from "./event-view";
 import { liveEvents, livePlacesOnFile } from "./live-directory";
-import { landmarks } from "./landmarks";
+import { heroGallery } from "./home-hero-gallery";
 import { categoryIndex } from "./explore-categories";
 import { seasonGuideIndex, visaCheck } from "./season-guides";
 import { placeIsThin } from "./place-seo";
@@ -51,15 +51,20 @@ type Entry = {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [events, places] = await Promise.all([liveEvents(), livePlacesOnFile()]);
-  const landmarkImages = landmarks.map((item) => absoluteUrl(item.src));
-  const heroImage = absoluteUrl("/hero-lagos-night.jpg");
+  // Only current homepage imagery, including the six manually selectable gallery
+  // destinations and genuine directory photographs. Do not include old event flyers.
+  const homeImages = [...new Set([
+    ...heroGallery.map(photo => photo.src),
+    "/hubs/national-theatre-lagos-card.webp",
+    "/hubs/la-campagne-tropicana-card.webp",
+  ])].map(absoluteUrl);
 
   const entries: Entry[] = [
     {
       path: "/",
       changeFrequency: "daily",
       priority: 1,
-      images: [heroImage, ...landmarkImages.slice(0, 8)],
+      images: homeImages,
     },
     { path: "/detty-december", changeFrequency: "daily", priority: 0.98 },
     { path: "/west-africa", changeFrequency: "weekly", priority: 0.96 },

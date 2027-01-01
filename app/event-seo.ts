@@ -265,7 +265,7 @@ export function eventSeoDescription(event: CircuitEvent) {
   if (event.sourceId === "access-bank-lagos-city-marathon-2027") return fitDescription("Access Bank Lagos City Marathon, 24 April 2027. 42 km and 10 km races; free registration 2 January–2 February on the official site.", []);
   if (francophoneRegion(view.region) || francophoneRegion(event.region)) {
     const venue = view.venue ? ` à ${view.venue}` : "";
-    const lead = `${view.name} : ${date} à ${view.region}${venue}. Concert et Dirty December / Detty December 2026.`;
+    const lead = `${view.name} : ${date} à ${view.region}${venue}.`;
     return fitDescription(lead, [
       "Vérifiez la date, le lieu et le lien billetterie officiel avant de partir.",
       "Guide Dirty December pour Abidjan et l’Afrique de l’Ouest.",
@@ -277,7 +277,7 @@ export function eventSeoDescription(event: CircuitEvent) {
   const lead = `${view.name}: ${date} in ${view.region}${venue}.${note}`;
   return fitDescription(lead, [
     "Check the date, venue and official ticket link before you go.",
-    "Part of the Detty December 2026 calendar for Lagos, Accra and Abidjan.",
+    "See more upcoming events and travel guides on Dirty December.",
     "Dates, venues and official links on Dirty December.",
   ]);
 }

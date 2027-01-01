@@ -99,8 +99,5 @@ export function cityDescription(city: CityRecord) {
   const eventBit = `${city.events.length} upcoming ${
     city.events.length === 1 ? "event" : "events"
   }`;
-  if (city.city === "Lagos" || city.city === "Accra" || city.city === "Abidjan") {
-    return `Detty December 2026 in ${where}: ${eventBit}${placeBit ? ` and ${placeBit}` : ""}. Check dates, venues, ticket links, restaurants and beaches.`;
-  }
   return `Plan a trip to ${where}: ${eventBit}${placeBit ? ` and ${placeBit}` : ""}. Find dates, venues and official links.`;
 }

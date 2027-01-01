@@ -17,7 +17,7 @@ export async function FeaturedSeason() {
     <HomeSection
       id="featured"
       number="03"
-      kicker="December 2026"
+      kicker="Upcoming events"
       title="Featured this season"
       titleId="featured-heading"
       lede={lede}
@@ -51,7 +51,7 @@ export function FeaturedSeasonFallback() {
     <HomeSection
       id="featured"
       number="03"
-      kicker="December 2026"
+      kicker="Upcoming events"
       title="Featured this season"
       titleId="featured-heading"
       lede="Loading featured events…"
