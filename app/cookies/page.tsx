@@ -57,10 +57,10 @@ const rows = [
   {
     category: "Analytics and performance",
     name: "Google Analytics",
-    when: "On public pages, using the Dirty December GA4 stream",
+    when: "Only after you accept analytics on public production pages",
     lasts:
       "Google may set its own analytics cookies, including _ga and _ga_ (2 years) and _gid (24 hours).",
-    why: "Page, click and traffic-source statistics with IP anonymisation. Google Analytics 4 loads on public pages with G-WHF2P9X0Y6 unless the measurement ID is set to off.",
+    why: "Page, click and traffic-source statistics with IP anonymisation. Google Analytics 4 loads on public pages only after acceptance, using G-WHF2P9X0Y6. Country and city estimates use network information; no exact location is collected by this site.",
   },
 ] as const;
 

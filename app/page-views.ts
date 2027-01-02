@@ -130,23 +130,27 @@ export async function summarizePageViews(): Promise<{
   const gate = await requireAdminService();
   if (!gate.ok) return { summary: null, reason: gate.reason };
 
-  const { data, error } = await gate.supabase
+  const now = Date.now();
+  const month = now - 30 * 24 * 60 * 60 * 1000;
+  const { data, error, count } = await gate.supabase
     .from("page_views")
-    .select("path, country, referrer, ua, ts")
+    .select("path, country, referrer, ua, ts", { count: "exact" })
+    .gte("ts", new Date(month).toISOString())
+    .lt("ts", new Date(now).toISOString())
     .order("ts", { ascending: false })
     .limit(8000);
 
-  if (error) return { summary: null, reason: "error" };
+  if (error || count === null || count !== (data?.length ?? 0)) return { summary: null, reason: "error" };
   if (!data || data.length === 0) {
     return { summary: emptySummary(), reason: "empty" };
   }
 
-  const now = Date.now();
   const day = now - 24 * 60 * 60 * 1000;
   const week = now - 7 * 24 * 60 * 60 * 1000;
-  const month = now - 30 * 24 * 60 * 60 * 1000;
 
   const pageviewDaily = new Map<string, number>();
+  const weekDaily = new Map<string, number>();
+  const weekSessionSets = new Map<string, Set<string>>();
   const sessionSets = new Map<string, Set<string>>();
   const paths = new Set<string>();
   const countries = new Set<string>();
@@ -156,9 +160,13 @@ export async function summarizePageViews(): Promise<{
   let last7d = 0;
   let last30d = 0;
 
+  const recognisableBot = /bot|crawler|spider|slurp|bingpreview|facebookexternalhit|headless|curl\/|lighthouse/i;
+  let filteredTotal = 0;
   for (const row of data) {
+    if (recognisableBot.test(row.ua ?? "")) continue;
+    filteredTotal += 1;
     const path = typeof row.path === "string" ? row.path : null;
-    const country = typeof row.country === "string" ? row.country : null;
+    const country = typeof row.country === "string" && /^[A-Z]{2}$/.test(row.country) && !["XX", "ZZ"].includes(row.country) ? row.country : "Unknown";
     const referrer = typeof row.referrer === "string" ? row.referrer : null;
     const ua = typeof row.ua === "string" ? row.ua : null;
     if (path) paths.add(path.split("?")[0] || path);
@@ -172,6 +180,11 @@ export async function summarizePageViews(): Promise<{
     if (ms >= week) {
       last7d += 1;
       rows7.push({ path, country, referrer });
+      const key = dayKey(ms);
+      weekDaily.set(key, (weekDaily.get(key) ?? 0) + 1);
+      const weekSet = weekSessionSets.get(key) ?? new Set<string>();
+      weekSet.add(sessionKey(country, ua));
+      weekSessionSets.set(key, weekSet);
     }
     if (ms >= month) {
       last30d += 1;
@@ -192,12 +205,12 @@ export async function summarizePageViews(): Promise<{
     sessionDaily.set(key, set.size);
   }
 
-  const sessionsDaily7 = fillDaily(sessionDaily, 7, now);
-  const sessionsDaily30 = fillDaily(sessionDaily, 30, now);
+  const sessionsDaily7 = fillDaily(new Map([...weekSessionSets].map(([key,set]) => [key, set.size])), 8, now);
+  const sessionsDaily30 = fillDaily(sessionDaily, 31, now);
 
   return {
     summary: {
-      total: data.length,
+      total: filteredTotal,
       last24h,
       last7d,
       last30d,
@@ -205,8 +218,8 @@ export async function summarizePageViews(): Promise<{
       uniqueCountries: countries.size,
       sessions7: sessionsDaily7.reduce((sum, row) => sum + row.count, 0),
       sessions30: sessionsDaily30.reduce((sum, row) => sum + row.count, 0),
-      pageviews7: fillDaily(pageviewDaily, 7, now),
-      pageviews30: fillDaily(pageviewDaily, 30, now),
+      pageviews7: fillDaily(weekDaily, 8, now),
+      pageviews30: fillDaily(pageviewDaily, 31, now),
       sessionsDaily7,
       sessionsDaily30,
       tops7: buildRanks(rows7),

@@ -86,7 +86,7 @@ export async function SiteAnalyticsSection() {
       ) : visits.reason === "no-key" ? (
         <AnalyticsOverviewEmpty message="Server key not set. Apply Supabase service role to load live visits." />
       ) : visits.reason === "error" ? (
-        <AnalyticsOverviewEmpty message="Could not read visits. Apply page_views migration." />
+        <AnalyticsOverviewEmpty message="Complete pageview report unavailable. Partial counts are not displayed." />
       ) : !visitsReady ? (
         <AnalyticsOverviewEmpty message="No visits yet. Apply page_views migration, then wait for traffic." />
       ) : (

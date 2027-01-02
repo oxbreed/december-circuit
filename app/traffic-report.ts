@@ -2,7 +2,7 @@ export type TrafficCountry = { code: string; raw: number; automated: number };
 
 export const trafficSource = "Dirty December first-party pageview log";
 export const trafficMethod = "v2: excludes recognisable bot, crawler, headless browser and automation user agents";
-export const trafficLimit = "Pageviews, not unique visitors or sessions. Country is an approximate network location; some automation, test traffic or missed views may remain. Historical country codes use the collection rules in place when recorded. Not reconciled with Vercel Analytics.";
+export const trafficLimit = "Pageviews, not unique visitors or sessions. Country is an approximate network location, not the visitor’s residence. VPNs, proxies and mobile networks can affect it. City is not recorded here. Some automation, owner/QA traffic or missed views may remain. Historical country codes use the collection rules in place when recorded. Not reconciled with Vercel Analytics.";
 
 export function parseTrafficCountries(value: unknown, pageViews: number): TrafficCountry[] | undefined {
   if (!Array.isArray(value)) return undefined;

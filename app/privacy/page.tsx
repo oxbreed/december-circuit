@@ -134,7 +134,7 @@ export default function PrivacyPage() {
           send Core Web Vitals samples (LCP, INP, CLS) with the path and an
           optional country code so the signed-in admin page can show performance
           numbers. Those first-party records do not store your IP address and
-          do not set an advertising cookie. Google Analytics 4 loads on public pages with measurement ID G-WHF2P9X0Y6 and uses IP anonymisation.
+          do not set an advertising cookie. Google Analytics 4 loads only on public production pages after you accept analytics, using measurement ID G-WHF2P9X0Y6. Google uses network information for approximate geographic reporting such as country and city; the directory does not request GPS coordinates for analytics.
         </p>
         <p>
           Some outbound links are affiliate links or paid placements, and they

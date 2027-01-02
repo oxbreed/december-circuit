@@ -3,6 +3,7 @@
 import { track } from "@vercel/analytics";
 import type { ReactNode } from "react";
 import { hasAnalyticsConsent } from "../analytics-consent";
+import { isProductionAnalyticsHost, measuredPath } from "../visitor-measurement";
 
 /**
  * Client-side click events for outbound money links. Fires a Vercel Web
@@ -21,13 +22,13 @@ type EventName =
 type Props = Record<string, string | number | boolean | null>;
 
 export function trackClick(name: EventName, props: Props) {
+  if (!hasAnalyticsConsent() || !isProductionAnalyticsHost(window.location.hostname) || measuredPath(window.location.pathname) === null) return;
   try {
     const w = window as Window & { gtag?: (...args: unknown[]) => void };
     if (typeof w.gtag === "function") w.gtag("event", name, props);
   } catch {
     // GA is optional.
   }
-  if (!hasAnalyticsConsent()) return;
   try {
     track(name, props);
   } catch {
