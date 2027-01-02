@@ -127,10 +127,10 @@ export async function loadSearchReadiness(): Promise<SearchReadiness> {
 
   return {
     ga4: {
-      label: "Google Analytics 4",
+      label: "Google Analytics 4 tag configuration",
       ready: Boolean(gaId),
       detail: gaId
-        ? `Measurement ID ${gaId}${gaId === DEFAULT_GA_MEASUREMENT_ID ? " (built-in Dirty December stream)" : ""}. Property ${GA4_PROPERTY_ID}.`
+        ? `Measurement ID ${gaId}${gaId === DEFAULT_GA_MEASUREMENT_ID ? " (built-in Dirty December stream)" : ""}. Property ${GA4_PROPERTY_ID}. Tag configured, data collection not verified.`
         : "GA4 is turned off by env.",
     },
     searchConsole: {

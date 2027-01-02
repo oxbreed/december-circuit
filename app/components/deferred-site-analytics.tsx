@@ -1,6 +1,7 @@
 "use client";
 
 import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from "react";
+import { isProductionAnalyticsHost } from "../visitor-measurement";
 import {
   ANALYTICS_CONSENT_CHANGE_EVENT,
   expireAnalyticsConsentIfStale,
@@ -48,14 +49,15 @@ export function DeferredSiteAnalytics({ gaMeasurementId }: { gaMeasurementId?: s
     return () => window.removeEventListener("load", start);
   }, []);
 
+  const eligible = allowed && pageReady && typeof window !== "undefined" && isProductionAnalyticsHost(window.location.hostname);
   return (
     <>
-      {gaMeasurementId ? (
+      {eligible && gaMeasurementId ? (
         <Suspense fallback={null}>
           <GoogleAnalytics measurementId={gaMeasurementId} />
         </Suspense>
       ) : null}
-      {allowed && pageReady ? (
+      {eligible ? (
         <Suspense fallback={null}>
           <SiteAnalytics />
         </Suspense>

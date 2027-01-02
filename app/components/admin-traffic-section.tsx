@@ -116,15 +116,28 @@ function GoogleBlock({ google }: { google: GoogleMetricsResult }) {
     <div className="mt-4 grid gap-3 lg:grid-cols-2">
       <div className="border border-ink/15 bg-paper px-4 py-4">
         <p className="text-[10px] uppercase tracking-[0.16em] text-muted">GA4 · last 28 days</p>
-        {google.ga4 ? (
+        {google.ga4?.noData ? (
+          <p className="mt-3 text-sm leading-6 text-muted">No GA4 measurements received for this period. Visitor and city counts are unavailable; this is not proof of zero site traffic.</p>
+        ) : google.ga4 ? (
           <>
             <p className="mt-2 font-display text-3xl leading-none tracking-tight tabular-nums">
               {formatCount(google.ga4.pageViews)}
             </p>
             <p className="mt-2 text-sm leading-6 text-muted">
-              {formatCount(google.ga4.users)} users · {formatCount(google.ga4.sessions)} sessions
+              {formatCount(google.ga4.users)} active users · {formatCount(google.ga4.sessions)} sessions
             </p>
             <MiniBars series={google.ga4.series} label="GA4 daily page views" />
+            <p className="mt-2 text-xs text-muted">Consent-based GA4 data; country and city are approximate network locations, not GPS or homes. All reported countries and top cities by pageviews; city groups under five views are omitted. {google.ga4.thresholded ? "Google has applied data thresholding." : ""}</p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {[{ name: `All reported countries (${google.ga4.countries.length})`, rows: google.ga4.countries }, { name: "Cities", rows: google.ga4.cities }].map(group => (
+                <div key={group.name}>
+                  <h4 className="text-xs font-semibold">{group.name}</h4>
+                  {group.rows.length ? <ul className="mt-1 text-sm leading-6">{group.rows.map(row => (
+                    <li key={row.label} className="flex justify-between gap-2"><span>{row.label}</span><span>{formatCount(row.views)}</span></li>
+                  ))}</ul> : <p className="text-xs text-muted">No reportable location data.</p>}
+                </div>
+              ))}
+            </div>
           </>
         ) : (
           <p className="mt-3 text-sm leading-6 text-muted">{google.ga4Error}</p>

@@ -410,15 +410,15 @@ async function CountryTrafficBlock({ range }: { range: DashboardRange }) {
   const params = new URLSearchParams({ range, end: report.periodEnd });
   return <section className="mt-6 border border-ink/15 bg-chart p-4" aria-labelledby="country-traffic-heading">
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h3 id="country-traffic-heading" className="text-sm font-semibold">Traffic by country</h3>
+      <h3 id="country-traffic-heading" className="text-sm font-semibold">Traffic by country · all recorded locations ({rows.length})</h3>
       <a className="text-sm underline underline-offset-4" href={`/api/admin/traffic-report?${params}`}>Download country report (CSV)</a>
     </div>
-    <p className="mt-2 text-xs leading-5 text-muted">{trafficMethod}. {trafficLimit}</p>
+    <p className="mt-2 text-xs leading-5 text-muted">{trafficMethod}. {trafficLimit} For consent-based visitor and approximate city statistics, see <Link href="/admin?section=traffic" className="underline underline-offset-4">Google Analytics reporting</Link> when connected and receiving data.</p>
     <p className="mt-1 text-xs leading-5 text-muted">UTC: {report.periodStart} to {report.periodEnd} (end exclusive).</p>
     <div className="mt-3 overflow-x-auto">
       <table className="w-full min-w-96 text-left text-sm tabular-nums">
         <thead><tr>
-          <th scope="col">Country</th><th scope="col">Filtered</th><th scope="col">Likely automated</th><th scope="col">Raw</th>
+          <th scope="col">Country</th><th scope="col">Filtered pageviews</th><th scope="col">Likely automated</th><th scope="col">Raw</th>
         </tr></thead>
         <tbody>{rows.map((row) => <tr key={row.code} className="border-t border-ink/10">
           <th className="py-1 font-normal" scope="row">{countryLabel(row.code)}</th>

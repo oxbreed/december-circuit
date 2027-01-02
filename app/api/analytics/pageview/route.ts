@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { hasAnalyticsConsentCookie } from "../../../analytics-consent";
+import { approximateEdgeCountry, eligibleAnalyticsRequest, measuredPath, referrerOrigin } from "../../../visitor-measurement";
 
 function present(value: string | undefined) {
   const trimmed = value?.trim();
@@ -28,23 +30,8 @@ function clip(value: unknown, max: number) {
   return trimmed.length > max ? trimmed.slice(0, max) : trimmed;
 }
 
-function normalizePath(value: unknown) {
-  const path = clip(value, 512);
-  if (!path || !path.startsWith("/")) return null;
-  if (path.startsWith("/admin") || path.startsWith("/api/") || path.startsWith("/auth/")) {
-    return null;
-  }
-  return path;
-}
-
 function countryFromHeaders(request: Request) {
-  const headers = request.headers;
-  // Vercel sets this at its edge. Do not trust a client-provided country fallback.
-  const raw = process.env.VERCEL === "1" ? headers.get("x-vercel-ip-country") : null;
-  if (!raw) return null;
-  const code = raw.trim().toUpperCase();
-  if (!/^[A-Z]{2}$/.test(code) || code === "XX" || code === "ZZ") return null;
-  return code;
+  return approximateEdgeCountry(process.env.VERCEL === "1" ? request.headers.get("x-vercel-ip-country") : null);
 }
 
 function noStore(status: number) {
@@ -52,7 +39,7 @@ function noStore(status: number) {
 }
 
 export async function POST(request: Request) {
-  if (pageviewsDisabled()) return noStore(204);
+  if (pageviewsDisabled() || !eligibleAnalyticsRequest(request, hasAnalyticsConsentCookie(request.headers.get("cookie")))) return noStore(204);
 
   const supabase = serviceClient();
   if (!supabase) return noStore(204);
@@ -66,11 +53,11 @@ export async function POST(request: Request) {
 
   if (!body || typeof body !== "object") return noStore(400);
   const record = body as Record<string, unknown>;
-  const path = normalizePath(record.path);
+  const path = measuredPath(record.path);
   if (!path) return noStore(400);
 
   const country = countryFromHeaders(request);
-  const referrer = clip(record.referrer, 512);
+  const referrer = referrerOrigin(record.referrer);
   const ua = clip(request.headers.get("user-agent"), 256);
 
   const { error } = await supabase.from("page_views").insert({

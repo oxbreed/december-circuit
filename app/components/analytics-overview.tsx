@@ -277,7 +277,7 @@ function OverviewChrome({
           }}
         >
           <PersonIcon color={tab === "sessions" ? BLUE : MUTED} />
-          <span>Sessions</span>
+          <span>Estimated browser groups</span>
           <span className="ml-auto tabular-nums text-[18px] font-semibold leading-none">
             {sessionsTotal.toLocaleString()}
           </span>
@@ -308,7 +308,7 @@ function OverviewChrome({
 
 export function AnalyticsOverview({ summary }: { summary: PageViewSummary }) {
   const [range, setRange] = useState<RangeKey>("30");
-  const [tab, setTab] = useState<MetricTab>("sessions");
+  const [tab, setTab] = useState<MetricTab>("pageviews");
 
   const series = useMemo(() => {
     if (tab === "sessions") {
@@ -341,12 +341,13 @@ export function AnalyticsOverview({ summary }: { summary: PageViewSummary }) {
         )}
       </div>
 
+      <p className="px-5 pb-3 text-xs" style={{ color: MUTED }}>Filtered recorded pageviews, not unique visitors. Daily browser groups are only a country/browser approximation; the country is a network estimate, not residence. The first and last chart days can be partial.</p>
       <div
         className="grid gap-6 px-5 py-5 lg:grid-cols-3"
         style={{ borderTop: "1px solid #dcdcde" }}
       >
         <RankedList title="Top pages" rows={tops.paths} />
-        <RankedList title="Top countries" rows={tops.countries} />
+        <RankedList title="Pageviews by country (approx.)" rows={tops.countries} />
         <RankedList title="Top sources" rows={tops.sources} />
       </div>
     </OverviewChrome>
@@ -382,7 +383,7 @@ export function AnalyticsOverviewEmpty({
         style={{ borderTop: "1px solid #dcdcde" }}
       >
         <RankedList title="Top pages" rows={[]} />
-        <RankedList title="Top countries" rows={[]} />
+        <RankedList title="Pageviews by country (approx.)" rows={[]} />
         <RankedList title="Top sources" rows={[]} />
       </div>
     </OverviewChrome>

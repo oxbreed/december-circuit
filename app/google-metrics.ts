@@ -1,5 +1,6 @@
 import "server-only";
 import { createSign } from "node:crypto";
+import { parseGa4VisitorReports } from "./visitor-measurement";
 import {
   googleServiceAccountRaw,
   parseGoogleServiceAccount,
@@ -18,6 +19,10 @@ export type GoogleGa4Report = {
   sessions: number;
   pageViews: number;
   series: GoogleDayPoint[];
+  countries: { label: string; views: number }[];
+  cities: { label: string; views: number }[];
+  noData: boolean;
+  thresholded: boolean;
 };
 
 export type GoogleGscReport = {
@@ -113,52 +118,27 @@ function asNumber(value: unknown) {
   return 0;
 }
 
-function ga4Day(raw: string) {
-  if (/^\d{8}$/.test(raw)) return `${raw.slice(0, 4)}-${raw.slice(4, 6)}-${raw.slice(6, 8)}`;
-  return raw;
-}
-
 async function loadGa4(token: string, propertyId: string): Promise<GoogleGa4Report> {
+  const dateRanges = [{ startDate: "28daysAgo", endDate: "yesterday" }];
+  const views = [{ name: "screenPageViews" }];
+  const byViews = [{ metric: { metricName: "screenPageViews" }, desc: true }];
   const { ok, status, body } = await fetchJson(
-    `https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:runReport`,
+    `https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:batchRunReports`,
     {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        dateRanges: [{ startDate: "28daysAgo", endDate: "yesterday" }],
-        metrics: [{ name: "activeUsers" }, { name: "sessions" }, { name: "screenPageViews" }],
-        dimensions: [{ name: "date" }],
-        orderBys: [{ dimension: { dimensionName: "date" } }],
+        requests: [
+          { dateRanges, metrics: [{ name: "activeUsers" }, { name: "sessions" }, ...views] },
+          { dateRanges, metrics: views, dimensions: [{ name: "date" }], orderBys: [{ dimension: { dimensionName: "date" } }] },
+          { dateRanges, metrics: views, dimensions: [{ name: "country" }], orderBys: byViews, limit: 300 },
+          { dateRanges, metrics: views, dimensions: [{ name: "country" }, { name: "city" }], orderBys: byViews, limit: 20 },
+        ],
       }),
     },
   );
-  if (!ok || !body || typeof body !== "object") {
-    throw new Error(`GA4 report failed (${status}).`);
-  }
-  const rows = Array.isArray((body as { rows?: unknown }).rows)
-    ? ((body as { rows: unknown[] }).rows)
-    : [];
-  let users = 0;
-  let sessions = 0;
-  let pageViews = 0;
-  const series: GoogleDayPoint[] = [];
-  for (const row of rows) {
-    if (!row || typeof row !== "object") continue;
-    const dims = (row as { dimensionValues?: { value?: string }[] }).dimensionValues ?? [];
-    const mets = (row as { metricValues?: { value?: string }[] }).metricValues ?? [];
-    const day = ga4Day(dims[0]?.value ?? "");
-    const dayUsers = asNumber(mets[0]?.value);
-    const daySessions = asNumber(mets[1]?.value);
-    const dayViews = asNumber(mets[2]?.value);
-    users += dayUsers;
-    sessions += daySessions;
-    pageViews += dayViews;
-    if (day) series.push({ day, value: dayViews });
-  }
-  return { users, sessions, pageViews, series };
+  if (!ok) throw new Error(`GA4 report failed (${status}).`);
+  return parseGa4VisitorReports(body);
 }
 
 async function loadGsc(token: string, siteUrl: string): Promise<GoogleGscReport> {

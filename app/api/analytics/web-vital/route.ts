@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { hasAnalyticsConsentCookie } from "../../../analytics-consent";
+import { approximateEdgeCountry, eligibleAnalyticsRequest, measuredPath } from "../../../visitor-measurement";
 
 const METRICS = new Set(["LCP", "INP", "CLS", "FCP", "TTFB"]);
 const RATINGS = new Set(["good", "needs-improvement", "poor"]);
@@ -31,25 +33,8 @@ function clip(value: unknown, max: number) {
   return trimmed.length > max ? trimmed.slice(0, max) : trimmed;
 }
 
-function normalizePath(value: unknown) {
-  const path = clip(value, 512);
-  if (!path || !path.startsWith("/")) return null;
-  if (path.startsWith("/admin") || path.startsWith("/api/") || path.startsWith("/auth/")) {
-    return null;
-  }
-  return path;
-}
-
 function countryFromHeaders(request: Request) {
-  const raw =
-    request.headers.get("x-vercel-ip-country") ??
-    request.headers.get("cf-ipcountry") ??
-    request.headers.get("x-country-code") ??
-    null;
-  if (!raw) return null;
-  const code = raw.trim().toUpperCase();
-  if (!/^[A-Z]{2}$/.test(code) || code === "XX" || code === "T1") return null;
-  return code;
+  return approximateEdgeCountry(process.env.VERCEL === "1" ? request.headers.get("x-vercel-ip-country") : null);
 }
 
 function noStore(status: number) {
@@ -57,7 +42,7 @@ function noStore(status: number) {
 }
 
 export async function POST(request: Request) {
-  if (pageviewsDisabled()) return noStore(204);
+  if (pageviewsDisabled() || !eligibleAnalyticsRequest(request, hasAnalyticsConsentCookie(request.headers.get("cookie")))) return noStore(204);
 
   const supabase = serviceClient();
   if (!supabase) return noStore(204);
@@ -72,7 +57,7 @@ export async function POST(request: Request) {
   if (!body || typeof body !== "object") return noStore(400);
   const record = body as Record<string, unknown>;
 
-  const path = normalizePath(record.path);
+  const path = measuredPath(record.path);
   const metric = clip(record.metric, 8)?.toUpperCase() ?? null;
   if (!path || !metric || !METRICS.has(metric)) return noStore(400);
 
